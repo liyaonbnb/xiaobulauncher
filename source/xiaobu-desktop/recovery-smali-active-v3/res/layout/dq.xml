@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="85.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="85.0dp">
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="30.0dp" android:gravity="center" android:id="@id/a5z" android:layout_width="match_parent" android:layout_height="match_parent" android:text="15" />
+        <ImageView android:gravity="center" android:id="@id/iu" android:paddingLeft="13.0dp" android:paddingTop="25.0dp" android:paddingRight="13.0dp" android:paddingBottom="25.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/n0" />
+    </FrameLayout>
+    <View android:layout_width="match_parent" android:layout_height="1.0dp" />
+</FrameLayout>

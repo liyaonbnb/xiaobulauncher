@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ft" android:layout_width="0.0dp" android:layout_height="0.0dp" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_">
+        <ImageView android:id="@id/pd" android:background="@drawable/or" android:padding="@dimen/gm" android:layout_width="0.0dp" android:layout_height="match_parent" android:src="@drawable/ty" app:w1="w_" app:w8="@id/pe" app:wq="w_" app:wu="w_" />
+        <ImageView android:id="@id/pe" android:background="@drawable/or" android:padding="@dimen/gm" android:layout_width="0.0dp" android:layout_height="match_parent" android:src="@drawable/u0" app:w1="w_" app:w8="@id/pf" app:wp="@id/pd" app:wu="w_" />
+        <ImageView android:id="@id/pf" android:background="@drawable/or" android:padding="@dimen/gm" android:layout_width="0.0dp" android:layout_height="match_parent" android:src="@drawable/u1" app:w1="w_" app:w7="w_" app:wp="@id/pe" app:wu="w_" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

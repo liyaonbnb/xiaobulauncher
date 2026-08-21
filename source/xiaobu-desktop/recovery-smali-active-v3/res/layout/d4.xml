@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fp" android:tag="layout/popup_wallpaper_item_layout_0" android:padding="@dimen/lo" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.xiaobu.desktop.view.RoundedImageView android:id="@id/n9" android:layout_width="match_parent" android:layout_height="0.0dp" android:scaleType="centerCrop" app:w6="16:9" app:w7="w_" app:wq="w_" app:wu="w_" app:a5r="@dimen/gm" />
+    <ImageView android:id="@id/mq" android:padding="@dimen/m4" android:layout_width="@dimen/jo" android:layout_height="@dimen/jo" android:layout_marginBottom="@dimen/ms" android:layout_marginEnd="@dimen/ms" app:w1="w_" app:w7="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

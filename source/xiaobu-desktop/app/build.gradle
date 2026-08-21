@@ -1,0 +1,17 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.xiaobu.desktop"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.xiaobu.desktop"
+        minSdk 28
+        targetSdk 30
+        versionCode 320
+        versionName "2.1.8-xiaobu"
+    }
+}
+

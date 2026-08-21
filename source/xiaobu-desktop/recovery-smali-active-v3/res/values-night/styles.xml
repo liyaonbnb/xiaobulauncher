@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="nt" parent="@style/nr" />
+    <style name="nu" parent="@style/nr" />
+    <style name="nv" parent="@style/o0" />
+    <style name="nw" parent="@style/o1" />
+    <style name="nx" parent="@style/o2" />
+    <style name="ny" parent="@style/o3" />
+    <style name="nz" parent="@style/ob" />
+    <style name="ok" parent="@style/og" />
+    <style name="ol" parent="@style/oh" />
+    <style name="om" parent="@style/oi" />
+    <style name="on" parent="@style/og" />
+    <style name="oo" parent="@style/oi" />
+    <style name="op" parent="@style/p0" />
+    <style name="oq" parent="@style/p1" />
+    <style name="or" parent="@style/p2" />
+    <style name="os" parent="@style/p3" />
+    <style name="ot" parent="@style/p4" />
+    <style name="ou" parent="@style/p5" />
+    <style name="ov" parent="@style/p6" />
+    <style name="ow" parent="@style/p7" />
+    <style name="ox" parent="@style/p8" />
+    <style name="oy" parent="@style/po" />
+    <style name="oz" parent="@style/pp" />
+</resources>

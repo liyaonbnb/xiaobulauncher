@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/t3" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/or" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <androidx.viewpager2.widget.ViewPager2 android:id="@id/a9m" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <com.google.android.exoplayer2.ui.StyledPlayerView android:id="@id/a8w" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:a_b="a25" />
+    <FrameLayout android:id="@id/kg" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <ViewStub android:id="@id/uu" android:layout="@layout/a2" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <FrameLayout android:id="@id/kh" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <ViewStub android:id="@id/kl" android:layout="@layout/a5" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <ViewStub android:id="@id/uv" android:layout="@layout/a3" android:layout_width="match_parent" android:layout_height="wrap_content" app:w1="w_" app:w7="w_" app:wq="w_" />
+    <View android:id="@id/a8y" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/m5" android:layout_marginBottom="@dimen/dn" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:id="@id/se" android:background="@drawable/s_" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/mt"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="@dimen/a3p" android:textStyle="bold" android:textColor="@color/a7" android:layout_gravity="center_horizontal" android:id="@id/a7q" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="1个月会员" android:layout_marginStart="10.0dp" android:layout_marginEnd="10.0dp" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <LinearLayout android:gravity="center|bottom" android:orientation="horizontal" android:id="@id/g9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="30.0dp" android:layout_marginBottom="30.0dp" app:w1="w_" app:w7="w_" app:wq="w_" app:wt="@id/a7q">
+        <TextView android:textSize="@dimen/a3t" android:textColor="#dfb245" android:id="@id/a7_" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="¥" android:layout_marginEnd="2.0dp" app:vx="@id/a7w" app:w1="@id/a7w" app:w8="@id/a7w" app:wq="w_" />
+        <TextView android:textSize="@dimen/a3w" android:textStyle="bold" android:textColor="#dfb245" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/a7w" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="99.9" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

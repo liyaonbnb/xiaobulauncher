@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="b8" parent="@style/zu" />
+    <style name="be" parent="@style/zv" />
+    <style name="zu" parent="@style/db">
+        <item name="go">?android:colorError</item>
+    </style>
+    <style name="zv" parent="@style/dc">
+        <item name="go">?android:colorError</item>
+    </style>
+    <style name="zw" parent="@style/dj">
+        <item name="android:touchscreenBlocksFocus">true</item>
+        <item name="android:keyboardNavigationCluster">true</item>
+    </style>
+    <style name="ew" parent="@style/zw" />
+    <style name="te" parent="@android:style/Widget">
+        <item name="android:background">?hc</item>
+        <item name="android:stateListAnimator">@animator/a</item>
+        <item name="android:touchscreenBlocksFocus">true</item>
+        <item name="android:keyboardNavigationCluster">true</item>
+    </style>
+</resources>

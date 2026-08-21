@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:color="?gr" android:alpha="@dimen/rb" />
+    <item android:state_focused="true" android:color="?gr" android:alpha="@dimen/r7" />
+    <item android:color="?gr" android:alpha="@dimen/r9" android:state_hovered="true" />
+    <item android:color="?gr" android:alpha="@dimen/vq" />
+</selector>

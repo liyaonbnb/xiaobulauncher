@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:padding="@dimen/e8" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:id="@id/a6e" android:paddingLeft="@dimen/lo" android:paddingRight="@dimen/lo" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/zu" android:paddingHorizontal="@dimen/lo" app:w8="@id/dn" app:wq="w_" app:wu="w_" />
+    <ImageView android:id="@id/dn" android:layout_width="@dimen/g0" android:layout_height="@dimen/g0" android:src="@drawable/gf" app:w7="w_" app:wu="w_" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/y_" android:padding="@dimen/gm" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/m4" android:nestedScrollingEnabled="false" app:w1="w_" app:w7="w_" app:wq="w_" app:wt="@id/a6e" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-selector android:height="@dimen/a2g" android:width="@dimen/a2g"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:state_pressed="true" android:id="@id/x0" android:drawable="@drawable/oi" />
+    <item android:state_checked="true" android:id="@id/eg" android:drawable="@drawable/of" />
+    <item android:id="@id/a9v" android:drawable="@drawable/of" app:a9m="true" />
+    <item android:id="@id/a8k" android:drawable="@drawable/ol" />
+    <transition android:drawable="@drawable/oj" android:toId="@id/eg" android:fromId="@id/x0" />
+    <transition android:drawable="@drawable/oj" android:toId="@id/a9v" android:fromId="@id/x0" />
+    <transition android:drawable="@drawable/ok" android:toId="@id/a8k" android:fromId="@id/x0" />
+    <transition android:drawable="@drawable/og" android:toId="@id/x0" android:fromId="@id/eg" />
+    <transition android:drawable="@drawable/oh" android:toId="@id/a8k" android:fromId="@id/eg" />
+    <transition android:drawable="@drawable/og" android:toId="@id/x0" android:fromId="@id/a9v" />
+    <transition android:drawable="@drawable/on" android:toId="@id/x0" android:fromId="@id/a8k" />
+    <transition android:drawable="@drawable/om" android:toId="@id/eg" android:fromId="@id/a8k" />
+</animated-selector>

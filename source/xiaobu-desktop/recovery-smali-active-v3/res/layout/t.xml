@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.view.menu.ListMenuItemView android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:minWidth="196.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/kv" android:background="@drawable/b4" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="4.0dp" android:layout_marginBottom="4.0dp" />
+    <LinearLayout android:id="@id/ga" android:duplicateParentState="true" android:layout_width="match_parent" android:layout_height="?lu" style="@style/ic">
+        <RelativeLayout android:layout_gravity="center_vertical" android:duplicateParentState="true" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" style="@style/id">
+            <TextView android:textAppearance="?ab_" android:ellipsize="marquee" android:id="@id/a28" android:fadingEdge="horizontal" android:duplicateParentState="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:layout_alignParentTop="true" style="@style/ig" />
+            <TextView android:textAppearance="?abi" android:id="@id/zj" android:duplicateParentState="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:layout_below="@id/a28" style="@style/ig" />
+        </RelativeLayout>
+        <ImageView android:layout_gravity="center" android:id="@id/a0v" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:scaleType="center" style="@style/if" />
+    </LinearLayout>
+</androidx.appcompat.view.menu.ListMenuItemView>

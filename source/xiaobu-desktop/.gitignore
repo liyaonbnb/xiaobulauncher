@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+artifacts/
+*.iml
+local.properties
+recovery-smali/
+recovery-smali-active/
+recovery-smali-active-v2/
+recovery-smali-active-v3/build/

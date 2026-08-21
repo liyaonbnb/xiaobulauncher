@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/a2d" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:id="@id/a2_" style="?zt">
+        <ImageView android:id="@android:id/icon" style="?zs" />
+        <androidx.appcompat.widget.DialogTitle android:id="@id/bu" style="?zu" />
+    </LinearLayout>
+    <android.widget.Space android:id="@id/a29" android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/ox" />
+</LinearLayout>

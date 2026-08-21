@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ft" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:background="@drawable/sn" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginBottom="@dimen/dm" app:w1="w_" app:w7="w_" app:wf="0.82" app:wq="w_" app:x2="0.95">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/y1" android:paddingTop="@dimen/dm" android:paddingBottom="@dimen/dm" android:layout_width="0.0dp" android:layout_height="0.0dp" android:paddingStart="@dimen/lo" android:paddingVertical="@dimen/dm" app:w1="w_" app:wq="w_" app:wu="w_" app:x2="0.14" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/yf" android:paddingTop="@dimen/dm" android:paddingRight="@dimen/m4" android:paddingBottom="@dimen/dm" android:visibility="gone" android:layout_width="@dimen/mt" android:layout_height="0.0dp" android:paddingVertical="@dimen/dm" app:w1="w_" app:wp="@id/y1" app:wu="w_" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/xz" android:paddingTop="@dimen/dm" android:paddingRight="@dimen/m4" android:paddingBottom="@dimen/dm" android:layout_width="0.0dp" android:layout_height="0.0dp" android:paddingVertical="@dimen/dm" app:w1="w_" app:w7="w_" app:wp="@id/yf" app:wu="w_" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

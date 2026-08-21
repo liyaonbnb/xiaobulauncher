@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ft" android:tag="layout/status_free_item_turn_light_layout_0" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/er" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@id/ne" android:layout_width="0.0dp" android:layout_height="0.0dp" android:src="@drawable/h0" app:w1="w_" app:w6="1:1" app:wf="0.8" app:wq="w_" app:wu="w_" />
+        <ImageView android:id="@id/o7" android:layout_width="0.0dp" android:layout_height="0.0dp" android:src="@drawable/h1" app:w1="w_" app:w6="1:1" app:w7="w_" app:wf="0.8" app:wu="w_" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

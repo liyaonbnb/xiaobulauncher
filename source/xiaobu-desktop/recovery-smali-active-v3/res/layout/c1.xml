@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ft" android:background="@color/m8" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/es" android:background="@drawable/sn" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginBottom="@dimen/dm" app:w1="w_" app:w7="w_" app:wf="0.85" app:wq="w_" app:x2="0.9604">
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3p" android:textStyle="bold" android:gravity="bottom" android:id="@id/a7n" android:layout_width="wrap_content" android:layout_height="@dimen/gn" android:layout_marginTop="@dimen/dm" android:text="应用文件夹" app:w7="w_" app:wq="w_" app:wu="w_" />
+        <ImageView android:id="@id/pa" android:padding="@dimen/gm" android:layout_width="@dimen/fp" android:layout_height="@dimen/fp" android:layout_marginTop="@dimen/dm" android:src="@drawable/ku" android:layout_marginEnd="@dimen/f4" app:w7="w_" app:wu="w_" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3p" android:textStyle="bold" android:gravity="center" android:id="@id/ds" android:paddingLeft="@dimen/n4" android:paddingRight="@dimen/n4" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/gn" android:layout_marginTop="@dimen/dm" android:text="@string/un" android:paddingHorizontal="@dimen/n4" app:w7="w_" app:wu="w_" />
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@id/x_" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/n4" app:w1="w_" app:w7="w_" app:wq="w_" app:wt="@id/a7n">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/xt" android:layout_width="match_parent" android:layout_height="match_parent" />
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@id/zt" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/f4" app:w1="w_" app:w7="w_" app:wq="w_" app:wt="@id/a7n">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/yd" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="@dimen/m4" />
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

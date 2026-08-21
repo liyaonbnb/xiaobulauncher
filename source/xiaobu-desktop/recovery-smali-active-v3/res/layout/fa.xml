@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:id="@id/tm" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.helper.widget.Flow android:orientation="horizontal" android:id="@id/t9" android:layout_width="0.0dp" android:layout_height="@dimen/xj" app:i_="material_clock_display,material_clock_period_toggle" app:ph="@dimen/xk" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <include android:id="@id/t8" layout="@layout/f2" />
+    <include android:id="@id/te" layout="@layout/f4" />
+    <com.google.android.material.timepicker.ClockFaceView android:layout_gravity="center" android:id="@id/t_" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="28.0dp" app:w7="w_" app:wq="w_" app:wt="@id/t9" />
+</merge>

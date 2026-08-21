@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.xiaobu.desktop" platformBuildVersionCode="35" platformBuildVersionName="15">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.UPDATE_DEVICE_STATS"/>
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"/>
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.GPS_ALTITUDE_CHANGE"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+    <uses-feature android:name="android.hardware.camera"/>
+    <uses-permission android:name="android.permission.BYD_CAMERA"/>
+    <uses-permission android:name="android.permission.BYDAUTO_INSTRUMENT_COMMON"/>
+    <uses-permission android:name="android.permission.BYDAUTO_BODYWORK_COMMON"/>
+    <uses-permission android:name="android.permission.BYDAUTO_BODYWORK_GET"/>
+    <uses-permission android:name="android.permission.BYDAUTO_STATISTIC_GET"/>
+    <uses-permission android:name="android.permission.BYDAUTO_POWER_GET"/>
+    <uses-permission android:name="android.permission.BYDAUTO_POWER_SET"/>
+    <uses-permission android:name="android.permission.BYDAUTO_SPECIAL_SET"/>
+    <uses-permission android:name="android.permission.BYDAUTO_PANORAMA_COMMON"/>
+    <uses-permission android:name="android.permission.BYDAUTO_PANORAMA_GET"/>
+    <uses-permission android:name="android.permission.BYDAUTO_PANORAMA_SET"/>
+    <uses-permission android:name="android.permission.BYDAUTO_VIDEO_SET"/>
+    <uses-permission android:name="android.permission.BYDAUTO_VIDEO_GET"/>
+    <uses-permission android:name="android.permission.BYDAUTO_GEARBOX_GET"/>
+    <uses-permission android:name="com.byd.ditrainer.permission.CORE"/>
+    <uses-permission android:name="com.byd.autovoice.permission.thirdapp"/>
+    <uses-permission android:name="com.byd.autovoice.permission.tts"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.RESTART_PACKAGES"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.BYDAUTO_AUDIO_SET"/>
+    <uses-permission android:name="android.permission.BYDAUTO_SETTING_SET"/>
+    <uses-permission android:name="android.permission.BYDAUTO_LIGHT_SET"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <permission android:name="com.xiaobu.desktop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.xiaobu.desktop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/b" android:extractNativeLibs="false" android:fullBackupContent="@xml/a" android:hardwareAccelerated="true" android:icon="@mipmap/a" android:label="@string/be" android:largeHeap="true" android:name="com.xiaobu.desktop.App" android:networkSecurityConfig="@xml/d" android:requestLegacyExternalStorage="true" android:roundIcon="@mipmap/c" android:supportsRtl="false" android:theme="@style/od">
+        <meta-data android:name="design_width_in_dp" android:value="1920"/>
+        <meta-data android:name="design_height_in_dp" android:value="1080"/>
+        <receiver android:exported="true" android:name="com.xiaobu.desktop.broadcast_receiver.LegacyActionReceiver">
+            <intent-filter>
+                <action android:name="com.lmy.desktop.start"/>
+                <action android:name="com.lmy.desktop.show_float_map"/>
+                <action android:name="com.lmy.desktop.hide_float_map"/>
+                <action android:name="com.lmy.desktop.show_float_music"/>
+                <action android:name="com.lmy.desktop.hide_float_music"/>
+                <action android:name="com.lmy.desktop.show_nav_bar"/>
+                <action android:name="com.lmy.desktop.hide_nav_bar"/>
+                <action android:name="com.lmy.desktop.show_top_bar"/>
+                <action android:name="com.lmy.desktop.hide_top_bar"/>
+                <action android:name="com.lmy.desktop.show_desktop_lyrics"/>
+                <action android:name="com.lmy.desktop.hide_desktop_lyrics"/>
+                <action android:name="com.lmy.desktop.show_desktop_widgets"/>
+                <action android:name="com.lmy.desktop.hide_desktop_widgets"/>
+            </intent-filter>
+        </receiver>        <receiver android:exported="true" android:name="com.xiaobu.desktop.broadcast_receiver.DesktopStartReceiver">
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.start"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="true" android:name="com.xiaobu.desktop.broadcast_receiver.ShowFloatReceiver">
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.show_float_map"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.hide_float_map"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.show_float_music"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.hide_float_music"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.show_nav_bar"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.hide_nav_bar"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.show_top_bar"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.hide_top_bar"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.show_desktop_lyrics"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.hide_desktop_lyrics"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.show_desktop_widgets"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.xiaobu.desktop.hide_desktop_widgets"/>
+            </intent-filter>
+        </receiver>
+        <service android:enabled="true" android:exported="true" android:foregroundServiceType="mediaPlayback" android:label="@string/be" android:name="com.xiaobu.desktop.service.CarAccessibilityService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService"/>
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/e"/>
+        </service>
+        <service android:enabled="true" android:exported="false" android:foregroundServiceType="mediaPlayback" android:name="com.xiaobu.desktop.service.KeepAliveService"/>
+        <service android:enabled="true" android:exported="false" android:foregroundServiceType="mediaPlayback" android:name="com.xiaobu.desktop.service.ThirdPartyTtsBridgeService" android:process="com.byd.automap"/>
+        <service android:exported="true" android:name="com.xiaobu.desktop.service.CarMusicControlService" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService"/>
+            </intent-filter>
+        </service>
+        <service android:enabled="true" android:exported="false" android:name="com.xiaobu.desktop.service.SideslipBackService"/>
+        <service android:enabled="true" android:exported="false" android:name="com.xiaobu.desktop.service.SuspensionBallService"/>
+        <service android:enabled="true" android:exported="false" android:name="com.xiaobu.desktop.service.DesktopRoundedCornersService"/>
+        <service android:enabled="true" android:exported="false" android:foregroundServiceType="mediaPlayback" android:name="com.xiaobu.desktop.service.DesktopFloatingLyricsService"/>
+        <service android:enabled="true" android:exported="false" android:name="com.xiaobu.desktop.service.EngineMotorSpeedService"/>
+        <receiver android:exported="true" android:name="com.xiaobu.desktop.broadcast_receiver.SDMemoryCardBroadcastReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_MOUNTED"/>
+                <action android:name="android.intent.action.MEDIA_UNMOUNTED"/>
+                <data android:scheme="file"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="true" android:enabled="true" android:exported="true" android:name="com.xiaobu.desktop.broadcast_receiver.StartBootReceiver" android:priority="9900">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="android.intent.action.ACTION_SHUTDOWN"/>
+                <action android:name="com.byd.action.IGNITION_ON"/>
+                <action android:name="com.byd.action.ACC_ON"/>
+                <action android:name="com.byd.action.VEHICLE_UNLOCK"/>
+                <action android:name="com.byd.action.POWER_ON"/>
+                <action android:name="com.byd.action.SYSTEM_WAKEUP"/>
+                <action android:name="com.byd.action.AUTO_START"/>
+                <action android:name="com.byd.dilink.action.WAKEUP"/>
+                <action android:name="com.dilink.action.BOOT_COMPLETED"/>
+                <action android:name="com.byd.ivi.action.SYSTEM_READY"/>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.USER_PRESENT"/>
+                <action android:name="android.intent.action.SCREEN_ON"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.HOME"/>
+            </intent-filter>
+            <intent-filter android:priority="2147483647">
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <activity android:configChanges="keyboardHidden|orientation|uiMode|screenSize" android:enabled="false" android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTask" android:name="com.xiaobu.desktop.ui.activity.MainActivity" android:screenOrientation="unspecified" android:taskAffinity="" android:theme="@style/rv" android:windowSoftInputMode="stateHidden|adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.HOME"/>
+                <category android:name="android.intent.category.HOME_ONLY"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity-alias android:enabled="true" android:excludeFromRecents="true" android:exported="true" android:name="com.xiaobu.desktop.ui.activity.SplashActivity" android:targetActivity="com.xiaobu.desktop.ui.activity.MainActivity" android:theme="@style/rv">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
+        <activity android:configChanges="keyboardHidden|orientation|uiMode|screenSize" android:excludeFromRecents="true" android:exported="true" android:launchMode="standard" android:name="com.xiaobu.desktop.ui.activity.InstrumentAdbTransparentActivity" android:resizeableActivity="true" android:screenOrientation="unspecified" android:taskAffinity="com.xiaobu.desktop.instrument" android:theme="@style/pq"/>
+        <service android:enabled="true" android:exported="false" android:name="com.xiaobu.desktop.service.NormalNaviFloatingService"/>
+        <provider android:authorities="com.xiaobu.desktop.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/c"/>
+        </provider>
+        <provider android:authorities="com.xiaobu.desktop.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
+        </provider>
+        <service android:directBootAware="true" android:exported="false" android:name="androidx.room.MultiInstanceInvalidationService"/>
+        <receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.yanzhenjie.recyclerview.SwipeMenuLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:is="@id/a14" app:xt="@id/a15" app:a69="@id/a16"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.yanzhenjie.recyclerview.SwipeMenuView android:id="@id/a15" android:layout_width="wrap_content" android:layout_height="match_parent" />
+    <FrameLayout android:id="@id/a14" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.yanzhenjie.recyclerview.SwipeMenuView android:id="@id/a16" android:layout_width="wrap_content" android:layout_height="match_parent" />
+</com.yanzhenjie.recyclerview.SwipeMenuLayout>

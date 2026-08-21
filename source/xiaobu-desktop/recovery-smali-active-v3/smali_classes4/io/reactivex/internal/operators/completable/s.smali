@@ -1,0 +1,43 @@
+.class public final Lio/reactivex/internal/operators/completable/s;
+.super Le7/c;
+.source "SourceFile"
+
+
+# instance fields
+.field public final a:Le7/h;
+
+
+# direct methods
+.method public constructor <init>(Le7/h;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Le7/c;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Lio/reactivex/internal/operators/completable/s;->a:Le7/h;
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+
+# virtual methods
+.method public y0(Le7/e;)V
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Lio/reactivex/internal/operators/completable/s;->a:Le7/h;
+
+    .line 2
+    .line 3
+    invoke-interface {v0, p1}, Le7/h;->a(Le7/e;)V
+
+    .line 4
+    .line 5
+    .line 6
+    return-void
+.end method

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:background="@color/a7" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/sn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/f4" android:alpha="0.0" app:w7="w_" app:wq="w_" app:wu="w_">
+        <com.xiaobu.desktop.view.MiSansTextClock android:textSize="@dimen/a3z" android:textColor="#9affffff" android:id="@id/a8_" android:paddingBottom="@dimen/m4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:shadowColor="#80000000" android:shadowDx="6.0" android:shadowDy="6.0" android:shadowRadius="8.0" android:textDirection="locale" android:paddingEnd="@dimen/m4" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:timeZone="Asia/Shanghai" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <com.xiaobu.desktop.view.MiSansTextClock android:textSize="@dimen/a3n" android:textColor="#98ffffff" android:id="@id/a88" android:paddingBottom="@dimen/m4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="#80000000" android:shadowDx="6.0" android:shadowDy="6.0" android:shadowRadius="8.0" android:paddingEnd="@dimen/m4" android:layout_marginStart="@dimen/gm" android:format12Hour="MM月dd日" android:format24Hour="MM月dd日" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3n" android:textColor="#98ffffff" android:id="@id/a66" android:paddingBottom="@dimen/m4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:shadowColor="#80000000" android:shadowDx="6.0" android:shadowDy="6.0" android:shadowRadius="8.0" android:paddingEnd="@dimen/m4" android:layout_marginStart="@dimen/gm" />
+        </LinearLayout>
+    </LinearLayout>
+    <com.xiaobu.desktop.view.MiSansTextView android:textColor="#64ffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/gn" android:text="长按屏幕即可退出熄屏哦～" app:w1="w_" app:w7="w_" app:wq="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

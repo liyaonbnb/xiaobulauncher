@@ -1,0 +1,1530 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a">Navigate home</string>
+    <string name="b">Navigate up</string>
+    <string name="c">More options</string>
+    <string name="d">Done</string>
+    <string name="e">See all</string>
+    <string name="f">Choose an app</string>
+    <string name="g">OFF</string>
+    <string name="h">ON</string>
+    <string name="i">Alt+</string>
+    <string name="j">Ctrl+</string>
+    <string name="k">delete</string>
+    <string name="l">enter</string>
+    <string name="m">Function+</string>
+    <string name="n">Meta+</string>
+    <string name="o">Shift+</string>
+    <string name="p">space</string>
+    <string name="q">Sym+</string>
+    <string name="r">Menu+</string>
+    <string name="s">Search…</string>
+    <string name="t">Clear query</string>
+    <string name="u">Search query</string>
+    <string name="v">Search</string>
+    <string name="w">Submit query</string>
+    <string name="x">Voice search</string>
+    <string name="y">Share with</string>
+    <string name="z">Share with %s</string>
+    <string name="a0">Collapse</string>
+    <string name="a1">关于</string>
+    <string name="a2">无障碍</string>
+    <string name="a3">熄火时禁止主动关闭无障碍</string>
+    <string name="a4">关闭状态=熄火时主动关闭无障碍，打开状态=熄火时不主动关闭无障碍</string>
+    <string name="a5">跳转无障碍设置失败，请尝试手动打开</string>
+    <string name="a6">无障碍是DiStyle核心运行所需权限，提供四种方式，如遇到掉权限请尝试切换</string>
+    <string name="a7">无障碍保活方式</string>
+    <string name="a8">检测无障碍失效执行</string>
+    <string name="a9">DiStyle检测到无障碍丢失时执行下列方式</string>
+    <string name="a_">无障碍方式1开机延迟检测无障碍时间 当前时间(%s s)</string>
+    <string name="aa">无障碍权限丢失</string>
+    <string name="ab">无障碍保护方式1时间</string>
+    <string name="ac">无障碍保护方式1开机延迟检测时间（检测无障碍是否丢失）</string>
+    <string name="ad">重启无障碍(不稳定)</string>
+    <string name="ae">关闭</string>
+    <string name="af">双击</string>
+    <string name="ag">我已仔细阅读</string>
+    <string name="ah">长按</string>
+    <string name="ai">不处理</string>
+    <string name="aj">打开</string>
+    <string name="ak">置顶</string>
+    <string name="al">重启桌面</string>
+    <string name="am">恢复默认</string>
+    <string name="an">保存配置</string>
+    <string name="ao">提示弹窗</string>
+    <string name="ap">单击</string>
+    <string name="aq">取消置顶</string>
+    <string name="ar">ADB连接失败，请检查ADB调试是否开启～</string>
+    <string name="as">ADB连接失败请重试</string>
+    <string name="at">ADB未授权</string>
+    <string name="au">ADB暂未授权</string>
+    <string name="av">添加自动化</string>
+    <string name="aw">全部应用</string>
+    <string name="ax">当前已是最新版本</string>
+    <string name="ay">氛围灯律动</string>
+    <string name="az">氛围灯律动方案</string>
+    <string name="b0">自定义</string>
+    <string name="b1">自定义律动</string>
+    <string name="b2">DiStyle(跟随音乐)</string>
+    <string name="b3">android.os.SystemProperties</string>
+    <string name="b4">androidx.startup</string>
+    <string name="b5">3D旋转</string>
+    <string name="b6">默认水平</string>
+    <string name="b7">过渡渐变</string>
+    <string name="b8">扇形</string>
+    <string name="b9">翻转</string>
+    <string name="b_">旋转</string>
+    <string name="ba">挤压过渡</string>
+    <string name="bb">倾斜</string>
+    <string name="bc">应用中心</string>
+    <string name="bd">程序出错请联系开发者</string>
+    <string name="be">Di Style</string>
+    <string name="bf">distyle</string>
+    <string name="bg">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
+    <string name="bh">授权成功啦～</string>
+    <string name="bi">快捷名称</string>
+    <string name="bj">毛玻璃</string>
+    <string name="bk">半透明</string>
+    <string name="bl">纯色</string>
+    <string name="bm">透明</string>
+    <string name="bn">/sdcard/DiStyleRes/DistyleSetting.backup</string>
+    <string name="bo">找不到备份文件</string>
+    <string name="bp">/sdcard/DiStyleRes/DistyleSetting.backup</string>
+    <string name="bq">路径：</string>
+    <string name="br">绑定自动化任务</string>
+    <string name="bs">com.google.android.material.bottomsheet.BottomSheetBehavior</string>
+    <string name="bt">Collapse the bottom sheet</string>
+    <string name="bu">Expand the bottom sheet</string>
+    <string name="bv">Expand halfway</string>
+    <string name="bw">Drag handle double-tapped</string>
+    <string name="bx">Drag handle</string>
+    <string name="by">呼吸</string>
+    <string name="bz">亮度变化间隔</string>
+    <string name="c0">亮度频率</string>
+    <string name="c1">最大亮度</string>
+    <string name="c2">最小亮度</string>
+    <string name="c3">点击加载更多</string>
+    <string name="c4">没有更多数据</string>
+    <string name="c5">加载失败，点击重试</string>
+    <string name="c6">加载中...</string>
+    <string name="c7">申请权限</string>
+    <string name="c8">确定</string>
+    <string name="c9">自定义</string>
+    <string name="c_">禁用</string>
+    <string name="ca">恢复</string>
+    <string name="cb">极速设置</string>
+    <string name="cc">去开启</string>
+    <string name="cd">导入备份</string>
+    <string name="ce">跳转设置</string>
+    <string name="cf">选择</string>
+    <string name="cg">设置</string>
+    <string name="ch">设置时间</string>
+    <string name="ci">设置壁纸</string>
+    <string name="cj">设置</string>
+    <string name="ck">Answer</string>
+    <string name="cl">Video</string>
+    <string name="cm">Decline</string>
+    <string name="cn">Hang Up</string>
+    <string name="co">Incoming call</string>
+    <string name="cp">Ongoing call</string>
+    <string name="cq">Screening an incoming call</string>
+    <string name="cr">车控权限授权成功</string>
+    <string name="cs">车控授权申请中</string>
+    <string name="ct">车控权限未授予</string>
+    <string name="cu" formatted="false">车机信息:%s &amp; %s &amp; %s</string>
+    <string name="cv">自定义快捷自动化</string>
+    <string name="cw">电量续航/电耗</string>
+    <string name="cx">燃油续航/油耗</string>
+    <string name="cy">本次里程&amp;能耗(EV)</string>
+    <string name="cz">本次里程&amp;能耗(HEV)</string>
+    <string name="d0">车控组件</string>
+    <string name="d1">地图组件</string>
+    <string name="d2">音乐组件</string>
+    <string name="d3">发动机/电机转速</string>
+    <string name="d4">Di Style</string>
+    <string name="d5">胎压组件</string>
+    <string name="d6">应用组件</string>
+    <string name="d7">天气组件</string>
+    <string name="d8">深浅色</string>
+    <string name="d9">桌面模式</string>
+    <string name="d_">桌面音乐</string>
+    <string name="da">导航栏</string>
+    <string name="db">侧滑手势</string>
+    <string name="dc">状态栏</string>
+    <string name="dd">悬浮支持</string>
+    <string name="de">桌面UI</string>
+    <string name="df">中控显示</string>
+    <string name="dg">Characters entered %1$d of %2$d</string>
+    <string name="dh">Character limit exceeded %1$d of %2$d</string>
+    <string name="di">%1$d/%2$d</string>
+    <string name="dj">强制%s</string>
+    <string name="dk">智能%s</string>
+    <string name="dl">选择自动化任务</string>
+    <string name="dm">选择自定义图标</string>
+    <string name="dn">选择图标来源</string>
+    <string name="do">清理成功</string>
+    <string name="dp">清理</string>
+    <string name="dq">清理缓存</string>
+    <string name="dr">清理缓存成功</string>
+    <string name="ds">恢复默认成功～</string>
+    <string name="dt">Clear text</string>
+    <string name="du">确定下载到本地</string>
+    <string name="dv">点击下载云端数据将覆盖本地设置数据</string>
+    <string name="dw">云端设置数据下载成功 点击重启生效</string>
+    <string name="dx">已下载到本地</string>
+    <string name="dy">已上传到云端</string>
+    <string name="dz">设置上传</string>
+    <string name="e0">设置下载</string>
+    <string name="e1">确定上传到云端</string>
+    <string name="e2">云端已有数据点击上传将覆盖云端设置数据</string>
+    <string name="e3">云同步功能需要VIP</string>
+    <string name="e4">请注意仪表显示会默认关闭桌面组件动画效果</string>
+    <string name="e5">仪表显示</string>
+    <string name="e6">颜色切换周期</string>
+    <string name="e7">颜色频率</string>
+    <string name="e8">颜色最大</string>
+    <string name="e9">颜色最小</string>
+    <string name="e_">颜色随机</string>
+    <string name="ea">颜色成功设置为 %s</string>
+    <string name="eb">公司</string>
+    <string name="ec">"条件联动任务操作说明:
+长按分组展开更多、长按每一条自动化任务展开更多可删除本任务 删除操作自动进行保存 编辑某个任务中的条件或者执行任务后需要手动点击右下角的保存按钮进行数据保存"</string>
+    <string name="ed">13.x控制器刷仪表浅色主题自动UI修复</string>
+    <string name="ee">13.x控制器刷自动UI修复</string>
+    <string name="ef">18.x控制器仪表显示</string>
+    <string name="eg">18.x控制器开机仪表投屏显示模式配置-仅支持18.x控制器</string>
+    <string name="eh">Copy</string>
+    <string name="ei">Custom</string>
+    <string name="ej">Select a Color</string>
+    <string name="ek">Presets</string>
+    <string name="el">Select</string>
+    <string name="em">Transparency</string>
+    <string name="en">自定义</string>
+    <string name="eo">自定义呼吸</string>
+    <string name="ep">"自定义分组操作说明:
+往左侧滑动自定义分组联动列表展开更多可删除本分组 删除分组后分组下的自动化任务不会删除而是默认移动到未分组下 未分组不支持删除和修改"</string>
+    <string name="eq">自定义图标</string>
+    <string name="er">自定义图标目录为空</string>
+    <string name="es">未找到自定义图标目录：</string>
+    <string name="et">"检测到以下自定义图标命名重复（不区分后缀名）：
+"</string>
+    <string name="eu">请确保每个图标文件名唯一（不包含后缀名），否则可能导致图标加载异常。</string>
+    <string name="ev">"自定义图标说明： 
+图标存放路径:文件管理器>DiStyleRes>CustomIcon 
+需要同时设置深浅色模式下的图标 
+深色模式下显示的图标命名以_dark结尾 
+浅色模式下显示的图标命名以_light结尾 
+请注意1.0.9版本起不再限制图标的后缀名为.png 但仍需要文件名保持唯一和文档一一对应 
+支持动态图标例如apng、webp、gif、avif格式 
+例如: 
+icon_map_default_logo_light.png 
+icon_map_default_logo_dark.webp 
+icon_map_home_dark.gif 
+icon_map_home_light.avif 
+状态栏自定义图标 
+状态栏左上角Logo图标 
+icon_top_bar_left_logo_dark 
+icon_top_bar_left_logo_light 
+状态栏右上角Logo图标 
+icon_top_bar_right_logo_dark 
+icon_top_bar_right_logo_light 
+悬浮球Logo图标 
+icon_suspension_ball_logo_dark 
+icon_suspension_ball_logo_light 
+油量图标 
+icon_status_fuel_dark 
+icon_status_fuel_light 
+电量图标 
+icon_status_electricity_dark 
+icon_status_electricity_light 
+以下是桌面组件自定义图标的对应关系: 
+地图组件： 
+地图图标 
+icon_map_default_logo_dark 
+icon_map_default_logo_light 
+地图回家图标 
+icon_map_home_dark 
+icon_map_home_light 
+地图去公司图标 
+icon_map_company_dark 
+icon_map_company_light 
+音乐组件： 
+默认音乐Logo图标 
+icon_music_default_logo_dark 
+icon_music_default_logo_light 
+音乐组件上一首 
+icon_music_pre_dark 
+icon_music_pre_light 
+音乐组件下一首 
+icon_music_next_dark 
+icon_music_next_light 
+音乐组件播放 
+icon_music_play_dark 
+icon_music_play_light 
+音乐组件暂停 
+icon_music_pause_dark 
+icon_music_pause_light 
+车控组件： 
+默认车控Logo图标 
+icon_car_default_logo_dark 
+icon_car_default_logo_light 
+胎压组件： 
+默认胎压Logo图标 
+icon_tyre_car_logo_dark 
+icon_tyre_car_logo_light 
+Distyle组件： 
+默认原生桌面Logo图标 
+icon_byd_launcher_logo_dark 
+icon_byd_launcher_logo_light 
+导航栏自定义图标 
+应用中心图标 
+icon_nav_app_list_light 
+icon_nav_app_list_dark 
+返回按钮图标 
+icon_nav_back_light 
+icon_nav_back_dark 
+回到主页图标 
+icon_nav_home_light 
+icon_nav_home_dark 
+设置图标 
+icon_nav_setting_light 
+icon_nav_setting_dark 
+HiCar图标 
+icon_nav_hicar_light 
+icon_nav_hicar_dark 
+CarPlay图标 
+icon_nav_carplay_light 
+icon_nav_carplay_dark 
+锁屏图标 
+icon_nav_lock_screen_light 
+icon_nav_lock_screen_dark 
+座椅记忆1位置图标 
+icon_nav_seat_memory_1_light 
+icon_nav_seat_memory_1_dark 
+座椅记忆2位置图标 
+icon_nav_seat_memory_2_light 
+icon_nav_seat_memory_2_dark 
+分屏图标 
+icon_nav_split_screen_light 
+icon_nav_split_screen_dark 
+风量调节减小风量图标 
+icon_nav_wind_level_subtraction_light 
+icon_nav_wind_level_subtraction_dark 
+风量调节增大风量图标 
+icon_nav_wind_level_addition_light 
+icon_nav_wind_level_addition_dark 
+主驾温度调节升高温度 
+icon_nav_left_temperature_level_addition_light 
+icon_nav_left_temperature_level_addition_dark 
+主驾温度调节降低温度 
+icon_nav_left_temperature_level_subtraction_light 
+icon_nav_left_temperature_level_subtraction_dark 
+副驾温度调节升高温度 
+icon_nav_right_temperature_level_addition_light 
+icon_nav_right_temperature_level_addition_dark 
+副驾温度调节降低温度 
+icon_nav_right_temperature_level_subtraction_light 
+icon_nav_right_temperature_level_subtraction_dark 
+空调开关按钮 
+icon_nav_ac_open_light 
+icon_nav_ac_close_light 
+icon_nav_ac_open_dark 
+icon_nav_ac_close_dark 
+AC开关按钮 
+icon_nav_ac_ac_open_light 
+icon_nav_ac_ac_close_light 
+icon_nav_ac_ac_open_dark 
+icon_nav_ac_ac_close_dark 
+自动空调开关按钮 
+icon_nav_ac_auto_open_light 
+icon_nav_ac_auto_close_light 
+icon_nav_ac_auto_open_dark 
+icon_nav_ac_auto_close_dark 
+外循环开关按钮(close状态就是内循环的图标) 
+icon_nav_ac_outside_cycle_open_light 
+icon_nav_ac_outside_cycle_close_light 
+icon_nav_ac_outside_cycle_open_dark 
+icon_nav_ac_outside_cycle_close_dark 
+前除霜开关按钮 
+icon_nav_ac_front_defrost_open_light 
+icon_nav_ac_front_defrost_close_light 
+icon_nav_ac_front_defrost_open_dark 
+icon_nav_ac_front_defrost_close_dark 
+空调快速清洁开关按钮 
+icon_nav_ac_quick_clean_open_light 
+icon_nav_ac_quick_clean_close_light 
+icon_nav_ac_quick_clean_open_dark 
+icon_nav_ac_quick_clean_close_dark 
+空调MAX开关按钮 
+icon_nav_ac_max_open_light 
+icon_nav_ac_max_close_light 
+icon_nav_ac_max_open_dark 
+icon_nav_ac_max_close_dark 
+后除霜开关按钮 
+icon_nav_ac_rear_defrost_open_light 
+icon_nav_ac_rear_defrost_close_light 
+icon_nav_ac_rear_defrost_open_dark 
+icon_nav_ac_rear_defrost_close_dark 
+方向盘加热开关按钮 
+icon_nav_ac_steering_wheel_heating_open_light 
+icon_nav_ac_steering_wheel_heating_close_light 
+icon_nav_ac_steering_wheel_heating_open_dark 
+icon_nav_ac_steering_wheel_heating_close_dark 
+通风开关按钮 
+icon_nav_ac_ventilation_open_light 
+icon_nav_ac_ventilation_close_light 
+icon_nav_ac_ventilation_open_dark 
+icon_nav_ac_ventilation_close_dark 
+主驾驶座椅加热开关按钮 
+icon_nav_ac_left_seat_heating_close_light 
+icon_nav_ac_left_seat_heating_open_1_light 
+icon_nav_ac_left_seat_heating_open_2_light 
+icon_nav_ac_left_seat_heating_close_dark 
+icon_nav_ac_left_seat_heating_open_1_dark 
+icon_nav_ac_left_seat_heating_open_2_dark 
+主驾驶座椅通风开关按钮 
+icon_nav_ac_left_seat_ventilation_close_light 
+icon_nav_ac_left_seat_ventilation_open_1_light 
+icon_nav_ac_left_seat_ventilation_open_2_light 
+icon_nav_ac_left_seat_ventilation_close_dark 
+icon_nav_ac_left_seat_ventilation_open_1_dark 
+icon_nav_ac_left_seat_ventilation_open_2_dark 
+副驾驶座椅加热开关按钮 
+icon_nav_ac_right_seat_heating_close_light 
+icon_nav_ac_right_seat_heating_open_1_light 
+icon_nav_ac_right_seat_heating_open_2_light 
+icon_nav_ac_right_seat_heating_close_dark 
+icon_nav_ac_right_seat_heating_open_1_dark 
+icon_nav_ac_right_seat_heating_open_2_dark 
+副驾驶座椅通风开关按钮 
+icon_nav_ac_right_seat_ventilation_close_light 
+icon_nav_ac_right_seat_ventilation_open_1_light 
+icon_nav_ac_right_seat_ventilation_open_2_light 
+icon_nav_ac_right_seat_ventilation_close_dark 
+icon_nav_ac_right_seat_ventilation_open_1_dark 
+icon_nav_ac_right_seat_ventilation_open_2_dark 
+正在运行APP图标 
+icon_nav_running_light 
+icon_nav_running_dark 
+导航栏点击播放的动图 
+点击回到主页播放的动态图标 
+icon_nav_home_animation_light 
+icon_nav_home_animation_dark 
+点击应用中心播放的动态图标 
+icon_nav_app_list_animation_light 
+icon_nav_app_list_animation_dark 
+点击返回播放的动态图标 
+icon_nav_back_animation_light 
+icon_nav_back_animation_dark 
+点击锁屏播放的动态图标 
+icon_nav_lock_screen_animation_light 
+icon_nav_lock_screen_animation_dark 
+点击座椅位置1播放的动态图标 
+icon_nav_seat_memory_1_animation_light 
+icon_nav_seat_memory_1_animation_dark 
+点击座椅位置2播放的动态图标 
+icon_nav_seat_memory_2_animation_light 
+icon_nav_seat_memory_2_animation_dark 
+点击设置播放的动态图标 
+icon_nav_setting_animation_light 
+icon_nav_setting_animation_dark 
+点击分屏播放的动态图标 
+icon_nav_split_animation_light 
+icon_nav_split_animation_dark 
+点击正在运行APP图标 
+icon_nav_running_animation_light 
+icon_nav_running_animation_dark 
+主驾温度调节(小)升高温度 
+icon_nav_left_temperature_small_level_addition_light 
+icon_nav_left_temperature_small_level_addition_dark 
+主驾温度调节(小)降低温度 
+icon_nav_left_temperature_small_level_subtraction_light 
+icon_nav_left_temperature_small_level_subtraction_dark 
+副驾温度调节(小)升高温度 
+icon_nav_right_temperature_small_level_addition_light 
+icon_nav_right_temperature_small_level_addition_dark 
+副驾温度调节(小)降低温度 
+icon_nav_right_temperature_small_level_subtraction_light 
+icon_nav_right_temperature_small_level_subtraction_dark 
+最近任务图标 
+icon_nav_recent_tasks_light 
+icon_nav_recent_tasks_dark 
+点击最近任务图标播放的动态图标 
+icon_nav_recent_tasks_animation_light 
+icon_nav_recent_tasks_animation_dark 
+风量调节(小)减小风量图标 
+icon_nav_wind_small_level_subtraction_light 
+icon_nav_wind_small_level_subtraction_dark 
+风量调节(小)增大风量图标 
+icon_nav_wind_small_level_addition_light 
+icon_nav_wind_small_level_addition_dark 
+导航栏车控图标 
+icon_nav_car_control_light 
+icon_nav_car_control_dark 
+导航栏车控点击播放图标 
+icon_nav_car_control_animation_light 
+icon_nav_car_control_animation_dark 
+导航栏车辆设置图标 
+icon_nav_car_setting_light 
+icon_nav_car_setting_dark 
+导航栏车辆设置点击播放图标 
+icon_nav_car_setting_animation_light 
+icon_nav_car_setting_animation_dark 
+导航栏空调弹窗图标 
+icon_nav_ac_dialog_light 
+icon_nav_ac_dialog_dark 
+导航栏空调弹窗点击播放图标 
+icon_nav_ac_dialog_animation_light 
+icon_nav_ac_dialog_animation_dark 
+导航栏旋转屏幕图标 
+icon_nav_rotate_screen_light 
+icon_nav_rotate_screen_dark 
+导航栏旋转屏幕图标点击播放图标 
+icon_nav_rotate_screen_animation_light 
+icon_nav_rotate_screen_animation_dark 
+画中画显示隐藏图标 
+icon_nav_pip_switch_light 
+icon_nav_pip_switch_dark 
+画中画显示隐藏图标点击播放图标 
+icon_nav_pip_switch_animation_light 
+icon_nav_pip_switch_animation_dark 
+比亚迪系统空调图标 
+icon_nav_system_ac_light 
+icon_nav_system_ac_dark 
+比亚迪系统空调图标点击播放图标 
+icon_nav_system_ac_animation_light 
+icon_nav_system_ac_animation_dark 
+画中画交换位置图标 
+icon_pip_exchange_light 
+icon_pip_exchange_dark 
+空调负离子图标 
+icon_nav_ac_anion_open_light 
+icon_nav_ac_anion_close_light 
+icon_nav_ac_anion_open_dark 
+icon_nav_ac_anion_close_dark 
+悬浮地图图标 
+icon_nav_float_map_light 
+icon_nav_float_map_dark 
+悬浮地图图标图标点击播放图标 
+icon_nav_float_map_animation_light 
+icon_nav_float_map_animation_dark 
+悬浮音乐图标 
+icon_nav_float_music_light 
+icon_nav_float_music_dark 
+悬浮音乐图标图标点击播放图标 
+icon_nav_float_music_animation_light 
+icon_nav_float_music_animation_dark 
+悬浮空调面板背景横屏 
+icon_ac_dialog_landscape_bg_light 
+icon_ac_dialog_landscape_bg_dark 
+悬浮空调面板背景竖屏 
+icon_ac_dialog_portrait_bg_light 
+icon_ac_dialog_portrait_bg_dark 
+截图图标 
+icon_nav_screenshot_light 
+icon_nav_screenshot_dark 
+截图图标点击播放图标 
+icon_nav_screenshot_animation_light 
+icon_nav_screenshot_animation_dark 
+小憩模式图标 
+icon_nav_nap_mode_light 
+icon_nav_nap_mode_dark 
+小憩模式图标点击播放图标 
+icon_nav_nap_mode_animation_light 
+icon_nav_nap_mode_animation_dark 
+APP检查更新图标 
+icon_nav_app_update_light 
+icon_nav_app_update_dark 
+APP检查更新图标点击播放图标 
+icon_nav_app_update_animation_light 
+icon_nav_app_update_animation_dark 
+导航栏应用文件夹图标 
+icon_nav_app_folder_light 
+icon_nav_app_folder_dark 
+导航栏应用文件夹图标点击播放图标 
+icon_nav_app_folder_animation_light 
+icon_nav_app_folder_animation_dark 
+"</string>
+    <string name="ew">自定义导航栏</string>
+    <string name="ex">"自定义导航栏状态栏说明:
+请注意⚠️⚠️⚠️横竖屏是两套自定义布局,自动根据当前屏幕方向进行显示和编辑保存
+调整状态栏或者导航栏显示内容后会自动进行保存无需手动保存,直接点击关闭按钮退出编辑模式即可"</string>
+    <string name="ey">"自定义音效说明： 
+音效文件存放路径为/DiStyleRes/CustomSound/目录下 目录不存在就自己创建一个 格式mp3或者wav 
+点击音效: 
+click_sound_effect 
+档位切换-P档位音效: 
+gear_sound_effect_p 
+档位切换-R档位音效: 
+gear_sound_effect_r 
+档位切换-N档位音效: 
+gear_sound_effect_n 
+档位切换-D档位音效: 
+gear_sound_effect_d 
+车门打开提醒-主驾车门: 
+door_open_sound_effect_left_front 
+车门打开提醒-副驾车门: 
+door_open_sound_effect_right_front 
+车门打开提醒-左后排车门: 
+door_open_sound_effect_left_rear 
+车门打开提醒-右后排车门: 
+door_open_sound_effect_right_rear 
+车门关闭提醒-主驾车门: 
+door_close_sound_effect_left_front 
+车门关闭提醒-副驾车门: 
+door_close_sound_effect_right_front 
+车门关闭提醒-左后排车门: 
+door_close_sound_effect_left_rear 
+车门关闭提醒-右后排车门: 
+door_close_sound_effect_right_rear 
+自动驻车提醒: 
+automatic_parking_sound_effect 
+电子驻车已启用提醒: 
+epb_sound_effect_enable 
+电子驻车已解除提醒: 
+epb_sound_effect_disarm 
+熄火音效自定义: 
+flameout_sound_effect 
+"</string>
+    <string name="ez">自定义状态栏</string>
+    <string name="f0">"自定义主题包说明： 
+请保持自定义图标开关打开(这个是总开关关闭了所有自定义图标都不生效) 
+主题包zip格式存放路径:文件管理器>DiStyleRes>CustomTheme 
+长按此按钮恢复默认主题包 和自定义图标的优先级为主题包资源优先级高 
+恢复默认主题包模式走DiStyleRes>CustomIcon图标设置 
+"</string>
+    <string name="f1">"自定义变量操作说明:
+往左侧滑动自定义变量联动列表展开更多可删除本变量 删除操作自动进行保存 编辑某个变量中内容后需要手动点击右下角的保存按钮进行数据保存"</string>
+    <string name="f2">设置失败，请同时设置深浅模式的滑动壁纸</string>
+    <string name="f3">设置失败，深色滑动壁纸文件异常～</string>
+    <string name="f4">数据异常</string>
+    <string name="f5">延迟时间最低设置为5s</string>
+    <string name="f6">请完整设置快捷名称、图标和自动化任务</string>
+    <string name="f7">每个快捷项都需要同时选择图标和自动化任务</string>
+    <string name="f8">桌面组件最多选择四个快捷自动化</string>
+    <string name="f9">桌面自动化快捷组件</string>
+    <string name="f_">自定义图标并绑定已创建的自动化任务，最多四个</string>
+    <string name="fa">"左侧可创建和管理任意数量的自动化快捷项；右侧设置快捷名称、选择图标并绑定已创建的自动化任务。桌面组件长按可从中选择最多四个。
+⚠️⚠️⚠️
+请注意这里执行自动化任务的快捷时不会判断自动化任务的条件只会执行任务配置的执行动作
+⚠️⚠️⚠️"</string>
+    <string name="fb">桌面控制</string>
+    <string name="fc">桌面组件</string>
+    <string name="fd">详情</string>
+    <string name="fe">Di Style保活需要通知权限，请前往设置开启</string>
+    <string name="ff">清理</string>
+    <string name="fg">日志清理后将无法协助开发者排查问题</string>
+    <string name="fh">清理日志</string>
+    <string name="fi">点击重启生效</string>
+    <string name="fj">重启桌面生效</string>
+    <string name="fk">您还没有设置DiStyle为默认桌面，点击确定后按Home键或进入DiStyle设置中设置默认桌面</string>
+    <string name="fl">东</string>
+    <string name="fm">左侧</string>
+    <string name="fn">左右</string>
+    <string name="fo">北</string>
+    <string name="fp">东北</string>
+    <string name="fq">西北</string>
+    <string name="fr">右侧</string>
+    <string name="fs">南</string>
+    <string name="ft">东南</string>
+    <string name="fu">西南</string>
+    <string name="fv">西</string>
+    <string name="fw">禁用原车行车记录仪</string>
+    <string name="fx">显示</string>
+    <string name="fy">仪表大屏显示</string>
+    <string name="fz">仪表小屏显示</string>
+    <string name="g0">关闭显示</string>
+    <string name="g1">DiStyle 内置图标</string>
+    <string name="g2">中文</string>
+    <string name="g3">英文</string>
+    <string name="g4">语言</string>
+    <string name="g5">开始上传</string>
+    <string name="g6">通过手机扫码上传图片壁纸、视频壁纸和自定义音效等等</string>
+    <string name="g7">DiStyle资源上传</string>
+    <string name="g8">上锁车门</string>
+    <string name="g9">解锁车门</string>
+    <string name="g_">下载地址已经复制到粘贴板</string>
+    <string name="ga">请拖动预览View右上角图标移动悬浮地图的位置</string>
+    <string name="gb">拖动滑块设置悬浮地图的窗口大小</string>
+    <string name="gc">结束颜色</string>
+    <string name="gd">发动机转速</string>
+    <string name="ge">Error: invalid</string>
+    <string name="gf">Error</string>
+    <string name="exo_controls_cc_disabled_description">Enable subtitles</string>
+    <string name="exo_controls_cc_enabled_description">Disable subtitles</string>
+    <string name="exo_controls_custom_playback_speed">%1$.2fx</string>
+    <string name="exo_controls_fastforward_description">Fast forward</string>
+    <string name="exo_controls_fullscreen_enter_description">Enter fullscreen</string>
+    <string name="exo_controls_fullscreen_exit_description">Exit fullscreen</string>
+    <string name="exo_controls_hide">Hide player controls</string>
+    <string name="exo_controls_next_description">Next</string>
+    <string name="exo_controls_overflow_hide_description">Hide additional settings</string>
+    <string name="exo_controls_overflow_show_description">Show additional settings</string>
+    <string name="exo_controls_pause_description">Pause</string>
+    <string name="exo_controls_play_description">Play</string>
+    <string name="exo_controls_playback_speed">Speed</string>
+    <string name="exo_controls_previous_description">Previous</string>
+    <string name="exo_controls_repeat_all_description">Current mode: Repeat all. Toggle repeat mode.</string>
+    <string name="exo_controls_repeat_off_description">Current mode: Repeat none. Toggle repeat mode.</string>
+    <string name="exo_controls_repeat_one_description">Current mode: Repeat one. Toggle repeat mode.</string>
+    <string name="exo_controls_rewind_description">Rewind</string>
+    <string name="exo_controls_seek_bar_description">Playback progress</string>
+    <string name="exo_controls_settings_description">Settings</string>
+    <string name="exo_controls_show">Show player controls</string>
+    <string name="exo_controls_shuffle_off_description">Enable shuffle mode</string>
+    <string name="exo_controls_shuffle_on_description">Disable shuffle mode</string>
+    <string name="exo_controls_stop_description">Stop</string>
+    <string name="exo_controls_time_placeholder">00:00:00</string>
+    <string name="exo_controls_vr_description">VR mode</string>
+    <string name="exo_download_completed">Download completed</string>
+    <string name="exo_download_description">Download</string>
+    <string name="exo_download_downloading">Downloading</string>
+    <string name="exo_download_failed">Download failed</string>
+    <string name="exo_download_notification_channel_name">Downloads</string>
+    <string name="exo_download_paused">Downloads paused</string>
+    <string name="exo_download_paused_for_network">Downloads waiting for network</string>
+    <string name="exo_download_paused_for_wifi">Downloads waiting for WiFi</string>
+    <string name="exo_download_removing">Removing downloads</string>
+    <string name="exo_item_list">%1$s, %2$s</string>
+    <string name="exo_track_bitrate">%1$.2f Mbps</string>
+    <string name="exo_track_mono">Mono</string>
+    <string name="exo_track_resolution">%1$d × %2$d</string>
+    <string name="exo_track_role_alternate">Alternate</string>
+    <string name="exo_track_role_closed_captions">CC</string>
+    <string name="exo_track_role_commentary">Commentary</string>
+    <string name="exo_track_role_supplementary">Supplementary</string>
+    <string name="exo_track_selection_auto">Auto</string>
+    <string name="exo_track_selection_none">None</string>
+    <string name="exo_track_selection_title_audio">Audio</string>
+    <string name="exo_track_selection_title_text">Text</string>
+    <string name="exo_track_selection_title_video">Video</string>
+    <string name="exo_track_stereo">Stereo</string>
+    <string name="exo_track_surround">Surround sound</string>
+    <string name="exo_track_surround_5_point_1">5.1 surround sound</string>
+    <string name="exo_track_surround_7_point_1">7.1 surround sound</string>
+    <string name="exo_track_unknown">Unknown</string>
+    <string name="gg">Advanced</string>
+    <string name="gh">实验性功能不生效不必反馈</string>
+    <string name="gi">导出设置备份</string>
+    <string name="gj">Show dropdown menu</string>
+    <string name="gk">com.google.android.material.transformation.FabTransformationScrimBehavior</string>
+    <string name="gl">com.google.android.material.transformation.FabTransformationSheetBehavior</string>
+    <string name="gm">失败</string>
+    <string name="gn">开机启动APP失败重试</string>
+    <string name="go">修复</string>
+    <string name="gp">启动打开原车桌面</string>
+    <string name="gq">桌面组件未设置悬浮版地图为默认地图，请设置后重试</string>
+    <string name="gr">桌面组件未设置悬浮版音乐为默认音乐，请设置后重试</string>
+    <string name="gs">文件夹设置</string>
+    <string name="gt">跟随音乐状态</string>
+    <string name="gu">屏幕旋转过程中，禁止分屏！</string>
+    <string name="gv">强制重启</string>
+    <string name="gw">强制重启车控</string>
+    <string name="gx">帧率不能设置为0</string>
+    <string name="gy">帧率不能大于60</string>
+    <string name="gz">get</string>
+    <string name="h0">getBoolean</string>
+    <string name="h1">获取在线壁纸</string>
+    <string name="h2">获取壁纸</string>
+    <string name="h3">回家</string>
+    <string name="h4">加热1挡</string>
+    <string name="h5">加热2挡</string>
+    <string name="h6">高度</string>
+    <string name="h7">com.autonavi.plus.closemap</string>
+    <string name="h8">地图页面自动隐藏</string>
+    <string name="h9">处于默认地图应用页面时自动隐藏悬浮窗</string>
+    <string name="h_">隐藏导航栏</string>
+    <string name="ha">隐藏状态栏</string>
+    <string name="hb">隐藏系统导航栏</string>
+    <string name="hc">隐藏系统导航栏状态栏</string>
+    <string name="hd">隐藏系统状态栏</string>
+    <string name="he">"无障碍保活方式说明： 
+方式1 - 桌面由不可见变为可见时检测无障碍，根据设置的处理方式执行 
+方式2 - 车机启动后检测无障碍，若关闭则先尝试重启无障碍，失败后按设置处理"</string>
+    <string name="hf">"请注意⚠️⚠️⚠️ 
+当无障碍丢失处理方式为“重启桌面”时，可能导致开机任务失效 
+如在意开机任务，请选择其他方式（重启桌面是最稳定的恢复方式） 
+不同车型存在差异，请自行选择最适合的方式"</string>
+    <string name="hg">"为解决包体积大小
+安装包中默认不在提供misans字体包
+自定义字体风格开关默认关闭状态
+网盘里提供了字体包
+命名规则为distyle_font.xxx 后缀xxx格式可以为otf, ttf, woff, woff2
+然后将字体放入DiStyleRes/Font/下例如：
+/sdcard/DiStyleRes/Font/distyle_font.otf
+请注意字体生效满足条件：
+1、将字体放入sdcard/DiStyleRes/Font
+2、字体名称重命名为：distyle_font.xxx
+3、字体格式可以为otf,twoff, woif2
+"</string>
+    <string name="hh">"请注意⚠️⚠️⚠️ 
+使用画中画模式时，可三指上下滑动显示/隐藏画中画页面 
+也可在导航栏添加画中画显示/隐藏按钮 
+如5.0桌面建议使用导航栏按钮避免与空调手势冲突"</string>
+    <string name="hi">"熄火时播放自定义音效 
+具体音效命名规则请查看自定义音效说明 
+路径：自定义 > 自定义音效开关"</string>
+    <string name="hj">"开机启动应用说明： 
+建议设置延迟启动APP为5秒以上 
+打开应用后返回桌面延迟时间可根据应用启动速度调整 
+如果设置为0则不会返回桌面"</string>
+    <string name="hk">"请注意⚠️⚠️⚠️ 
+如果需要开机重启桌面才能恢复无障碍，建议使用系统广播监听（启动延迟无效） 
+如果开机不会丢失无障碍且无闪屏，建议使用系统回调方式 
+请根据车机情况自行选择"</string>
+    <string name="hl">"深浅色模式说明： 
+DiStyle自动、深色、浅色、跟随车灯模式默认会同步系统深浅色（保持一致） 
+如不希望系统跟随DiStyle，请关闭系统跟随DiStyle开关"</string>
+    <string name="hm" formatted="false">"如果找不到DiStyleRes文件夹请自行创建，并授予文件存储权限 ⚠️⚠️⚠️否则无法读取壁纸 
+图片壁纸（最大%sM） 
+浅色图片路径：文件管理器 > DiStyleRes > PictureWallpaper 
+深色图片路径：文件管理器 > DiStyleRes > PictureWallpaperDark 
+视频壁纸（最大%sM） 
+浅色视频路径：文件管理器 > DiStyleRes > VideoWallpaper 
+深色视频路径：文件管理器 > DiStyleRes > VideoWallpaperDark 
+长按此按钮可清除壁纸设置"</string>
+    <string name="hn">歌词深-默认</string>
+    <string name="ho">歌词浅-默认</string>
+    <string name="hp">歌词深-播放</string>
+    <string name="hq">歌词浅-播放</string>
+    <string name="hr">桌面时间深色字体颜色</string>
+    <string name="hs">桌面时间浅色字体颜色</string>
+    <string name="ht">Dialog Icon</string>
+    <string name="hu">图标大小</string>
+    <string name="hv">图标文字间距</string>
+    <string name="hw">ID:%s</string>
+    <string name="hx">ID:未同步请点击同步</string>
+    <string name="hy">应用签名非法，正在退出</string>
+    <string name="hz">正在通话中</string>
+    <string name="i0">请输入快捷名称</string>
+    <string name="i1">请输入兑换码</string>
+    <string name="i2">参数非法视角不允许设置为空</string>
+    <string name="i3">参数非法视角最大设置为 31</string>
+    <string name="i4">参数非法旋转角度不允许设置为空</string>
+    <string name="i5">参数非法窗口大小不允许设置为空</string>
+    <string name="i6">参数非法窗口大小不允许设置 0</string>
+    <string name="i7">360</string>
+    <string name="i8">切换视角</string>
+    <string name="i9">空调弹窗</string>
+    <string name="i_">座椅通风/加热显示或隐藏</string>
+    <string name="ia">无障碍设置</string>
+    <string name="ib">ADB申请</string>
+    <string name="ic">ADB申请</string>
+    <string name="id">启用空调悬浮面板</string>
+    <string name="ie">自动检查更新</string>
+    <string name="if">自动检查更新正式版</string>
+    <string name="ig">自动驻车</string>
+    <string name="ih">开机检查ADB开关</string>
+    <string name="ii">自动驻车提醒</string>
+    <string name="ij">自启动设置</string>
+    <string name="ik">自动主题</string>
+    <string name="il">自动化任务总开关</string>
+    <string name="im">自动化任务总开关-关闭后所有自动化任务全部关闭</string>
+    <string name="in">自动化任务分组</string>
+    <string name="io">自动化任务分组</string>
+    <string name="ip">设置备份</string>
+    <string name="iq">蓝牙</string>
+    <string name="ir">车辆控制申请</string>
+    <string name="is">车辆控制申请</string>
+    <string name="it">车辆状态测试</string>
+    <string name="iu">查看测试日志</string>
+    <string name="iv">CarPlay适配方式</string>
+    <string name="iw">CarPlay包名</string>
+    <string name="ix">检测更新</string>
+    <string name="iy">儿童安全锁左</string>
+    <string name="iz">儿童安全锁右</string>
+    <string name="j0">点击音效</string>
+    <string name="j1">桌面控制中心默认收起</string>
+    <string name="j2">系统快捷左侧显示（竖屏固定左侧）</string>
+    <string name="j3">桌面系统快捷控制</string>
+    <string name="j4">创建自动化任务</string>
+    <string name="j5">创建自定义变量</string>
+    <string name="j6">自定义应用中心图标</string>
+    <string name="j7">自定义图标</string>
+    <string name="j8">设置自定义按键执行自动化任务功能</string>
+    <string name="j9">自定义方向盘按键总开关-关闭后自定义按键功能全部不生效</string>
+    <string name="j_">自定义桌面图标</string>
+    <string name="ja">自定义包名</string>
+    <string name="jb">自定义音效</string>
+    <string name="jc">深色主题</string>
+    <string name="jd">工程调试</string>
+    <string name="je">桌面打开APP切换动画效果</string>
+    <string name="jf">桌面组件切换动画效果</string>
+    <string name="jg">桌面模式</string>
+    <string name="jh">桌面-座椅位置记忆</string>
+    <string name="ji">桌面-座椅位置常驻</string>
+    <string name="jj">桌面车辆设置按钮常驻</string>
+    <string name="jk">开启后不再随桌面联动隐藏</string>
+    <string name="jl">桌面车辆设置按钮</string>
+    <string name="jm">是否显示桌面设置按钮</string>
+    <string name="jn">桌面双指空调</string>
+    <string name="jo">禁用行车记录仪</string>
+    <string name="jp">禁用原车行车记录仪</string>
+    <string name="jq">车门开关提醒</string>
+    <string name="jr">DS自定义仪表投屏</string>
+    <string name="js">DS自定义仪表投屏</string>
+    <string name="jt">电子驻车提醒</string>
+    <string name="ju">和档位提醒P档位有冲突</string>
+    <string name="jv">恢复行车记录仪</string>
+    <string name="jw">恢复原车行车记录仪</string>
+    <string name="jx">发动机/电机转速悬浮窗</string>
+    <string name="jy">额外配置</string>
+    <string name="jz">自定义字体风格</string>
+    <string name="k0">是否自定义字体风格</string>
+    <string name="k1">强制横屏</string>
+    <string name="k2">强制保电</string>
+    <string name="k3">高德地图跟随车机</string>
+    <string name="k4">档位提醒</string>
+    <string name="k5">HEV/EV切换智能设置保电规则</string>
+    <string name="k6">切换EV设置智能保电(25)，切换HEV设置强制保电(当前电量)</string>
+    <string name="k7">混动车型</string>
+    <string name="k8">根据自己车型是否为混动车型勾选</string>
+    <string name="k9">HiCar包名</string>
+    <string name="k_">桌面点击回主页导航/状态栏闪烁修复</string>
+    <string name="ka">可能导致外部应用返回主页失效</string>
+    <string name="kb">悬浮版地图配置-横屏</string>
+    <string name="kc">悬浮版地图配置显示配置 位置和大小</string>
+    <string name="kd">悬浮版地图配置-竖屏</string>
+    <string name="ke">悬浮版地图配置显示配置 位置和大小</string>
+    <string name="kf">悬浮版地图支持</string>
+    <string name="kg">开启后显示在桌面上</string>
+    <string name="kh">悬浮版音乐配置-横屏</string>
+    <string name="ki">悬浮版音乐配置显示配置 位置和大小</string>
+    <string name="kj">悬浮版音乐配置-竖屏</string>
+    <string name="kk">悬浮版音乐配置显示配置 位置和大小</string>
+    <string name="kl">悬浮版音乐支持</string>
+    <string name="km">开启后显示在桌面上</string>
+    <string name="kn">导入设置备份</string>
+    <string name="ko">仪表歌名显示</string>
+    <string name="kp">智能远光灯</string>
+    <string name="kq">浅色主题</string>
+    <string name="kr">转向联动画面帧率配置帧率范围(1~60)</string>
+    <string name="ks">转向联动画面帧率配置</string>
+    <string name="kt">转向后联动触发速度</string>
+    <string name="ku">转向后联动触发速度(最高)</string>
+    <string name="kv">转向后联动触发速度(最低)</string>
+    <string name="kw">转向联动画面超时退出时间为0不执行</string>
+    <string name="kx">转向联动画面超时退出</string>
+    <string name="ky">日志清理</string>
+    <string name="kz">日志收集</string>
+    <string name="l0">有助于开发者排查问题</string>
+    <string name="l1">日志导出</string>
+    <string name="l2">主页时间</string>
+    <string name="l3">主页时间常驻</string>
+    <string name="l4">主页时间常驻打开后不再根据桌面控制联动一直显示</string>
+    <string name="l5">主页时间农历</string>
+    <string name="l6">桌面-音乐灵动岛</string>
+    <string name="l7">桌面-音乐灵动岛常驻</string>
+    <string name="l8">开启后播放时常驻，暂停后消失（关闭仅切歌时显示）</string>
+    <string name="l9">桌面-音乐灵动岛滚动</string>
+    <string name="l_">歌名/歌词显示不全时是否滚动显示</string>
+    <string name="la">桌面歌词背景</string>
+    <string name="lb">桌面歌词背景显示</string>
+    <string name="lc">桌面歌词封面</string>
+    <string name="ld">桌面歌词封面是否显示</string>
+    <string name="le">桌面歌词封面是否旋转</string>
+    <string name="lf">桌面歌词封面是否跟随播放状态进行旋转(开关后切换歌曲生效)</string>
+    <string name="lg">歌词全局显示</string>
+    <string name="lh">桌面歌词是否全局显示</string>
+    <string name="li">音乐组件实时显示歌词</string>
+    <string name="lj">音乐组件是否实时显示歌词关闭后只显示歌曲名称</string>
+    <string name="lk">桌面歌词显示</string>
+    <string name="ll">桌面歌词窗口-横屏</string>
+    <string name="lm">横屏桌面歌词窗口尺寸设置</string>
+    <string name="ln">桌面歌词窗口-竖屏</string>
+    <string name="lo">竖屏桌面歌词窗口尺寸设置</string>
+    <string name="lp">音乐组件显示播放进度</string>
+    <string name="lq">静音键</string>
+    <string name="lr">音乐播放暂停</string>
+    <string name="ls">桌面导航栏背景</string>
+    <string name="lt">导航栏黑名单应用</string>
+    <string name="lu">导航栏设置按钮点击功能切换</string>
+    <string name="lv">默认打开DiStyle设置，开启后点击打开系统设置</string>
+    <string name="lw">导航栏点击切换动态图标</string>
+    <string name="lx">自定义导航栏</string>
+    <string name="ly">导航栏全局显示</string>
+    <string name="lz">导航栏音乐适配CarPlay页面</string>
+    <string name="m0">主页导航/状态栏重叠修复</string>
+    <string name="m1">如您使用视频壁纸不建议开启很消耗性能⚠️⚠️⚠️</string>
+    <string name="m2">4.5UI导航栏图标</string>
+    <string name="m3">导航栏温度调节点击跳转系统空调页面</string>
+    <string name="m4">点击是否跳转系统空调页面（关闭则打开DiStyle空调弹窗）</string>
+    <string name="m5">个人热点</string>
+    <string name="m6">领航辅助提醒</string>
+    <string name="m7">领航辅助开启关闭提醒</string>
+    <string name="m8">画中画桌面开机是否自动启动APP</string>
+    <string name="m9">画中画桌面开机是否自动启动APP</string>
+    <string name="m_">画中画桌面开机默认显示</string>
+    <string name="ma">画中画模式开机是否默认显示画中画页面</string>
+    <string name="mb">双画中画显示内容</string>
+    <string name="mc">双画中画左侧/右侧显示内容</string>
+    <string name="md">画中画桌面无缝</string>
+    <string name="me">画中画桌面显示是否采用无缝模式</string>
+    <string name="mf">单画中画Plus横屏快捷控制</string>
+    <string name="mg">单画中画Plus竖屏快捷控制</string>
+    <string name="mh">单画中画Plus画面比例</string>
+    <string name="mi">单画中画Plus左侧画面占比</string>
+    <string name="mj">设置开机启动画中画APP延迟时间</string>
+    <string name="mk">根据机型性能自行配置开机延迟启动画中画APP时间</string>
+    <string name="ml">横屏快捷控制</string>
+    <string name="mm">画中画横屏快捷控制</string>
+    <string name="mn">画中画竖屏快捷控制</string>
+    <string name="mo">竖屏快捷控制</string>
+    <string name="mp">显示雷达距离背景</string>
+    <string name="mq">显示雷达距离背景</string>
+    <string name="mr">显示雷达距离(拖拽可移动窗口)</string>
+    <string name="ms">显示雷达距离(实验性)</string>
+    <string name="mt">最低雷达播报阈值</string>
+    <string name="mu">雷达播报提醒</string>
+    <string name="mv">重启桌面</string>
+    <string name="mw">点击重启桌面</string>
+    <string name="mx">撤销默认桌面</string>
+    <string name="my">桌面-屏幕圆角</string>
+    <string name="mz">设置默认桌面</string>
+    <string name="n0">设置页面文案靠左</string>
+    <string name="n1">侧滑手势返回</string>
+    <string name="n2">智能保电</string>
+    <string name="n3">SOC设置</string>
+    <string name="n4">音效锁14通道</string>
+    <string name="n5">音效相关</string>
+    <string name="n6">状态栏电量自定义</string>
+    <string name="n7">状态栏油量自定义</string>
+    <string name="n8">桌面状态栏背景</string>
+    <string name="n9">状态栏黑名单应用</string>
+    <string name="n_">自定义状态栏</string>
+    <string name="na">状态栏全局显示</string>
+    <string name="nb">转向联动</string>
+    <string name="nc">转向联动配置</string>
+    <string name="nd">系统跟随DiStyle</string>
+    <string name="ne">系统导航栏设置</string>
+    <string name="nf">接管方向盘按键</string>
+    <string name="ng">开启后将覆盖原有方向盘按键事件</string>
+    <string name="nh">主题包设置</string>
+    <string name="ni">12小时制</string>
+    <string name="nj">桌面时间字体反转颜色</string>
+    <string name="nk">深浅色主题字体颜色配置反转</string>
+    <string name="nl">桌面时间阴影效果</string>
+    <string name="nm">胎压组件温度显示</string>
+    <string name="nn">红绿灯悬浮窗口背景</string>
+    <string name="no">是否显示背景</string>
+    <string name="np">红绿灯感知播报</string>
+    <string name="nq">红绿灯感知是否播报过灯提醒</string>
+    <string name="nr">红绿灯感知总开关</string>
+    <string name="ns">红绿灯感知总开关控制所有红绿灯数据相关展示的场景</string>
+    <string name="nt">红绿灯悬浮窗口</string>
+    <string name="nu">红绿灯感知悬浮窗口是否显示</string>
+    <string name="nv">毛玻璃效果</string>
+    <string name="nw">毛玻璃效果总开关</string>
+    <string name="nx">深浅色显示</string>
+    <string name="ny">自定义变量</string>
+    <string name="nz">测试版</string>
+    <string name="o0">正式版</string>
+    <string name="o1">Tab</string>
+    <string name="o2">语音键</string>
+    <string name="o3">长按控制空调</string>
+    <string name="o4">默认壁纸(深)</string>
+    <string name="o5">默认壁纸(浅)</string>
+    <string name="o6">壁纸模式</string>
+    <string name="o7">滑动壁纸(深)</string>
+    <string name="o8">滑动壁纸切换效果</string>
+    <string name="o9">滑动图片壁纸自动切换时间</string>
+    <string name="o_">滑动壁纸(浅)</string>
+    <string name="oa">滑动壁纸切换逻辑</string>
+    <string name="ob">视频壁纸(深)</string>
+    <string name="oc">视频壁纸自动切换时间</string>
+    <string name="od">视频壁纸(浅)</string>
+    <string name="oe">视频声音</string>
+    <string name="of">极速白名单设置</string>
+    <string name="og">WIFI</string>
+    <string name="oh">小迪扩展指令</string>
+    <string name="oi">DS小迪扩展指令</string>
+    <string name="oj">小迪扩展指令开关</string>
+    <string name="ok">跳转失败</string>
+    <string name="ol">跳转失败</string>
+    <string name="om">条件</string>
+    <string name="on">提示</string>
+    <string name="oo">任务</string>
+    <string name="op">左侧视角</string>
+    <string name="oq">左侧旋转角度</string>
+    <string name="or">设置失败，浅色滑动壁纸文件异常～</string>
+    <string name="os">监听系统开机广播</string>
+    <string name="ot">监听系统回调</string>
+    <string name="ou">/sdcard/Download/</string>
+    <string name="ov">日志已经导出到</string>
+    <string name="ow">长按可选择显示快捷自动化</string>
+    <string name="ox">暂无歌词</string>
+    <string name="oy">暂未获取到歌词</string>
+    <string name="oz">歌词延后0.5秒</string>
+    <string name="p0">歌词提前0.5秒</string>
+    <string name="p1">%1$s%2$s</string>
+    <string name="p2">sans-serif</string>
+    <string name="p3">sans-serif-medium</string>
+    <string name="p4">sans-serif</string>
+    <string name="p5">path(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)</string>
+    <string name="p6">M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1</string>
+    <string name="p7">cubic-bezier(0.4, 0, 1, 1)</string>
+    <string name="p8">cubic-bezier(0, 0, 0.2, 1)</string>
+    <string name="p9">cubic-bezier(0, 0, 1, 1)</string>
+    <string name="p_">cubic-bezier(0.2, 0, 0, 1)</string>
+    <string name="pa">地图卡片巡航信息</string>
+    <string name="pb">有巡航数据时在桌面地图卡片中显示巡航信息</string>
+    <string name="pc">地图卡片导航信息</string>
+    <string name="pd">有导航数据时在桌面地图卡片中显示导航信息</string>
+    <string name="pe">:</string>
+    <string name="pf">Select AM or PM</string>
+    <string name="pg">%1$s hours</string>
+    <string name="ph">Select hour</string>
+    <string name="pi">"%1$s o'clock"</string>
+    <string name="pj">Select minutes</string>
+    <string name="pk">%1$s minutes</string>
+    <string name="pl">cubic-bezier(0.4, 0.0, 1.0, 1.0)</string>
+    <string name="pm">cubic-bezier(0.0, 0.0, 0.2, 1.0)</string>
+    <string name="pn">path(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)</string>
+    <string name="po">cubic-bezier(0.0, 0.0, 1.0, 1.0)</string>
+    <string name="pp">cubic-bezier(0.4, 0.0, 0.2, 1.0)</string>
+    <string name="pq">Range end</string>
+    <string name="pr">Range start</string>
+    <string name="ps">Value</string>
+    <string name="pt">AM</string>
+    <string name="pu">Switch to clock mode for the time input.</string>
+    <string name="pv">Hour</string>
+    <string name="pw">Minute</string>
+    <string name="px">PM</string>
+    <string name="py">Select time</string>
+    <string name="pz">Switch to text input mode for the time input.</string>
+    <string name="q0">画面占比最大设置90</string>
+    <string name="q1">媒体亮度已设置为最亮</string>
+    <string name="q2">媒体亮度已设置为最暗</string>
+    <string name="q3">应用菜单设置</string>
+    <string name="q4">DiStyle模式</string>
+    <string name="q5">方式1</string>
+    <string name="q6">方式2</string>
+    <string name="q7">方式3</string>
+    <string name="q8">方式4</string>
+    <string name="q9">电机转速</string>
+    <string name="q_">New notification</string>
+    <string name="qa">M14,18.2 11.4,15.6 10,17 14,21 22,13 20.6,11.6z</string>
+    <string name="qb">icon</string>
+    <string name="qc">M13.4,15 11,15 11,17 13.4,17 21,17 21,15z</string>
+    <string name="qd">icon path</string>
+    <string name="qe">M23,7H9C7.9,7,7,7.9,7,9v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V9C25,7.9,24.1,7,23,7z</string>
+    <string name="qf">button</string>
+    <string name="qg">button path</string>
+    <string name="qh">M23,7H9C7.9,7,7,7.9,7,9v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V9C25,7.9,24.1,7,23,7z M23,23H9V9h14V23z</string>
+    <string name="qi">Checked</string>
+    <string name="qj">Partially checked</string>
+    <string name="qk">Not checked</string>
+    <string name="ql">Remove %1$s</string>
+    <string name="qm">More than %1$d new notifications</string>
+    <string name="qn">%1$d%2$s</string>
+    <string name="qo">Change to next month</string>
+    <string name="qp">Change to previous month</string>
+    <string name="qq">Start date selection: %1$s – End date selection: %2$s</string>
+    <string name="qr">Current selection: %1$s</string>
+    <string name="qs">none</string>
+    <string name="qt">Cancel</string>
+    <string name="qu">OK</string>
+    <string name="qv">%1$s</string>
+    <string name="qw">Select Date</string>
+    <string name="qx">Selected date</string>
+    <string name="qy">%1$s</string>
+    <string name="qz">End date %1$s</string>
+    <string name="r0">Invalid format.</string>
+    <string name="r1">Example: %1$s</string>
+    <string name="r2">Use: %1$s</string>
+    <string name="r3">Invalid range.</string>
+    <string name="r4">Navigate to current year %1$d</string>
+    <string name="r5">Navigate to year %1$d</string>
+    <string name="r6">Out of range: %1$s</string>
+    <string name="r7">Start date – %1$s</string>
+    <string name="r8">%1$s – End date</string>
+    <string name="r9">%1$s – %2$s</string>
+    <string name="r_">Select Range</string>
+    <string name="ra">Start date – End date</string>
+    <string name="rb">Save</string>
+    <string name="rc">Start date %1$s</string>
+    <string name="rd">Date</string>
+    <string name="re">End date</string>
+    <string name="rf">Start date</string>
+    <string name="rg">d</string>
+    <string name="rh">m</string>
+    <string name="ri">y</string>
+    <string name="rj">Today %1$s</string>
+    <string name="rk">Switch to calendar input mode</string>
+    <string name="rl">Tap to switch to Calendar view</string>
+    <string name="rm">Switch to text input mode</string>
+    <string name="rn">Tap to switch to year view</string>
+    <string name="ro">circle_group</string>
+    <string name="rp">M4,16 A12,12 0 0,1 16,4 H16 A12,12 0 0,1 16,28 H16 A12,12 0 0,1 4,16</string>
+    <string name="rq">M0,16 A11,11 0 0,1 11,5 H21 A11,11 0 0,1 21,27 H11 A11,11 0 0,1 0,16</string>
+    <string name="rr">circle</string>
+    <string name="rs">M2,16 A14,14 0 0,1 16,2 H16 A14,14 0 0,1 16,30 H16 A14,14 0 0,1 2,16</string>
+    <string name="rt">M8,16 A8,8 0 0,1 16,8 H16 A8,8 0 0,1 16,24 H16 A8,8 0 0,1 8,16</string>
+    <string name="ru">M1,16 A15,15 0 0,1 16,1 H36 A15,15 0 0,1 36,31 H16 A15,15 0 0,1 1,16</string>
+    <string name="rv">M0,16 A16,16 0 0,1 16,0 H36 A16,16 0 0,1 36,32 H16 A16,16 0 0,1 0,16</string>
+    <string name="rw">Cancel</string>
+    <string name="rx">OK</string>
+    <string name="ry">音乐控制出现异常请重启桌面进行重试</string>
+    <string name="rz">深色-外部</string>
+    <string name="s0">纯色-深色-主页</string>
+    <string name="s1">浅色-外部</string>
+    <string name="s2">纯色-浅色-主页</string>
+    <string name="s3">导航栏半透明程度</string>
+    <string name="s4">该选项导航栏已存在~</string>
+    <string name="s5">该选项导航栏已存在~</string>
+    <string name="s6">下一曲音乐有效</string>
+    <string name="s7">暂无已创建的自动化任务</string>
+    <string name="s8">没有足够的位置放入～</string>
+    <string name="s9">没有足够的位置放入～</string>
+    <string name="s_">巡航悬浮窗缩放</string>
+    <string name="sa">调整巡航悬浮窗大小，支持 0.5x～2.0x</string>
+    <string name="sb">巡航伴侣悬浮窗</string>
+    <string name="sc">有巡航数据时显示巡航伴侣悬浮窗</string>
+    <string name="sd">导航/巡航伴侣功能</string>
+    <string name="se">导航悬浮窗缩放</string>
+    <string name="sf">调整导航悬浮窗大小，支持 0.5x～2.0x</string>
+    <string name="sg">导航伴侣悬浮窗</string>
+    <string name="sh">有导航数据时显示导航伴侣悬浮窗</string>
+    <string name="si">不允许为空</string>
+    <string name="sj">不允许保存内容为空</string>
+    <string name="sk">不再提醒</string>
+    <string name="sl">Not set</string>
+    <string name="sm">未设置</string>
+    <string name="sn">请注意仅支持18.x控制器</string>
+    <string name="so">请先打开任意软件再使用分屏</string>
+    <string name="sp">随机</string>
+    <string name="sq">顺序</string>
+    <string name="sr">其他图标</string>
+    <string name="ss">Show password</string>
+    <string name="st">M12,4.5C7,4.5 2.73,7.61 1,12c1.73,4.39 6,7.5 11,7.5s9.27,-3.11 11,-7.5c-1.73,-4.39 -6,-7.5 -11,-7.5zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5 5,2.24 5,5 -2.24,5 -5,5zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3 3,-1.34 3,-3 -1.34,-3 -3,-3z</string>
+    <string name="su">M2,4.27 L19.73,22 L22.27,19.46 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="sv">M2,4.27 L2,4.27 L4.54,1.73 L4.54,1.73 L4.54,1 L23,1 L23,23 L1,23 L1,4.27 Z</string>
+    <string name="sw">M3.27,4.27 L19.74,20.74</string>
+    <string name="sx">未授予修改系统设置权限～</string>
+    <string name="sy">Background location</string>
+    <string name="sz">Background body sensors</string>
+    <string name="t0">All files access</string>
+    <string name="t1">Notifications</string>
+    <string name="t2">Install unknown apps</string>
+    <string name="t3">Display over other apps</string>
+    <string name="t4">Modify system settings</string>
+    <string name="t5">置顶</string>
+    <string name="t6">默认模式</string>
+    <string name="t7">双画中画</string>
+    <string name="t8">画中画模式桌面不支持状态栏</string>
+    <string name="t9">单画中画</string>
+    <string name="t_">单画中画Plus</string>
+    <string name="ta">请先进行ADB授权</string>
+    <string name="tb">请输入分享码</string>
+    <string name="tc">请先选中自动化任务</string>
+    <string name="td">请切换画中画模式</string>
+    <string name="te">\"%1$s\" copied to clipboard.</string>
+    <string name="tf">空调面板锁</string>
+    <string name="tg">全关车窗</string>
+    <string name="th">半开车窗</string>
+    <string name="ti">全开车窗</string>
+    <string name="tj">车辆通风</string>
+    <string name="tk">自动驻车</string>
+    <string name="tl">后备箱</string>
+    <string name="tm">CarPlay</string>
+    <string name="tn">儿童锁左侧</string>
+    <string name="to">儿童锁右侧</string>
+    <string name="tp">座椅通风右</string>
+    <string name="tq">座椅加热右</string>
+    <string name="tr">日间行车灯</string>
+    <string name="ts">模拟引擎音</string>
+    <string name="tt">熄屏</string>
+    <string name="tu">动能回收</string>
+    <string name="tv">阅读灯</string>
+    <string name="tw">HiCar</string>
+    <string name="tx">上锁车门</string>
+    <string name="ty">座椅通风左</string>
+    <string name="tz">座椅加热左</string>
+    <string name="u0">屏幕亮度Max</string>
+    <string name="u1">屏幕亮度Min</string>
+    <string name="u2">天窗</string>
+    <string name="u3">SOC设置</string>
+    <string name="u4">遮阳帘</string>
+    <string name="u5">解锁车门</string>
+    <string name="u6">无线充电</string>
+    <string name="u7">兑换码</string>
+    <string name="u8">兑换失败</string>
+    <string name="u9">兑换失败,请检查网络连接</string>
+    <string name="u_">兑换成功</string>
+    <string name="ua">可通过换挡或踩油门解除电子驻车制动</string>
+    <string name="ub">重启Di Style</string>
+    <string name="uc">恢复</string>
+    <string name="ud">恢复原车行车记录仪</string>
+    <string name="ue">恢复默认设置</string>
+    <string name="uf">恢复DiStyle默认设置</string>
+    <string name="ug">确定恢复DiStyle默认设置？</string>
+    <string name="uh">恢复小迪</string>
+    <string name="ui">请回到桌面再次点击设置按钮进行设置</string>
+    <string name="uj">设置律动配置</string>
+    <string name="uk">右侧视角</string>
+    <string name="ul">右侧旋转角度</string>
+    <string name="um">正在运行</string>
+    <string name="un">保存</string>
+    <string name="uo">操作成功,请注意点击保存只会保存当前选中的分类下的壁纸配置,请重新开启壁纸</string>
+    <string name="up">操作成功</string>
+    <string name="uq">监测到您的开机启动APP任务未能正常启动成功是否重新执行？</string>
+    <string name="ur">Search</string>
+    <string name="us">com.google.android.material.search.SearchBar$ScrollingViewBehavior</string>
+    <string name="ut">Clear text</string>
+    <string name="uu">Back</string>
+    <string name="uv">座椅记忆1</string>
+    <string name="uw">座椅记忆2</string>
+    <string name="ux">选择桌面快捷自动化</string>
+    <string name="uy">选多了～最多可以选择10个哦</string>
+    <string name="uz">选多了～最多可以选择4个哦</string>
+    <string name="v0">DiStyle桌面保活服务，防止桌面被系统关闭</string>
+    <string name="v1">语音播报服务</string>
+    <string name="v2">set</string>
+    <string name="v3">长按设置</string>
+    <string name="v4">设置当前布局</string>
+    <string name="v5">长按设置</string>
+    <string name="v6">长按设置</string>
+    <string name="v7">设置桌面音乐歌词窗口大小</string>
+    <string name="v8">设置DiStyle语言</string>
+    <string name="v9">设置悬浮地图的窗口窗口在屏幕中的位置 水平 x 纵向 从屏幕左上角开始计算</string>
+    <string name="v_">设置悬浮地图的窗口大小宽 x 高</string>
+    <string name="va">设置转向联动左侧和右侧视角可选值范围(0~31)左右默认视角为2、3</string>
+    <string name="vb">设置转向联动窗口大小 宽 x 高(默认 500x250可供参考)</string>
+    <string name="vc">设置时间</string>
+    <string name="vd" formatted="false">"设置转向联动打左转向灯和右转向灯视角可选值范围(0~31)左右默认视角为%s、%s可供参考)
+ 第二个参数是旋转角度默认左(%s)右(%s)"</string>
+    <string name="ve" formatted="false">设置转向联动窗口大小 宽 x 高(默认 %s x %s可供参考)</string>
+    <string name="vf">设置</string>
+    <string name="vg">常用设置</string>
+    <string name="vh">本次分享码为</string>
+    <string name="vi">请注意只会分享已经保存过的自动化任务数据</string>
+    <string name="vj">com.autonavi.plus.showmap</string>
+    <string name="vk">显示导航栏</string>
+    <string name="vl">显示状态栏</string>
+    <string name="vm">熄火播放音效</string>
+    <string name="vn">熄火的时候播放自定义音效(关机音效-车内播放)，没效果请忽略</string>
+    <string name="vo">车机关闭时</string>
+    <string name="vp">Side Sheet</string>
+    <string name="vq">com.google.android.material.sidesheet.SideSheetBehavior</string>
+    <string name="vr">较大</string>
+    <string name="vs">标准</string>
+    <string name="vt">智能</string>
+    <string name="vu">每行数量</string>
+    <string name="vv">开始颜色</string>
+    <string name="vw">开机启动应用</string>
+    <string name="vx">设置开机延迟启动应用时间</string>
+    <string name="vy">当前开机延迟启动APP时间</string>
+    <string name="vz">开机启动应用是否打开</string>
+    <string name="w0">设置开机启动应用</string>
+    <string name="w1">设置应用</string>
+    <string name="w2">监测系统开机方式</string>
+    <string name="w3">选择监测系统开机方式</string>
+    <string name="w4">开机恢复音乐</string>
+    <string name="w5">设置开机恢复音乐延迟时间</string>
+    <string name="w6">根据自己机型性能自行配置开机延迟恢复音乐时间</string>
+    <string name="w7">尝试开机恢复音乐，需要熄火前音乐软件处于后台未被关闭状态，不好用请关闭</string>
+    <string name="w8">车机启动后先启动系统桌面然后回到DiStyle桌面</string>
+    <string name="w9">设置启动应用后回桌面延迟时间</string>
+    <string name="w_">设置启动应用后回桌面延迟时间，时间为0不返回桌面</string>
+    <string name="wa">车机启动</string>
+    <string name="wb">车机启动时</string>
+    <string name="wc">电量进度条-背景色</string>
+    <string name="wd">电量进度条-小于20%</string>
+    <string name="we">电量进度条-大于等于20%</string>
+    <string name="wf">油量进度条-背景色</string>
+    <string name="wg">油量进度条-小于20%</string>
+    <string name="wh">油量进度条-大于等于20%</string>
+    <string name="wi">999+</string>
+    <string name="wj">该选项状态栏已存在~</string>
+    <string name="wk">深色-外部</string>
+    <string name="wl">纯色-深色-主页</string>
+    <string name="wm">浅色-外部</string>
+    <string name="wn">纯色-浅色-主页</string>
+    <string name="wo">状态栏半透明程度</string>
+    <string name="wp">状态数据异常</string>
+    <string name="wq">已关闭</string>
+    <string name="wr">已开启</string>
+    <string name="ws">状态错误，操作无效</string>
+    <string name="wt">已上锁</string>
+    <string name="wu">已关</string>
+    <string name="wv">已开</string>
+    <string name="ww">已解锁</string>
+    <string name="wx">"方向盘按键联动任务操作说明:
+由于车型或系统版本差异每个方向盘按键支持的功能有所差异望周知，编辑某个方向盘按键单击/双击/长按的执行任务后需要手动点击右下角的保存按钮进行数据保存
+优先级说明:
+如果开启了方控静音键播放暂停、语音键控制空调、360切换视角方控以方控优先级最高
+接管方向盘按键说明:
+如果开启了接管则原有得到的方向盘事件不会再触发:
+例如开启接管状态下设置了下一曲按键打开高德地图,点击下一曲按键执行打开高德地图不会再触发原有的车机切换歌曲功能
+关闭接管状态下设置了下一曲按键打开高德地图,点击下一曲按键执行打开高德地图并且会触发原有的车机切换歌曲功能
+
+"</string>
+    <string name="wy">停止</string>
+    <string name="wz">成功</string>
+    <string name="x0">%1$s, %2$s</string>
+    <string name="x1">压制小迪</string>
+    <string name="x2">悬浮球</string>
+    <string name="x3">同步失败</string>
+    <string name="x4">同步失败,请检查网络连接</string>
+    <string name="x5">正在同步中</string>
+    <string name="x6">请先同步车机信息</string>
+    <string name="x7">上传设置</string>
+    <string name="x8">下载设置</string>
+    <string name="x9">同步成功</string>
+    <string name="x_">同步车机信息</string>
+    <string name="xa">正在同步车机信息，请稍等</string>
+    <string name="xb">persist.sys.cloud.last_vin</string>
+    <string name="xc">sys.vin</string>
+    <string name="xd">%s自动化任务获取成功</string>
+    <string name="xe">测试版本不支持关闭日志收集</string>
+    <string name="xf">字体大小</string>
+    <string name="xg">深色</string>
+    <string name="xh">DiStyle自动</string>
+    <string name="xi">跟随车灯</string>
+    <string name="xj">跟随系统</string>
+    <string name="xk">浅色</string>
+    <string name="xl">超时时间最低设置为5s</string>
+    <string name="xm">设置无障碍保活方式1开机延迟检测时间</string>
+    <string name="xn">根据机型性能配置开机启动画中画时间，当前(%s秒)</string>
+    <string name="xo">设置启动应用后回桌面延迟时间 - 当前延迟时间(%s秒)</string>
+    <string name="xp">设置启动APP后延迟回到桌面</string>
+    <string name="xq">转向联动画面帧率范围(1~60)，当前配置(%sfps)</string>
+    <string name="xr">设置转向联动画面帧率配置</string>
+    <string name="xs">横屏布局</string>
+    <string name="xt">单画中画Plus横屏布局</string>
+    <string name="xu">竖屏布局</string>
+    <string name="xv">单画中画Plus竖屏布局</string>
+    <string name="xw">转向联动配置</string>
+    <string name="xx">速度 &lt;= %s km/h 触发转向联动</string>
+    <string name="xy">设置触发DiStyle转向联动最高速度</string>
+    <string name="xz">速度 >= %s km/h 触发转向联动</string>
+    <string name="y0">设置触发DiStyle转向联动最低速度</string>
+    <string name="y1">转向联动超时退出时间，0不执行，当前时间(%s秒)</string>
+    <string name="y2">横屏-桌面歌词窗口尺寸</string>
+    <string name="y3">竖屏-桌面歌词窗口尺寸</string>
+    <string name="y4">横屏-悬浮地图窗口尺寸</string>
+    <string name="y5">竖屏-悬浮地图窗口尺寸</string>
+    <string name="y6">设置开机恢复音乐延迟时间</string>
+    <string name="y7">横屏-悬浮音乐窗口尺寸</string>
+    <string name="y8">竖屏-悬浮音乐窗口尺寸</string>
+    <string name="y9">设置开机启动画中画APP延迟时间</string>
+    <string name="y_">双画中画左侧画面比例 当前占比(%s%%)</string>
+    <string name="ya">设置双画中画左侧视图占比</string>
+    <string name="yb">单画中画Plus左侧画面比例 当前占比(%s%%)</string>
+    <string name="yc">设置单画中画Plus左侧视图占比</string>
+    <string name="yd" formatted="false">横屏快捷控制(%sx%s)</string>
+    <string name="ye" formatted="false">单画中画Plus横屏快捷控制(%sx%s)</string>
+    <string name="yf" formatted="false">竖屏快捷控制(%sx%s)</string>
+    <string name="yg" formatted="false">单画中画Plus竖屏快捷控制(%sx%s)</string>
+    <string name="yh">设置雷达播报的最低触发距离</string>
+    <string name="yi">最低雷达播报阈值%s</string>
+    <string name="yj">根据机型性能配置开机恢复音乐时间，当前(%s秒)</string>
+    <string name="yk">设置开机启动APP - 当前开机启动APP(%s)</string>
+    <string name="yl">设置开机延迟启动APP时间 - 当前延迟时间(%s秒)</string>
+    <string name="ym">设置开机延迟启动APP</string>
+    <string name="yn">设置转向联动画面超时关闭时间</string>
+    <string name="yo">设置视频壁纸自动切换时间间隔</string>
+    <string name="yp">视频壁纸自动切换时间(%s秒) [设置0关闭]</string>
+    <string name="yq">设置壁纸自动切换时间间隔</string>
+    <string name="yr">图片壁纸自动切换时间(%s秒) [设置0关闭]</string>
+    <string name="ys">"Is it fun to modify other people's software?"</string>
+    <string name="yt">自动化任务</string>
+    <string name="yu">系统快捷控制</string>
+    <string name="yv">自定义方向盘按键</string>
+    <string name="yw">桌面模式</string>
+    <string name="yx">桌面时间UI</string>
+    <string name="yy">桌面UI设置</string>
+    <string name="yz">悬浮地图相关</string>
+    <string name="z0">悬浮音乐相关</string>
+    <string name="z1">桌面音乐相关</string>
+    <string name="z2">导航栏</string>
+    <string name="z3">其他</string>
+    <string name="z4">侧滑手势</string>
+    <string name="z5">智能提醒</string>
+    <string name="z6">状态栏</string>
+    <string name="z7">方向盘按键方控</string>
+    <string name="z8">转向联动</string>
+    <string name="z9">深浅色模式</string>
+    <string name="z_">默认壁纸</string>
+    <string name="za">壁纸模式</string>
+    <string name="zb">滑动壁纸</string>
+    <string name="zc">视频壁纸</string>
+    <string name="zd">请开启悬浮窗权限</string>
+    <string name="ze">已切换至主驾加热</string>
+    <string name="zf">已切换至主驾通风</string>
+    <string name="zg">最低设置3s</string>
+    <string name="zh">请注意，开启后可通过长按导航栏设置按钮打开DiStyle设置弹窗</string>
+    <string name="zi">请先授权ADB权限</string>
+    <string name="zj">参数非法，水平偏移不允许设置为空</string>
+    <string name="zk">参数非法，纵向偏移不允许设置为空</string>
+    <string name="zl">已切换至副驾加热</string>
+    <string name="zm">已切换至副驾通风</string>
+    <string name="zn">撤销DiStyle默认桌面成功</string>
+    <string name="zo">设置DiStyle为默认桌面成功（如弹出选择桌面请选择始终允许）</string>
+    <string name="zp">重新加载%s主题包失败</string>
+    <string name="zq">重新加载%s主题包成功</string>
+    <string name="zr">已恢复默认主题包</string>
+    <string name="zs">红绿灯开启失败，请重新开启</string>
+    <string name="zt">置顶 APP</string>
+    <string name="zu">顶部功能项开关</string>
+    <string name="zv">顶部功能设置</string>
+    <string name="zw">充值</string>
+    <string name="zx">请前往关于页面查看VIP信息,如未刷新请点击同步车机信息按钮</string>
+    <string name="zy">我已完成充值</string>
+    <string name="zz" formatted="false">支付剩余 %02d:%02d</string>
+    <string name="a00">如您遇到充值问题可以添加微信:wxid_73afpxqm46f022</string>
+    <string name="a01">您已经是永久会员无法购买～</string>
+    <string name="a02">二维码已过期</string>
+    <string name="a03">二维码已过期，请重新获取</string>
+    <string name="a04">"请使用微信或支付宝扫码
+点击二维码可刷新"</string>
+    <string name="a05">重新获取二维码</string>
+    <string name="a06">请使用手机支付宝或微信扫码支付</string>
+    <string name="a07">请选择购买套餐</string>
+    <string name="a08">红绿灯悬浮窗缩放</string>
+    <string name="a09">调整红绿灯悬浮窗大小，支持 0.5x～2.0x</string>
+    <string name="a0_">红绿灯/导航</string>
+    <string name="a0a">请注意周边环境是否满足开启后备箱</string>
+    <string name="a0b">教程</string>
+    <string name="a0c">查看</string>
+    <string name="a0d">隐藏全部</string>
+    <string name="a0e">隐藏导航栏</string>
+    <string name="a0f">隐藏状态栏</string>
+    <string name="a0g">卸载</string>
+    <string name="a0h">未命名快捷项</string>
+    <string name="a0i">%s</string>
+    <string name="a0j">未命名变量-%s</string>
+    <string name="a0k">当前应用暂未适配</string>
+    <string name="a0l">OFF</string>
+    <string name="a0m">ON</string>
+    <string name="a0n">ro.vehicle.type</string>
+    <string name="a0o">通风1挡</string>
+    <string name="a0p">通风2挡</string>
+    <string name="a0q">版本信息:%s</string>
+    <string name="a0r">操作失败，视频壁纸文件异常～请确保浅色视频位于 DiStyleRes/VideoWallpaper，深色视频位于 DiStyleRes/VideoWallpaperDark，授予桌面存储权限并重新设置壁纸</string>
+    <string name="a0s">监测到您当前使用了视频壁纸模式并且修复导航栏重叠开关打开状态，这两个在一起使用会造成性能问题，建议不要同时开启,您可以前往设置>显示>桌面UI>找到修复导航栏重叠开关进行关闭</string>
+    <string name="a0t">请充分了解该功能在您车机上的兼容性后开通VIP服务</string>
+    <string name="a0u">您的VIP到期时间为%s</string>
+    <string name="a0v">VIP未开通点击设置->充值->扫码充值</string>
+    <string name="a0w">您是尊贵的永久VIP用户</string>
+    <string name="a0x">此功能需要VIP点击设置弹窗>充值->扫码支付开通</string>
+    <string name="a0y">壁纸</string>
+    <string name="a0z">默认壁纸</string>
+    <string name="a10">壁纸扩展</string>
+    <string name="a11">在线壁纸</string>
+    <string name="a12">滑动壁纸</string>
+    <string name="a13">滑动壁纸最多可选择40张哦～</string>
+    <string name="a14">设置不同模式下壁纸文件</string>
+    <string name="a15">设置壁纸</string>
+    <string name="a16">视频壁纸</string>
+    <string name="a17">宽度</string>
+    <string name="a18">主驾驶车窗</string>
+    <string name="a19">副驾驶车窗</string>
+    <string name="a1_">后排左侧车窗</string>
+    <string name="a1a">后排右侧车窗</string>
+    <string name="a1b">Click to load more</string>
+    <string name="a1c">There is no data</string>
+    <string name="a1d">Error, please try again</string>
+    <string name="a1e">Loading, please wait later</string>
+    <string name="a1f">No more data</string>
+</resources>

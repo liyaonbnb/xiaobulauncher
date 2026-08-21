@@ -1,0 +1,35 @@
+.class public Lcom/google/common/reflect/p$e$f;
+.super Lcom/google/common/reflect/j;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/google/common/reflect/p$e;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/google/common/reflect/j<",
+        "[I>;"
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Lcom/google/common/reflect/j;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method

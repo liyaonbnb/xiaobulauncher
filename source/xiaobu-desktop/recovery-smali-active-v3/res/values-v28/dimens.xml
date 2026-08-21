@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="x5">0.16</dimen>
+    <dimen name="x6">0.17</dimen>
+    <dimen name="x7">0.4</dimen>
+    <dimen name="x8">0.1</dimen>
+    <dimen name="a15">0.24</dimen>
+    <dimen name="a16">0.4</dimen>
+    <dimen name="a17">0.4</dimen>
+    <dimen name="a18">0.24</dimen>
+    <dimen name="a19">0.12</dimen>
+    <dimen name="a1_">0.2</dimen>
+    <dimen name="a1a">0.2</dimen>
+    <dimen name="a1b">0.12</dimen>
+</resources>

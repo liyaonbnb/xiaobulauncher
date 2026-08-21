@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0.0dp" app:w1="w_" app:wu="w_">
+        <com.yanzhenjie.recyclerview.SwipeRecyclerView android:id="@id/xx" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_marginLeft="@dimen/m4" android:layout_marginTop="@dimen/dm" android:layout_marginRight="@dimen/m4" android:layout_weight="1.0" android:layout_marginHorizontal="@dimen/m4" />
+        <View android:id="@id/a93" android:background="#eaeaea" android:layout_width="@dimen/dl" android:layout_height="match_parent" />
+        <LinearLayout android:orientation="vertical" android:id="@id/r7" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_marginTop="@dimen/l6" android:layout_weight="1.3">
+            <EditText android:textSize="@dimen/a44" android:textColor="@color/a7" android:id="@id/j5" android:background="@drawable/d3" android:layout_width="match_parent" android:layout_height="@dimen/i5" android:layout_marginLeft="@dimen/m4" android:layout_marginTop="@dimen/m4" android:layout_marginRight="@dimen/m4" android:hint="请输入变量名称" android:paddingStart="@dimen/m4" android:layout_marginHorizontal="@dimen/m4" />
+            <EditText android:textSize="@dimen/a44" android:textColor="@color/a7" android:id="@id/j6" android:background="@drawable/d3" android:layout_width="match_parent" android:layout_height="@dimen/i5" android:layout_marginLeft="@dimen/m4" android:layout_marginTop="@dimen/m4" android:layout_marginRight="@dimen/m4" android:hint="请输入变量默认值" android:paddingStart="@dimen/m4" android:layout_marginHorizontal="@dimen/m4" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:id="@id/n1" android:background="@drawable/or" android:layout_width="@dimen/h9" android:layout_height="@dimen/h9" android:src="@drawable/lm" android:layout_marginEnd="@dimen/f4" app:w1="@id/du" app:w8="@id/du" app:wu="@id/du" />
+    <ImageView android:id="@id/du" android:layout_width="@dimen/g0" android:layout_height="@dimen/g0" android:layout_marginTop="@dimen/dm" android:src="@drawable/gf" android:layout_marginEnd="@dimen/f4" app:w7="w_" app:wu="w_" />
+    <ImageView android:id="@id/d4" android:layout_width="@dimen/g0" android:layout_height="@dimen/g0" android:src="@drawable/l9" android:layout_marginEnd="@dimen/f4" app:w1="@id/du" app:w8="@id/n1" app:wu="@id/du" />
+    <ImageView android:id="@id/db" android:layout_width="@dimen/i5" android:layout_height="@dimen/i5" android:layout_marginBottom="@dimen/dm" android:src="@drawable/la" android:layout_marginEnd="@dimen/f4" app:w1="w_" app:w7="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

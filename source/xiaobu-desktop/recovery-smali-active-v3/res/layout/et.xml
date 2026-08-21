@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fb" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.xiaobu.desktop.view.RoundedImageView android:id="@id/xk" android:layout_width="0.0dp" android:layout_height="0.0dp" android:scaleType="centerCrop" android:layout_marginStart="@dimen/lo" app:w1="w_" app:w6="1:1" app:wf="0.62" app:wq="w_" app:wu="w_" />
+            <ImageView android:id="@id/nz" android:background="@drawable/or" android:layout_width="0.0dp" android:layout_height="0.0dp" android:src="@drawable/uh" android:scaleType="centerCrop" android:layout_marginStart="@dimen/f4" app:w1="@id/ky" app:w6="1:1" app:wf="0.5" app:wh="a0d" app:wp="@id/xk" />
+            <ImageView android:id="@id/ny" android:background="@drawable/or" android:layout_width="0.0dp" android:layout_height="0.0dp" android:src="@drawable/ug" android:layout_marginStart="@dimen/f4" app:w1="@id/ky" app:w6="1:1" app:wf="0.5" app:wp="@id/nz" />
+            <ImageView android:id="@id/nx" android:background="@drawable/or" android:layout_width="0.0dp" android:layout_height="0.0dp" android:src="@drawable/ue" android:layout_marginStart="@dimen/f4" app:w1="@id/ky" app:w6="1:1" app:wf="0.5" app:wp="@id/ny" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a42" android:textColor="@color/m9" android:ellipsize="marquee" android:gravity="center" android:id="@id/a7p" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/sm" android:maxLines="1" app:w1="w_" app:w7="@id/nx" app:wq="@id/nz" app:wt="@id/ky" />
+            <androidx.constraintlayout.widget.Guideline android:orientation="horizontal" android:id="@id/ky" android:layout_width="wrap_content" android:layout_height="wrap_content" app:wa="0.6" />
+            <ImageView android:id="@id/mg" android:layout_width="@dimen/ei" android:layout_height="@dimen/ei" android:scaleType="fitXY" android:layout_marginStart="@dimen/g0" app:w1="@id/nx" app:w6="1:1" app:wf="0.6" app:wp="@id/nx" app:wu="@id/nx" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,231 @@
+.class public final Landroidx/room/support/z$d;
+.super LD7/q;
+.source "SourceFile"
+
+# interfaces
+.implements LO7/p;
+
+
+# annotations
+.annotation runtime LD7/f;
+    c = "androidx.room.support.QueryInterceptorDatabase$beginTransactionWithListenerNonExclusive$1"
+    f = "QueryInterceptorDatabase.android.kt"
+    i = {}
+    l = {}
+    m = "invokeSuspend"
+    n = {}
+    s = {}
+.end annotation
+
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Landroidx/room/support/z;->j1(Landroid/database/sqlite/SQLiteTransactionListener;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "LD7/q;",
+        "LO7/p<",
+        "Lkotlinx/coroutines/P;",
+        "LB7/f<",
+        "-",
+        "Lr7/Z0;",
+        ">;",
+        "Ljava/lang/Object;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field label:I
+
+.field final synthetic this$0:Landroidx/room/support/z;
+
+
+# direct methods
+.method public constructor <init>(Landroidx/room/support/z;LB7/f;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/room/support/z;",
+            "LB7/f<",
+            "-",
+            "Landroidx/room/support/z$d;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 1
+    iput-object p1, p0, Landroidx/room/support/z$d;->this$0:Landroidx/room/support/z;
+
+    .line 2
+    .line 3
+    const/4 p1, 0x2
+
+    .line 4
+    invoke-direct {p0, p1, p2}, LD7/q;-><init>(ILB7/f;)V
+
+    .line 5
+    .line 6
+    .line 7
+    return-void
+.end method
+
+
+# virtual methods
+.method public final create(Ljava/lang/Object;LB7/f;)LB7/f;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/Object;",
+            "LB7/f<",
+            "*>;)",
+            "LB7/f<",
+            "Lr7/Z0;",
+            ">;"
+        }
+    .end annotation
+
+    .line 1
+    new-instance p1, Landroidx/room/support/z$d;
+
+    .line 2
+    .line 3
+    iget-object v0, p0, Landroidx/room/support/z$d;->this$0:Landroidx/room/support/z;
+
+    .line 4
+    .line 5
+    invoke-direct {p1, v0, p2}, Landroidx/room/support/z$d;-><init>(Landroidx/room/support/z;LB7/f;)V
+
+    .line 6
+    .line 7
+    .line 8
+    return-object p1
+.end method
+
+.method public bridge synthetic invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    check-cast p1, Lkotlinx/coroutines/P;
+
+    check-cast p2, LB7/f;
+
+    invoke-virtual {p0, p1, p2}, Landroidx/room/support/z$d;->invoke(Lkotlinx/coroutines/P;LB7/f;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public final invoke(Lkotlinx/coroutines/P;LB7/f;)Ljava/lang/Object;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lkotlinx/coroutines/P;",
+            "LB7/f<",
+            "-",
+            "Lr7/Z0;",
+            ">;)",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .line 2
+    invoke-virtual {p0, p1, p2}, Landroidx/room/support/z$d;->create(Ljava/lang/Object;LB7/f;)LB7/f;
+
+    move-result-object p1
+
+    check-cast p1, Landroidx/room/support/z$d;
+
+    sget-object p2, Lr7/Z0;->a:Lr7/Z0;
+
+    invoke-virtual {p1, p2}, Landroidx/room/support/z$d;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 2
+
+    .line 1
+    invoke-static {}, Lkotlin/coroutines/intrinsics/d;->l()Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    .line 4
+    iget v0, p0, Landroidx/room/support/z$d;->label:I
+
+    .line 5
+    .line 6
+    if-nez v0, :cond_0
+
+    .line 7
+    .line 8
+    invoke-static {p1}, Lr7/m0;->n(Ljava/lang/Object;)V
+
+    .line 9
+    .line 10
+    .line 11
+    iget-object p1, p0, Landroidx/room/support/z$d;->this$0:Landroidx/room/support/z;
+
+    .line 12
+    .line 13
+    invoke-static {p1}, Landroidx/room/support/z;->a(Landroidx/room/support/z;)Landroidx/room/v0$g;
+
+    .line 14
+    .line 15
+    .line 16
+    move-result-object p1
+
+    .line 17
+    const-string v0, "BEGIN IMMEDIATE TRANSACTION"
+
+    .line 18
+    .line 19
+    invoke-static {}, Lkotlin/collections/H;->J()Ljava/util/List;
+
+    .line 20
+    .line 21
+    .line 22
+    move-result-object v1
+
+    .line 23
+    invoke-interface {p1, v0, v1}, Landroidx/room/v0$g;->a(Ljava/lang/String;Ljava/util/List;)V
+
+    .line 24
+    .line 25
+    .line 26
+    sget-object p1, Lr7/Z0;->a:Lr7/Z0;
+
+    .line 27
+    .line 28
+    return-object p1
+
+    .line 29
+    :cond_0
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    .line 30
+    .line 31
+    const-string v0, "call to \'resume\' before \'invoke\' with coroutine"
+
+    .line 32
+    .line 33
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    .line 34
+    .line 35
+    .line 36
+    throw p1
+.end method

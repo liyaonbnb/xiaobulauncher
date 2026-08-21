@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="bd" parent="@style/bb" />
+    <style name="bk" parent="@style/bi" />
+    <style name="bv" parent="@style/bt" />
+    <style name="c5" parent="@style/c3" />
+</resources>

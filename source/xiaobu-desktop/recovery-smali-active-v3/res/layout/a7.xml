@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/t3" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_">
+        <ImageView android:id="@id/or" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+        <androidx.viewpager2.widget.ViewPager2 android:id="@id/a9m" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+        <com.google.android.exoplayer2.ui.StyledPlayerView android:id="@id/a8w" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:a_b="a25" />
+    </FrameLayout>
+    <FrameLayout android:id="@id/kg" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <FrameLayout android:id="@id/kh" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/sa" android:background="@drawable/e8" android:visibility="gone" android:layout_width="400.0dp" android:layout_height="60.0dp" android:layout_marginTop="@dimen/mt" app:w7="w_" app:wq="w_" app:wu="w_">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:baselineAligned="false">
+            <FrameLayout android:id="@id/k7" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.2">
+                <ImageView android:layout_gravity="center" android:id="@id/oy" android:layout_width="14.0dp" android:layout_height="14.0dp" android:layout_marginLeft="3.0dp" android:src="@drawable/jq" />
+            </FrameLayout>
+            <com.xiaobu.desktop.view.NavWindLevelSeekBarDiStyle android:gravity="center_vertical" android:layout_gravity="center" android:id="@id/yp" android:layout_width="0.0dp" android:layout_height="@dimen/dm" android:max="7" android:layout_weight="7.0" android:min="1" />
+            <FrameLayout android:id="@id/k6" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_marginRight="3.0dp" android:layout_weight="1.2">
+                <ImageView android:layout_gravity="center" android:id="@id/ox" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/jq" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <eightbitlab.com.blurview.BlurView android:id="@id/co" android:layout_width="match_parent" android:layout_height="wrap_content" app:w1="w_" app:w7="w_" app:wq="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

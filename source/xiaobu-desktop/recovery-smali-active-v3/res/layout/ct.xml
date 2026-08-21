@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:paddingLeft="@dimen/lo" android:paddingTop="@dimen/lo" android:paddingRight="@dimen/lo" android:paddingBottom="@dimen/lo" android:layout_width="match_parent" android:layout_height="@dimen/i5" android:paddingHorizontal="@dimen/lo" android:paddingVertical="@dimen/lo"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/n6" android:layout_width="@dimen/ei" android:layout_height="@dimen/ei" android:layout_marginStart="@dimen/m4" app:w1="w_" app:wq="w_" app:wu="w_" />
+    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:textStyle="bold" android:textColor="@color/m9" android:id="@id/a6a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="哈哈哈哈哈哈" android:layout_marginStart="@dimen/mf" android:layout_marginEnd="@dimen/m4" app:w1="w_" app:wp="@id/n6" app:wu="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

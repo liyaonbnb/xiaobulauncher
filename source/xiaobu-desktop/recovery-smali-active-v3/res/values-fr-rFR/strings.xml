@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ei">Personnalisée</string>
+    <string name="ej">Sélectionner une couleur</string>
+    <string name="ek">Présélections</string>
+    <string name="el">Valider</string>
+    <string name="em">Transparence</string>
+</resources>

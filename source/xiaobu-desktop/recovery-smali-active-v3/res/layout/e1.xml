@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/t3" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/ge" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/i5" android:layout_marginBottom="@dimen/nf" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <eightbitlab.com.blurview.BlurView android:id="@id/cq" android:layout_width="@dimen/if" android:layout_height="@dimen/if" android:layout_marginBottom="@dimen/jn" android:layout_marginStart="@dimen/e8" app:w2="@id/xu" app:wq="w_">
+        <ImageView android:layout_gravity="center" android:id="@id/l_" android:padding="@dimen/gm" android:visibility="visible" android:layout_width="@dimen/h9" android:layout_height="@dimen/h9" android:src="@drawable/g_" />
+    </eightbitlab.com.blurview.BlurView>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/xu" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dm" app:w1="w_" app:wq="w_" />
+    <androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:id="@id/sn" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/gn" android:minWidth="@dimen/mt" android:layout_marginStart="@dimen/e8" android:layout_marginEnd="@dimen/e8" app:wq="w_" app:wu="w_">
+        <com.xiaobu.desktop.view.MiSansTextClock android:textSize="@dimen/a3y" android:textColor="#000000" android:gravity="center|top" android:id="@id/a68" android:paddingBottom="@dimen/m4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="13:07" android:lines="1" android:shadowColor="#80000000" android:shadowRadius="8.0" android:textDirection="locale" android:paddingEnd="@dimen/m4" android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:timeZone="Asia/Shanghai" app:w1="w_" app:wq="w_" app:wu="w_" />
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/s0" android:visibility="visible" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="-10.0dp" app:w7="@id/a68" app:wq="@id/a68" app:wt="@id/a68">
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.xiaobu.desktop.view.MiSansTextClock android:textSize="@dimen/a3p" android:gravity="left" android:id="@id/a3d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1" android:shadowColor="#80000000" android:shadowDx="3.0" android:shadowDy="3.0" android:shadowRadius="5.0" android:textDirection="locale" android:layout_marginStart="@dimen/gm" android:format12Hour="MM月dd日" android:format24Hour="MM月dd日" android:timeZone="Asia/Shanghai" />
+                <Space android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+                <com.xiaobu.desktop.view.MiSansTextClock android:textSize="@dimen/a3p" android:gravity="right" android:id="@id/a6l" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1" android:shadowColor="#80000000" android:shadowDx="3.0" android:shadowDy="3.0" android:shadowRadius="5.0" android:textDirection="locale" android:layout_marginEnd="@dimen/n4" android:format12Hour="EEE" android:format24Hour="EEE" android:timeZone="Asia/Shanghai" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:gravity="left" android:id="@id/a43" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1" android:shadowColor="#80000000" android:shadowDx="3.0" android:shadowDy="3.0" android:shadowRadius="5.0" android:layout_weight="1.0" android:layout_marginStart="@dimen/gm" />
+                <Space android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" />
+                <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:gravity="right" android:id="@id/a7m" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1" android:shadowColor="#80000000" android:shadowDx="3.0" android:shadowDy="3.0" android:shadowRadius="5.0" android:layout_marginEnd="@dimen/n4" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout android:id="@id/a1n" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/m4" android:layout_marginStart="15.0dp" app:w2="@id/xu" app:wp="@id/cq">
+        <eightbitlab.com.blurview.BlurView android:id="@id/dc" android:layout_width="@dimen/if" android:layout_height="@dimen/if" app:w2="@id/xu" app:wq="w_">
+            <ImageView android:layout_gravity="center" android:id="@id/oc" android:padding="@dimen/m4" android:visibility="visible" android:layout_width="@dimen/h9" android:layout_height="@dimen/h9" android:layout_margin="@dimen/m4" android:src="@drawable/j0" app:adg="@color/m9" />
+        </eightbitlab.com.blurview.BlurView>
+        <eightbitlab.com.blurview.BlurView android:id="@id/dd" android:layout_width="@dimen/if" android:layout_height="@dimen/if" android:layout_marginStart="@dimen/dm" app:w2="@id/xu" app:wq="w_">
+            <ImageView android:layout_gravity="center" android:id="@id/od" android:padding="@dimen/m4" android:visibility="visible" android:layout_width="@dimen/h9" android:layout_height="@dimen/h9" android:src="@drawable/j2" app:adg="@color/m9" />
+        </eightbitlab.com.blurview.BlurView>
+    </LinearLayout>
+    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3p" android:id="@id/a64" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/n4" app:w1="w_" app:w7="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

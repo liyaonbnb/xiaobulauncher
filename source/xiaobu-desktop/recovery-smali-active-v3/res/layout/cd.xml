@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:id="@id/er" android:padding="@dimen/lo" android:layout_width="0.0dp" android:layout_height="0.0dp" app:w1="w_" app:w7="w_" app:wf="0.8" app:wq="w_" app:wu="w_" app:x2="0.5">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/ye" android:layout_width="match_parent" android:layout_height="0.0dp" app:w2="@id/cu" app:wu="w_" />
+        <LinearLayout android:orientation="horizontal" android:id="@id/cu" android:layout_width="match_parent" android:layout_height="@dimen/gn" app:w1="w_">
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a42" android:textColor="#333333" android:gravity="center" android:id="@id/fw" android:background="@drawable/sc" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="清除" android:layout_weight="1.0" android:layout_marginEnd="@dimen/lo" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a42" android:textColor="@color/m9" android:gravity="center" android:id="@id/yl" android:background="@drawable/sf" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="保存" android:layout_weight="1.0" android:layout_marginStart="@dimen/lo" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

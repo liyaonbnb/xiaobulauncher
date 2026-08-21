@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="g">48.0dp</dimen>
+    <dimen name="bi">12.0dp</dimen>
+    <dimen name="bk">14.0dp</dimen>
+    <dimen name="y7">450.0dp</dimen>
+    <dimen name="y8">600.0dp</dimen>
+    <dimen name="y9">24.0dp</dimen>
+    <dimen name="yb">24.0dp</dimen>
+    <dimen name="zk">20.0dp</dimen>
+    <dimen name="zm">4.0dp</dimen>
+    <dimen name="zq">96.0dp</dimen>
+    <dimen name="zt">0.0dp</dimen>
+    <dimen name="zu">0.0dp</dimen>
+    <dimen name="zv">104.0dp</dimen>
+    <dimen name="a03">68.0dp</dimen>
+    <dimen name="a04">64.0dp</dimen>
+    <dimen name="a05">32.0dp</dimen>
+    <dimen name="a06">24.0dp</dimen>
+    <dimen name="a07">32.0dp</dimen>
+</resources>

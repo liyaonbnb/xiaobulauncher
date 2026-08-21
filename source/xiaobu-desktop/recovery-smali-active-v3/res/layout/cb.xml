@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/popup_desk_car_control_logo_setup_layout_0" android:background="@drawable/eh" android:padding="@dimen/lo" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/ye" android:layout_width="match_parent" android:layout_height="match_parent" app:wu="w_" />
+    <com.xiaobu.desktop.view.MiSansTextView android:gravity="center" android:id="@id/a7l" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" android:text="当前没有车控图标10请将图标放置: 文件管理器 -> BYD -> CarLogo文件夹下" />
+</androidx.constraintlayout.widget.ConstraintLayout>

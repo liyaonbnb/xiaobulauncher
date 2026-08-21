@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小布车辆状态</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="/xiaobu-logo.webp" alt="" />
+        <div>
+          <h1>小布车辆状态</h1>
+          <p id="deviceLabel">等待 ADB 连接</p>
+        </div>
+      </div>
+      <div class="connection">
+        <span id="statusDot" class="status-dot starting"></span>
+        <span id="statusText">正在连接</span>
+        <button id="restartButton" type="button" title="重新连接车辆探针">重新连接</button>
+      </div>
+    </header>
+
+    <main>
+      <nav id="tabs" class="tabs" aria-label="车辆数据分类"></nav>
+      <section class="toolbar">
+        <input id="searchInput" type="search" placeholder="搜索名称或 Property ID" autocomplete="off" />
+        <label><input id="changedOnly" type="checkbox" /> 只看最近 10 秒变化</label>
+        <span id="summary">0 个属性</span>
+      </section>
+
+      <section class="table-wrap" aria-live="polite">
+        <table>
+          <thead>
+            <tr>
+              <th>状态</th>
+              <th>解析值</th>
+              <th>原始值</th>
+              <th>Property</th>
+              <th>Area</th>
+              <th>更新时间</th>
+            </tr>
+          </thead>
+          <tbody id="stateRows"></tbody>
+        </table>
+        <div id="emptyState" class="empty" hidden>当前分类没有匹配数据</div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

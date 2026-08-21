@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_width="40.0dp" android:layout_height="40.0dp">
+        <ImageView android:id="@id/p9" android:background="@drawable/pj" android:padding="1.0dp" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/p8" />
+        <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#000000" android:gravity="center" android:id="@id/a6u" android:background="@drawable/ot" android:visibility="gone" android:layout_width="40.0dp" android:layout_height="40.0dp" />
+    </FrameLayout>
+    <TextView android:textSize="25.0sp" android:textColor="#ffffff" android:id="@id/a6t" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:layout_marginStart="4.0dp" />
+</merge>

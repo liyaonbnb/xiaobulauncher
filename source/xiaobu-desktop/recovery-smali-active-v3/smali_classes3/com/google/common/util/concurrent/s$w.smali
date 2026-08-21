@@ -1,0 +1,95 @@
+.class public final Lcom/google/common/util/concurrent/s$w;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/google/common/util/concurrent/s;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "w"
+.end annotation
+
+
+# instance fields
+.field public final a:Lcom/google/common/util/concurrent/s$o;
+    .annotation build Lcom/google/j2objc/annotations/RetainedWith;
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/common/util/concurrent/s$o;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Lcom/google/common/util/concurrent/s$w;->a:Lcom/google/common/util/concurrent/s$o;
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+
+# virtual methods
+.method public a(Ljava/lang/Object;Ljava/util/concurrent/Executor;)Ljava/lang/Object;
+    .locals 2
+    .param p1    # Ljava/lang/Object;
+        .annotation runtime Lcom/google/common/util/concurrent/f0;
+        .end annotation
+    .end param
+    .annotation runtime Lcom/google/common/util/concurrent/f0;
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<C:",
+            "Ljava/lang/Object;",
+            ":",
+            "Ljava/io/Closeable;",
+            ">(TC;",
+            "Ljava/util/concurrent/Executor;",
+            ")TC;"
+        }
+    .end annotation
+
+    .annotation build Lo5/a;
+    .end annotation
+
+    .line 1
+    invoke-static {p2}, Lcom/google/common/base/H;->E(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    .line 4
+    if-eqz p1, :cond_0
+
+    .line 5
+    .line 6
+    iget-object v0, p0, Lcom/google/common/util/concurrent/s$w;->a:Lcom/google/common/util/concurrent/s$o;
+
+    .line 7
+    .line 8
+    move-object v1, p1
+
+    .line 9
+    check-cast v1, Ljava/io/Closeable;
+
+    .line 10
+    .line 11
+    invoke-virtual {v0, v1, p2}, Lcom/google/common/util/concurrent/s$o;->add(Ljava/io/Closeable;Ljava/util/concurrent/Executor;)V
+
+    .line 12
+    .line 13
+    .line 14
+    :cond_0
+    return-object p1
+.end method

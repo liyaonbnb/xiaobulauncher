@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <eightbitlab.com.blurview.BlurView android:id="@id/cp" android:visibility="invisible" android:layout_width="@dimen/g1" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/dm" app:wq="w_" app:wu="w_">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+            <com.xiaobu.desktop.view.CircleImageView android:id="@id/mm" android:visibility="visible" android:layout_width="@dimen/n0" android:layout_height="@dimen/n0" android:scaleType="centerCrop" app:w7="w_" app:wq="w_" app:wt="@id/nt" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3n" android:textStyle="bold" android:gravity="center" android:id="@id/a4c" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/n4" android:layout_marginTop="@dimen/ms" android:layout_marginRight="@dimen/n4" android:maxLength="10" android:layout_marginHorizontal="@dimen/n4" app:w7="w_" app:wq="w_" app:wt="@id/mm" />
+            <me.wcy.lrcview.LrcView android:id="@id/sz" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginBottom="@dimen/m4" app:w2="@id/t1" app:w7="w_" app:wq="w_" app:wt="@id/a4c" app:z7="1000" app:z8="#5bbf5a" app:z9="@dimen/ms" app:z_="@string/oy" app:za="#19140f" app:zb="@dimen/a43" app:zc="@dimen/gm" app:ze="e5" app:zf="@dimen/a3n" app:zg="#bdbdbd" app:zi="#80bdbdbd" app:zk="#9fa8da" />
+            <ImageView android:id="@id/np" android:layout_width="@dimen/f4" android:layout_height="@dimen/f4" android:layout_marginTop="@dimen/dm" android:src="@drawable/ev" android:layout_marginEnd="@dimen/dm" app:w7="w_" app:wu="w_" />
+            <ImageView android:id="@id/my" android:visibility="gone" android:layout_width="@dimen/f4" android:layout_height="@dimen/f4" android:layout_marginTop="@dimen/dm" android:src="@drawable/ge" android:layout_marginStart="@dimen/dm" app:wq="w_" app:wu="w_" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/t1" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/m4" app:w1="w_" app:w7="w_" app:wq="w_">
+                <ImageView android:textSize="@dimen/a3s" android:gravity="center" android:id="@id/a45" android:padding="@dimen/jn" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/jn" android:contentDescription="@string/oz" />
+                <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3n" android:gravity="center" android:id="@id/a44" android:layout_width="@dimen/lp" android:layout_height="@dimen/gn" android:text="+0.0s" />
+                <ImageView android:textSize="@dimen/a3w" android:gravity="center" android:id="@id/a46" android:padding="@dimen/jn" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/jm" android:contentDescription="@string/p0" />
+            </LinearLayout>
+            <ImageView android:id="@id/nt" android:padding="@dimen/m4" android:layout_width="@dimen/i5" android:layout_height="@dimen/i5" android:layout_marginTop="-10.0dp" android:src="@drawable/s4" app:w7="w_" app:wq="w_" app:wu="w_" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </eightbitlab.com.blurview.BlurView>
+</androidx.constraintlayout.widget.ConstraintLayout>

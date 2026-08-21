@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/fs" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:id="@id/a6e" android:paddingLeft="@dimen/lo" android:paddingRight="@dimen/lo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/m4" android:text="顶部功能项开关" android:paddingHorizontal="@dimen/lo" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/y_" android:padding="@dimen/gm" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/m4" android:nestedScrollingEnabled="false" />
+    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:id="@id/a4w" android:paddingLeft="@dimen/lo" android:paddingRight="@dimen/lo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/n4" android:text="快捷面板" android:paddingHorizontal="@dimen/lo" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/xw" android:padding="@dimen/gm" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/m4" android:nestedScrollingEnabled="false" />
+</LinearLayout>

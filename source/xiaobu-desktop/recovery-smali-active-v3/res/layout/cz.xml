@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:paddingLeft="@dimen/dm" android:paddingRight="@dimen/dm" android:layout_width="match_parent" android:layout_height="@dimen/lp" android:layout_marginTop="@dimen/m4" android:paddingHorizontal="@dimen/dm"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:textStyle="bold" android:textColor="@color/m9" android:gravity="center" android:id="@id/a6a" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="哈哈哈哈哈哈" android:layout_marginStart="@dimen/dm" app:w1="w_" app:wq="w_" app:wu="w_" />
+    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:textColor="@color/m9" android:gravity="center" android:id="@id/d9" android:background="@drawable/sf" android:paddingLeft="@dimen/n4" android:paddingRight="@dimen/n4" android:layout_width="wrap_content" android:layout_height="@dimen/fe" android:text="重新加载该主题包" android:layout_marginEnd="@dimen/dm" android:paddingHorizontal="@dimen/n4" app:w1="w_" app:w8="@id/ed" app:wu="w_" />
+    <CheckBox android:theme="@style/fw" android:id="@id/ed" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:button="@drawable/s5" android:layout_marginStart="@dimen/f4" app:w1="w_" app:w7="w_" app:wu="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

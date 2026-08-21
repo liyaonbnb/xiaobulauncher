@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": null,
+  "about": {
+    "title": "小布 MAX",
+    "introduction": "为北汽极狐车机定制的智能桌面。",
+    "versionName": "v26.0609",
+    "releaseNotes": "持续优化车机适配、地图、音乐与车辆状态展示。",
+    "contactLabel": "联系我们",
+    "contactValue": "暂未设置"
+  }
+}

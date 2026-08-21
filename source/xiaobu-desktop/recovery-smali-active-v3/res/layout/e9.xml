@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/y9" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/jn" android:overScrollMode="never" android:nestedScrollingEnabled="false" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <com.lihang.ShadowLayout android:id="@id/ze" android:visibility="visible" android:clipChildren="false" android:layout_width="@dimen/l6" android:layout_height="@dimen/i5" android:layout_marginTop="-15.0dp" app:fs="false" app:rm="@dimen/mf" app:s0="@color/m8" app:s3="#33000000" app:s9="@dimen/ms" app:w7="w_" app:wq="w_" app:wu="w_">
+        <RelativeLayout android:id="@id/zg" android:background="@color/m8" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.lihang.ShadowLayout>
+    <ImageView android:id="@id/ol" android:padding="@dimen/m4" android:layout_width="@dimen/i5" android:layout_height="@dimen/i5" android:layout_marginTop="-15.0dp" android:src="@drawable/s4" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <androidx.viewpager2.widget.ViewPager2 android:id="@id/a97" android:background="@drawable/cm" android:layout_width="0.0dp" android:layout_height="@dimen/m1" android:layout_marginTop="@dimen/gm" app:w7="@id/y9" app:wq="@id/y9" app:wt="@id/y9" />
+    <androidx.viewpager2.widget.ViewPager2 android:id="@id/a99" android:background="@drawable/cm" android:layout_width="0.0dp" android:layout_height="@dimen/lm" android:layout_marginTop="@dimen/gm" app:w7="@id/y9" app:wq="@id/y9" app:wt="@id/a97" />
+    <androidx.viewpager2.widget.ViewPager2 android:id="@id/a98" android:background="@drawable/cm" android:layout_width="0.0dp" android:layout_height="@dimen/ly" android:layout_marginBottom="@dimen/jn" app:w1="w_" app:w7="@id/y9" app:wq="@id/y9" />
+</androidx.constraintlayout.widget.ConstraintLayout>

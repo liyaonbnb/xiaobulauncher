@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>DiStyle 资源上传</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #f3f5f7;
+            color: #17202a;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+        header {
+            padding: 24px 20px 18px;
+            background: #ffffff;
+            border-bottom: 1px solid #dde2e7;
+        }
+        h1 { margin: 0 0 6px; font-size: 24px; }
+        header p { margin: 0; color: #637080; line-height: 1.5; }
+        main { max-width: 680px; margin: auto; padding: 18px; }
+        .item {
+            margin-bottom: 14px;
+            padding: 18px;
+            background: #ffffff;
+            border: 1px solid #dce2e8;
+            border-radius: 8px;
+        }
+        h2 { margin: 0 0 5px; font-size: 18px; }
+        .path {
+            margin-bottom: 14px;
+            color: #6a7684;
+            font-size: 12px;
+            word-break: break-all;
+        }
+        input { width: 100%; margin-bottom: 12px; }
+        button {
+            width: 100%;
+            padding: 12px;
+            color: #ffffff;
+            background: #1769e0;
+            border: 0;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        button:disabled { opacity: 0.5; }
+        .progress {
+            height: 6px;
+            margin-top: 12px;
+            overflow: hidden;
+            background: #e8edf2;
+            border-radius: 3px;
+        }
+        .bar { width: 0; height: 100%; background: #17a673; }
+        .status { min-height: 22px; margin-top: 8px; font-size: 14px; }
+        .ok { color: #087c51; }
+        .error { color: #c62828; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>上传到 DiStyle</h1>
+    <p>请选择资源，上传期间请保持两台设备位于同一局域网。</p>
+</header>
+<main>
+    <section class="item">
+        <h2>图片壁纸（浅色）</h2>
+        <div class="path">保存到 /sdcard/DiStyleRes/PictureWallpaper</div>
+        <input id="f-picture" type="file" accept="image/*" multiple>
+        <button id="b-picture" onclick="sendFile('picture')">上传浅色图片壁纸</button>
+        <div class="progress"><div id="p-picture" class="bar"></div></div>
+        <div id="s-picture" class="status"></div>
+    </section>
+
+    <section class="item">
+        <h2>图片壁纸（深色）</h2>
+        <div class="path">保存到 /sdcard/DiStyleRes/PictureWallpaperDark</div>
+        <input id="f-picture-dark" type="file" accept="image/*" multiple>
+        <button id="b-picture-dark" onclick="sendFile('picture-dark')">上传深色图片壁纸</button>
+        <div class="progress"><div id="p-picture-dark" class="bar"></div></div>
+        <div id="s-picture-dark" class="status"></div>
+    </section>
+
+    <section class="item">
+        <h2>视频壁纸（浅色）</h2>
+        <div class="path">保存到 /sdcard/DiStyleRes/VideoWallpaper</div>
+        <input id="f-video" type="file" accept="video/*" multiple>
+        <button id="b-video" onclick="sendFile('video')">上传浅色视频壁纸</button>
+        <div class="progress"><div id="p-video" class="bar"></div></div>
+        <div id="s-video" class="status"></div>
+    </section>
+
+    <section class="item">
+        <h2>视频壁纸（深色）</h2>
+        <div class="path">保存到 /sdcard/DiStyleRes/VideoWallpaperDark</div>
+        <input id="f-video-dark" type="file" accept="video/*" multiple>
+        <button id="b-video-dark" onclick="sendFile('video-dark')">上传深色视频壁纸</button>
+        <div class="progress"><div id="p-video-dark" class="bar"></div></div>
+        <div id="s-video-dark" class="status"></div>
+    </section>
+
+    <section class="item">
+        <h2>自定义音效</h2>
+        <div class="path">保存到 /sdcard/DiStyleRes/CustomSound</div>
+        <!--
+            不使用 audio/*，否则部分 Android 车机/手机会把选择器限定为录音机和媒体库。
+            使用扩展名白名单可与 ZIP、字体上传一样打开通用文件选择器。
+        -->
+        <input id="f-sound" type="file" accept=".mp3,.wav,.ogg,.m4a,.aac,.flac" multiple>
+        <button id="b-sound" onclick="sendFile('sound')">上传自定义音效</button>
+        <div class="progress"><div id="p-sound" class="bar"></div></div>
+        <div id="s-sound" class="status"></div>
+    </section>
+
+    <section class="item">
+        <h2>自定义图标包</h2>
+        <div class="path">ZIP 格式，保存到 /sdcard/DiStyleRes/CustomTheme</div>
+        <input id="f-theme" type="file" accept=".zip,application/zip" multiple>
+        <button id="b-theme" onclick="sendFile('theme')">上传自定义图标包</button>
+        <div class="progress"><div id="p-theme" class="bar"></div></div>
+        <div id="s-theme" class="status"></div>
+    </section>
+
+    <section class="item">
+        <h2>自定义图标</h2>
+        <div class="path">保存到 /sdcard/DiStyleRes/CustomIcon，请保持图标文件名与配置文档一致</div>
+        <input id="f-icon" type="file" accept="image/*,.apng,.avif" multiple>
+        <button id="b-icon" onclick="sendFile('icon')">上传自定义图标</button>
+        <div class="progress"><div id="p-icon" class="bar"></div></div>
+        <div id="s-icon" class="status"></div>
+    </section>
+
+    <section class="item">
+        <h2>自定义字体</h2>
+        <div class="path">文件名必须为 distyle_font.*，保存到 /sdcard/DiStyleRes/Font</div>
+        <input id="f-font" type="file" accept=".otf,.ttf,.woff,.woff2,font/otf,font/ttf" multiple>
+        <button id="b-font" onclick="sendFile('font')">上传自定义字体</button>
+        <div class="progress"><div id="p-font" class="bar"></div></div>
+        <div id="s-font" class="status"></div>
+    </section>
+
+    <section class="item">
+        <h2>任意文件</h2>
+        <div class="path">格式不限，保存到 /sdcard/Download</div>
+        <!-- 不设置 accept 属性，让 Android 调用通用文件选择器并允许选择任意格式。 -->
+        <input id="f-file" type="file" multiple>
+        <button id="b-file" onclick="sendFile('file')">上传任意文件</button>
+        <div class="progress"><div id="p-file" class="bar"></div></div>
+        <div id="s-file" class="status"></div>
+    </section>
+</main>
+
+<script>
+    /**
+     * multipart 的 filename 请求头在不同手机浏览器中编码不统一，中文名可能被服务端解码成乱码。
+     * 这里把原始文件名按 UTF-8 转成 Base64 ASCII，服务端再还原，彻底绕开请求头编码差异。
+     */
+    function fileNameToBase64(fileName) {
+        const bytes = new TextEncoder().encode(fileName);
+        let binary = '';
+        bytes.forEach(function (byte) { binary += String.fromCharCode(byte); });
+        return btoa(binary);
+    }
+
+    function sendFile(type) {
+        const input = document.getElementById('f-' + type);
+        const button = document.getElementById('b-' + type);
+        const bar = document.getElementById('p-' + type);
+        const status = document.getElementById('s-' + type);
+
+        if (!input.files.length) {
+            status.className = 'status error';
+            status.textContent = '请先选择文件';
+            return;
+        }
+
+        const formData = new FormData();
+        // 每个文件使用不同字段名，对应服务端的 file0、file1... 多文件解析逻辑。
+        Array.from(input.files).forEach(function (file, index) {
+            const fieldName = 'file' + index;
+            const extensionIndex = file.name.lastIndexOf('.');
+            const extension = extensionIndex >= 0 ? file.name.substring(extensionIndex) : '';
+            // multipart 头只携带 ASCII 临时名，真正的 UTF-8 文件名放在独立 Base64 字段中。
+            formData.append(fieldName, file, 'upload_' + index + extension);
+            formData.append(fieldName + 'NameBase64', fileNameToBase64(file.name));
+        });
+        const request = new XMLHttpRequest();
+        request.open('POST', location.pathname + '/upload?type=' + type);
+        button.disabled = true;
+        bar.style.width = '0';
+        status.className = 'status';
+        status.textContent = '正在上传 ' + input.files.length + ' 个文件…';
+
+        request.upload.onprogress = function (event) {
+            if (event.lengthComputable) {
+                bar.style.width = (event.loaded / event.total * 100) + '%';
+            }
+        };
+        request.onload = function () {
+            button.disabled = false;
+            status.className = 'status ' + (request.status === 200 ? 'ok' : 'error');
+            status.textContent = request.responseText;
+        };
+        request.onerror = function () {
+            button.disabled = false;
+            status.className = 'status error';
+            status.textContent = '网络连接中断，请重试';
+        };
+        request.send(formData);
+    }
+</script>
+</body>
+</html>

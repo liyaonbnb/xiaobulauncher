@@ -1,0 +1,42 @@
+.class public final synthetic LM6/g;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic a:Lp6/N;
+
+.field public final synthetic c:Lcom/xiaobu/desktop/data/AppInfoData;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lp6/N;Lcom/xiaobu/desktop/data/AppInfoData;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, LM6/g;->a:Lp6/N;
+
+    iput-object p2, p0, LM6/g;->c:Lcom/xiaobu/desktop/data/AppInfoData;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 2
+
+    .line 1
+    iget-object v0, p0, LM6/g;->a:Lp6/N;
+
+    iget-object v1, p0, LM6/g;->c:Lcom/xiaobu/desktop/data/AppInfoData;
+
+    invoke-static {v0, v1}, LM6/h;->h(Lp6/N;Lcom/xiaobu/desktop/data/AppInfoData;)V
+
+    return-void
+.end method

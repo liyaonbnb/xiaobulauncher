@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eightbitlab.com.blurview.BlurView android:id="@id/co" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fs" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@id/p8" android:paddingTop="@dimen/lo" android:layout_width="0.0dp" android:layout_height="0.0dp" android:src="@drawable/gl" android:paddingStart="@dimen/gm" android:paddingEnd="@dimen/gm" app:w2="@id/a8b" app:w6="1:1" app:w7="w_" app:wf="0.5" app:wq="w_" app:wu="w_" app:ww="w8" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a42" android:gravity="center" android:id="@id/a8b" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/lo" android:text="Di Style" android:lines="1" app:w1="w_" app:wt="@id/p8" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</eightbitlab.com.blurview.BlurView>

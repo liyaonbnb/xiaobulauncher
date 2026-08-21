@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eightbitlab.com.blurview.BlurView android:id="@id/co" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fs" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ex" android:layout_width="0.0dp" android:layout_height="0.0dp" app:w1="w_" app:w6="1:1" app:w8="@id/fa" app:wq="w_" app:wu="w_">
+            <com.xiaobu.desktop.view.CircleProgressSpeedBar android:id="@id/wh" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/m4" app:w1="w_" app:w6="1:1" app:w7="w_" app:wf="0.8" app:wq="w_" app:wu="w_" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:textStyle="bold" android:id="@id/a3l" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/ms" android:text="0" app:w1="@id/wh" app:w7="@id/wh" app:wq="@id/wh" app:wu="@id/wh" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a40" android:id="@id/a3m" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/m4" android:text="@string/gd" app:w1="@id/ex" app:w7="@id/ex" app:wq="@id/ex" />
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fa" android:layout_width="0.0dp" android:layout_height="0.0dp" app:w1="@id/ex" app:w6="1:1" app:w7="w_" app:wp="@id/ex" app:wu="@id/ex">
+            <com.xiaobu.desktop.view.CircleProgressSpeedBar android:id="@id/wi" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/m4" app:w1="w_" app:w6="1:1" app:w7="w_" app:wf="0.8" app:wq="w_" app:wu="w_" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:textStyle="bold" android:id="@id/a4_" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/ms" android:text="0" app:w1="@id/wi" app:w7="@id/wi" app:wq="@id/wi" app:wu="@id/wi" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a40" android:id="@id/a4a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/m4" android:text="@string/q9" app:w1="@id/fa" app:w7="@id/fa" app:wq="@id/fa" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</eightbitlab.com.blurview.BlurView>

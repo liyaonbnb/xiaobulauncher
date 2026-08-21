@@ -1,0 +1,59 @@
+# Private reverse-engineering inputs and device captures
+/*.apk
+/*.apk.*
+/*.dex
+/*.zip
+/*.7z
+/*.log
+/analysis/
+/artifacts/
+/build/
+/device_backup/
+/KoteiMap/
+/splash_assets/
+/vehicle_capture/
+/reverse_report.md
+/build_native_map.py
+/build_splash_assets.ps1
+/frida_register_natives.js
+/ida_apply_native_names.py
+
+# Only publish the maintained Arcfox tooling
+/tools/*
+!/tools/arcfox_vehicle_bridge/
+!/tools/car_data_probe/
+/tools/**/build/
+/tools/**/captures/
+/tools/**/*.apk
+/tools/**/*.dex
+/tools/**/*.jar
+
+# Android/Gradle outputs and local configuration
+**/.gradle/
+**/build/
+**/artifacts/
+**/local.properties
+**/*.iml
+**/.idea/workspace.xml
+**/.idea/caches/
+
+# Runtime data and credentials
+**/*.jks
+**/*.keystore
+**/*.pk8
+**/*.pem
+**/*.p12
+**/*.pfx
+**/id_rsa*
+**/id_ed25519*
+**/.env
+**/.env.*
+!**/.env.example
+
+# Node and editor noise
+**/node_modules/
+**/.DS_Store
+**/Thumbs.db
+**/*.tmp
+**/*.bak
+

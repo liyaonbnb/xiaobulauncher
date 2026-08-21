@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:state_enabled="false" android:color="?ha" android:alpha="@dimen/ss" />
+    <item android:state_checked="true" android:color="?hk" />
+    <item android:color="?hb" android:state_hovered="true" />
+    <item android:state_focused="true" android:color="?h4" />
+    <item android:state_pressed="true" android:color="?hb" />
+    <item android:color="?hb" app:a9h="true" />
+    <item android:color="?hb" />
+</selector>

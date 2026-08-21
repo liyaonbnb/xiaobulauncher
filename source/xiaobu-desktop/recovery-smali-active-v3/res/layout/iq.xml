@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.xiaobu.desktop.view.DsColorPickerView android:id="@id/ig" android:visibility="visible" android:layout_width="match_parent" android:layout_height="@dimen/nf" android:layout_marginTop="@dimen/m4" app:lw="@dimen/lo" app:lx="@dimen/dm" app:ly="@dimen/n5" app:lz="@dimen/gm" app:m0="@dimen/gm" app:m1="#cce7d000" app:mj="@dimen/n4" app:mk="true" app:ml="@dimen/mf" app:mo="测试颜色" app:mp="#ffffff" app:mq="#000000" app:mr="@dimen/a43" app:ms="@dimen/lo" app:mt="@dimen/dl" app:mu="@dimen/n4" app:w7="w_" app:wq="w_" app:wu="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

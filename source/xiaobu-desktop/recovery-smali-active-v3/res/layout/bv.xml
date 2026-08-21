@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eightbitlab.com.blurview.BlurView android:id="@id/co" android:tag="layout/mew_desk_card_map_layout_0" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/default_desk_card_weather_layout_0" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3t" android:id="@id/a6z" android:padding="0.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/gm" android:text="--" android:layout_marginStart="@dimen/mf" app:wq="w_" app:wu="w_" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:id="@id/a6y" android:layout_width="wrap_content" android:layout_height="0.0dp" android:layout_marginTop="@dimen/lo" android:text="°C" android:layout_marginStart="@dimen/dl" app:wp="@id/a6z" app:wu="@id/a6z" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:ellipsize="end" android:gravity="left" android:id="@id/a8j" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="--" android:lines="1" android:layout_marginStart="@dimen/mf" android:layout_marginEnd="@dimen/lo" app:w1="w_" app:w2="@id/a8i" app:w7="w_" app:wq="w_" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:gravity="left" android:id="@id/a8i" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/mf" android:text="--" android:layout_marginStart="@dimen/mf" app:w1="w_" app:wq="w_" />
+        <ImageView android:id="@id/os" android:layout_width="@dimen/f4" android:layout_height="@dimen/f4" android:layout_marginTop="@dimen/jn" android:layout_marginEnd="@dimen/jn" app:w7="w_" app:wu="w_" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</eightbitlab.com.blurview.BlurView>

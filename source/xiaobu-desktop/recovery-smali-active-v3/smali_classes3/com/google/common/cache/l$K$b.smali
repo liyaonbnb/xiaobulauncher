@@ -1,0 +1,105 @@
+.class public Lcom/google/common/cache/l$K$b;
+.super Lcom/google/common/collect/l;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/google/common/cache/l$K;->iterator()Ljava/util/Iterator;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Lcom/google/common/collect/l<",
+        "Lcom/google/common/cache/q<",
+        "TK;TV;>;>;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic c:Lcom/google/common/cache/l$K;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/common/cache/l$K;Lcom/google/common/cache/q;)V
+    .locals 0
+
+    .line 1
+    iput-object p1, p0, Lcom/google/common/cache/l$K$b;->c:Lcom/google/common/cache/l$K;
+
+    .line 2
+    .line 3
+    invoke-direct {p0, p2}, Lcom/google/common/collect/l;-><init>(Ljava/lang/Object;)V
+
+    .line 4
+    .line 5
+    .line 6
+    return-void
+.end method
+
+
+# virtual methods
+.method public bridge synthetic a(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    check-cast p1, Lcom/google/common/cache/q;
+
+    .line 2
+    .line 3
+    invoke-virtual {p0, p1}, Lcom/google/common/cache/l$K$b;->b(Lcom/google/common/cache/q;)Lcom/google/common/cache/q;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object p1
+
+    .line 7
+    return-object p1
+.end method
+
+.method public b(Lcom/google/common/cache/q;)Lcom/google/common/cache/q;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/google/common/cache/q<",
+            "TK;TV;>;)",
+            "Lcom/google/common/cache/q<",
+            "TK;TV;>;"
+        }
+    .end annotation
+
+    .line 1
+    invoke-interface {p1}, Lcom/google/common/cache/q;->getNextInWriteQueue()Lcom/google/common/cache/q;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object p1
+
+    .line 5
+    iget-object v0, p0, Lcom/google/common/cache/l$K$b;->c:Lcom/google/common/cache/l$K;
+
+    .line 6
+    .line 7
+    iget-object v0, v0, Lcom/google/common/cache/l$K;->a:Lcom/google/common/cache/q;
+
+    .line 8
+    .line 9
+    if-ne p1, v0, :cond_0
+
+    .line 10
+    .line 11
+    const/4 p1, 0x0
+
+    .line 12
+    :cond_0
+    return-object p1
+.end method

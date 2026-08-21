@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>关于小布 MAX</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Microsoft YaHei", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #0b101a; color: #eef4ff; }
+    main { width: min(980px, 100%); min-height: 100vh; margin: 0 auto; padding: 58px 72px 48px; display: flex; flex-direction: column; justify-content: center; }
+    .mark { width: 62px; height: 6px; margin-bottom: 28px; background: #52d7ff; }
+    h1 { margin: 0; font-size: clamp(34px, 5vw, 58px); letter-spacing: 0; }
+    .intro { max-width: 780px; margin: 18px 0 36px; color: #b5c2d9; font-size: 19px; line-height: 1.8; white-space: pre-wrap; }
+    dl { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px 28px; margin: 0; padding-top: 28px; border-top: 1px solid #2a3447; }
+    dt { color: #7f8da7; }
+    dd { margin: 0; color: #edf4ff; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .error { color: #ffadad; }
+    @media (max-width: 680px) { main { padding: 34px 24px; } dl { grid-template-columns: 1fr; gap: 6px; } dd { margin-bottom: 14px; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="mark"></div>
+  <h1 id="title">小布 MAX</h1>
+  <p class="intro" id="introduction">正在读取…</p>
+  <dl>
+    <dt>当前版本</dt><dd id="versionName">--</dd>
+    <dt>版本说明</dt><dd id="releaseNotes">--</dd>
+    <dt id="contactLabel">联系我们</dt><dd id="contactValue">--</dd>
+  </dl>
+</main>
+<script>
+(() => {
+  const defaults = {
+    title: '小布 MAX',
+    introduction: '为北汽极狐车机定制的智能桌面。',
+    versionName: 'v26.0609',
+    releaseNotes: '持续优化车机适配、地图、音乐与车辆状态展示。',
+    contactLabel: '联系我们',
+    contactValue: '暂未设置'
+  };
+  function render(value) {
+    const about = {...defaults, ...(value || {})};
+    Object.keys(defaults).forEach(key => { document.getElementById(key).textContent = about[key] || defaults[key]; });
+    document.title = '关于' + about.title;
+  }
+  fetch('/xiaobu-about.json?t=' + Date.now(), {cache: 'no-store'})
+    .then(response => { if (!response.ok) throw new Error('HTTP ' + response.status); return response.json(); })
+    .then(body => render(body && body.about))
+    .catch(() => { render(defaults); document.getElementById('introduction').classList.add('error'); });
+})();
+</script>
+</body>
+</html>

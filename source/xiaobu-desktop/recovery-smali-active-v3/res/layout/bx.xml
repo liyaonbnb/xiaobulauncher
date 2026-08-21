@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eightbitlab.com.blurview.BlurView android:id="@id/co" android:tag="layout/mew_desk_card_map_layout_0" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:tag="layout/default_quick_panels_card_item_layout_0" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@id/ph" android:padding="@dimen/gm" android:layout_width="wrap_content" android:layout_height="0.0dp" android:layout_marginTop="@dimen/lo" android:layout_weight="2.0" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:textStyle="bold" android:id="@id/a8b" android:layout_width="wrap_content" android:layout_height="0.0dp" android:layout_weight="1.0" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a40" android:id="@id/a8g" android:layout_width="wrap_content" android:layout_height="0.0dp" android:layout_marginBottom="@dimen/jn" android:layout_weight="1.0" />
+    </LinearLayout>
+</eightbitlab.com.blurview.BlurView>

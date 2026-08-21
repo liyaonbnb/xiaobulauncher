@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/default_desk_card_use_apps_item_layout_0" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.xiaobu.desktop.view.RoundedImageView android:id="@id/pn" android:layout_width="@dimen/i5" android:layout_height="@dimen/i5" app:w2="@id/a8b" app:w7="w_" app:wq="w_" app:wu="w_" app:ww="w8" />
+    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:gravity="center" android:id="@id/a8b" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/lo" android:lines="1" android:maxLength="12" app:w1="w_" app:wt="@id/pn" />
+</androidx.constraintlayout.widget.ConstraintLayout>

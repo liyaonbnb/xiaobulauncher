@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fj" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dm" app:wq="w_" app:wu="w_">
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fm" android:background="@drawable/cm" android:layout_width="@dimen/mg" android:layout_height="@dimen/iq" app:wq="w_" app:wu="w_">
+            <ImageView android:id="@id/ou" android:padding="@dimen/m4" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/kc" android:layout_marginStart="@dimen/m4" app:w1="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:textColor="@color/a7" android:ellipsize="end" android:id="@id/a6m" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/og" android:maxLines="1" android:singleLine="true" android:maxLength="5" app:w1="w_" app:wp="@id/ou" app:wu="w_" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/eo" android:background="@drawable/cm" android:layout_width="@dimen/mg" android:layout_height="@dimen/iq" android:layout_marginStart="@dimen/m4" app:wp="@id/fm" app:wu="@id/fm">
+            <ImageView android:id="@id/mj" android:padding="@dimen/m4" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/k7" android:layout_marginStart="@dimen/m4" app:w1="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:textColor="@color/a7" android:ellipsize="end" android:id="@id/a33" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/iq" android:maxLines="1" android:singleLine="true" android:maxLength="5" app:w1="w_" app:wp="@id/mj" app:wu="w_" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fg" android:background="@drawable/cm" android:paddingTop="@dimen/dm" android:clipChildren="false" android:layout_width="0.0dp" android:layout_height="@dimen/mg" android:layout_marginTop="@dimen/m4" app:w7="@id/ez" app:wq="@id/fm" app:wt="@id/fi">
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:id="@id/a5n" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/n3" android:layout_marginStart="@dimen/dm" app:wq="w_" app:wu="w_" />
+            <LinearLayout android:background="@drawable/n9" android:layout_width="@dimen/mn" android:layout_height="@dimen/et" android:layout_marginEnd="@dimen/m4" app:w7="w_" app:wu="w_">
+                <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a40" android:textColor="@color/m9" android:gravity="center" android:id="@id/a2w" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="@string/n2" android:layout_weight="1.0" />
+                <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a40" android:gravity="center" android:id="@id/a47" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="@string/k2" android:layout_weight="1.0" />
+            </LinearLayout>
+            <com.litao.slider.NiftySlider android:value="0" android:id="@id/vk" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/jn" android:layout_marginBottom="@dimen/gm" android:valueFrom="25" android:valueTo="70" android:translationX="-5.0dp" android:layout_marginEnd="@dimen/mf" app:n_="false" app:qq="@color/dq" app:w1="w_" app:w7="w_" app:wq="w_" app:wt="@id/a5n" app:acg="@color/ds" app:aci="@dimen/e8" app:aco="@dimen/e8" app:acp="@color/lo" app:acw="@dimen/a41" app:ad1="@dimen/e8" app:adk="@color/fl" app:adn="false" app:aeh="@color/du" app:aej="@color/dw" app:aep="@dimen/n4" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:textColor="@color/a7" android:id="@id/a5q" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="25" android:layout_marginStart="@dimen/ei" app:wq="@id/vk" app:wt="@id/vk" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:textColor="@color/a7" android:id="@id/a5o" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="70" android:layout_marginEnd="@dimen/ga" app:w7="@id/vk" app:wt="@id/vk" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:textColor="@color/a7" android:id="@id/a5p" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="50%" android:layout_marginEnd="@dimen/ms" app:w1="@id/vk" app:w7="w_" app:wu="@id/vk" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ey" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/m4" app:wp="@id/eo" app:wu="@id/eo">
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/p3" android:background="@drawable/cm" android:layout_width="@dimen/iq" android:layout_height="@dimen/iq" app:wq="w_" app:wu="w_">
+                <ImageView android:id="@id/mv" android:padding="@dimen/ne" android:layout_width="@dimen/jo" android:layout_height="@dimen/jo" android:src="@drawable/kb" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ev" android:background="@drawable/cm" android:layout_width="@dimen/iq" android:layout_height="@dimen/iq" android:layout_marginStart="@dimen/m4" app:wp="@id/p3" app:wu="w_">
+                <ImageView android:id="@id/mu" android:padding="@dimen/ne" android:layout_width="@dimen/jo" android:layout_height="@dimen/jo" android:src="@drawable/kl" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/f4" android:background="@drawable/cm" android:layout_width="@dimen/mg" android:layout_height="@dimen/iq" app:wq="@id/ey" app:wu="@id/fi">
+            <ImageView android:id="@id/n4" android:padding="@dimen/m4" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/kk" android:layout_marginStart="@dimen/gm" app:w1="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:textColor="@color/a7" android:id="@id/a3r" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/kp" app:w1="w_" app:wp="@id/n4" app:wu="w_" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/f_" android:background="@drawable/cm" android:layout_width="@dimen/mg" android:layout_height="@dimen/mg" android:layout_marginStart="@dimen/m4" app:wp="@id/ey" app:wu="@id/ey">
+            <com.xiaobu.desktop.view.IosColumnBrightnessView android:id="@id/m1" android:layout_width="@dimen/gn" android:layout_height="@dimen/m5" android:layout_marginEnd="@dimen/lo" app:u0="#e6bbbbbb" app:u4="@dimen/ms" app:w1="w_" app:w8="@id/a94" app:wu="w_" />
+            <ImageView android:id="@id/a6o" android:padding="@dimen/jn" android:layout_width="@dimen/f4" android:layout_height="@dimen/f4" android:layout_marginBottom="@dimen/mf" android:src="@drawable/ki" app:w1="@id/m1" app:w7="@id/m1" app:wq="@id/m1" app:adg="@color/a7" />
+            <androidx.constraintlayout.widget.Guideline android:orientation="vertical" android:id="@id/a94" android:layout_width="wrap_content" android:layout_height="wrap_content" app:wa="0.5" />
+            <com.xiaobu.desktop.view.IosColumnBrightnessView android:id="@id/m0" android:layout_width="@dimen/gn" android:layout_height="@dimen/m5" android:layout_marginStart="@dimen/lo" app:u0="#e6bbbbbb" app:u4="@dimen/ms" app:w1="w_" app:wp="@id/a94" app:wu="w_" />
+            <ImageView android:id="@id/a4s" android:padding="@dimen/jn" android:layout_width="@dimen/f4" android:layout_height="@dimen/f4" android:layout_marginBottom="@dimen/mf" android:src="@drawable/k8" app:w1="@id/m0" app:w7="@id/m0" app:wq="@id/m0" app:adg="@color/a7" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/en" android:background="@drawable/cm" android:layout_width="@dimen/mg" android:layout_height="@dimen/iq" android:layout_marginTop="@dimen/m4" app:wq="@id/ey" app:wt="@id/f_">
+            <ImageView android:id="@id/mh" android:padding="@dimen/m4" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/km" android:layout_marginStart="@dimen/gm" app:w1="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:textColor="@color/a7" android:id="@id/a30" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ig" app:w1="w_" app:wp="@id/mh" app:wu="w_" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/f8" android:layout_width="@dimen/mg" android:layout_height="wrap_content" android:layout_marginTop="@dimen/m4" app:wq="@id/en" app:wt="@id/en">
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/et" android:background="@drawable/cm" android:layout_width="@dimen/iq" android:layout_height="@dimen/iq" app:wq="w_" app:wu="w_">
+                <ImageView android:id="@id/na" android:padding="@dimen/m4" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/k1" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/eu" android:background="@drawable/cm" android:layout_width="@dimen/iq" android:layout_height="@dimen/iq" android:layout_marginStart="@dimen/m4" app:wp="@id/et" app:wu="w_">
+                <ImageView android:id="@id/mr" android:padding="@dimen/m4" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/k3" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/f9" android:background="@drawable/cm" android:layout_width="@dimen/mg" android:layout_height="@dimen/iq" android:layout_marginTop="@dimen/m4" android:layout_marginStart="@dimen/m4" app:wp="@id/f8" app:wt="@id/f_">
+            <ImageView android:id="@id/nm" android:padding="@dimen/m4" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/k2" app:w1="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a40" android:textColor="@color/a7" android:id="@id/a41" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/iy" app:w1="w_" app:wp="@id/nm" app:wu="w_" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fc" android:background="@drawable/cm" android:layout_width="@dimen/mg" android:layout_height="@dimen/iq" android:layout_marginTop="@dimen/m4" app:wq="@id/f9" app:wt="@id/f9">
+            <ImageView android:id="@id/nn" android:padding="@dimen/m4" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/k2" app:w1="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a40" android:textColor="@color/a7" android:id="@id/a42" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/iz" app:w1="w_" app:wp="@id/nn" app:wu="w_" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fi" android:background="@drawable/cm" android:layout_width="@dimen/mg" android:layout_height="@dimen/iq" android:layout_marginTop="@dimen/m4" app:wq="@id/fm" app:wt="@id/eo">
+            <ImageView android:id="@id/ok" android:padding="@dimen/m4" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/kj" android:layout_marginStart="@dimen/m4" app:w1="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:textColor="@color/a7" android:id="@id/a65" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/jc" app:w1="w_" app:wp="@id/ok" app:wu="w_" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ez" android:background="@drawable/cm" android:layout_width="@dimen/mg" android:layout_height="@dimen/iq" app:wq="@id/eo" app:wu="@id/fi">
+            <ImageView android:id="@id/n5" android:padding="@dimen/m4" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/k5" android:layout_marginStart="@dimen/m4" app:w1="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:textColor="@color/a7" android:id="@id/a3s" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/m5" app:w1="w_" app:wp="@id/n5" app:wu="w_" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/qk" android:visibility="visible" android:layout_width="@dimen/mg" android:layout_height="@dimen/mg" android:layout_marginStart="@dimen/m4" app:wp="@id/f_" app:wu="@id/f_">
+            <GridLayout android:orientation="horizontal" android:layout_width="0.0dp" android:layout_height="0.0dp" android:columnCount="2" android:alignmentMode="alignBounds" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_">
+                <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/f3" android:background="@drawable/cm" android:layout_width="0.0dp" android:layout_height="@dimen/iq" android:layout_columnWeight="1.0">
+                    <ImageView android:id="@id/nc" android:padding="@dimen/jn" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/jy" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/f2" android:background="@drawable/cm" android:layout_width="0.0dp" android:layout_height="@dimen/iq" android:layout_marginStart="@dimen/m4" android:layout_columnWeight="1.0">
+                    <ImageView android:id="@id/nb" android:padding="@dimen/jn" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/jx" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/f5" android:background="@drawable/cm" android:layout_width="0.0dp" android:layout_height="@dimen/iq" android:layout_marginTop="@dimen/m4" android:layout_columnWeight="1.0">
+                    <ImageView android:id="@id/nd" android:padding="@dimen/jn" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/k0" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/f7" android:background="@drawable/cm" android:layout_width="0.0dp" android:layout_height="@dimen/iq" android:layout_marginTop="@dimen/m4" android:layout_marginStart="@dimen/m4" android:layout_columnWeight="1.0">
+                    <ImageView android:id="@id/nl" android:padding="@dimen/jn" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/jz" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" app:adg="@color/a7" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </GridLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <androidx.viewpager2.widget.ViewPager2 android:orientation="horizontal" android:id="@id/a9l" android:layout_width="wrap_content" android:layout_height="0.0dp" android:layout_marginStart="@dimen/n4" app:w1="w_" app:wq="w_" app:wt="@id/fj" />
+</androidx.constraintlayout.widget.ConstraintLayout>

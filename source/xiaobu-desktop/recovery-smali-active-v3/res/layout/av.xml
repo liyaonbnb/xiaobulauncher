@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:paddingLeft="@dimen/mf" android:paddingRight="@dimen/mf" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/mf"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:textStyle="bold" android:textColor="@color/a7" android:gravity="center" android:id="@id/a3q" android:paddingTop="@dimen/m4" android:paddingBottom="@dimen/m4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingVertical="@dimen/m4" app:wq="w_" app:wu="w_" />
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="@dimen/jo" app:w7="w_" app:wq="w_" app:wt="@id/a3q">
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:textStyle="bold" android:textColor="@color/a7" android:gravity="center" android:id="@id/a6a" android:paddingTop="@dimen/m4" android:paddingBottom="@dimen/m4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingVertical="@dimen/m4" app:w1="w_" app:wq="w_" app:wu="w_" />
+        <com.bitvale.switcher.SwitcherX android:id="@id/a13" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/m4" app:w1="w_" app:w7="w_" app:wu="w_" app:a_m="@dimen/ei" app:a_n="@color/cw" app:a_o="@color/l_" app:a_p="@color/lb" app:a_q="@dimen/if" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

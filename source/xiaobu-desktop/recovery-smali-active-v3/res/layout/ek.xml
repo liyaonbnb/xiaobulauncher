@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@android:color/transparent" android:paddingTop="@dimen/gm" android:paddingBottom="@dimen/gm" android:clipChildren="true" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/lo" android:paddingEnd="@dimen/lo"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="@dimen/a3p" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/a6x" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" app:wq="w_" app:wu="w_" />
+    <TextView android:textSize="@dimen/a42" android:textStyle="bold" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/a6w" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="无名道路" android:maxLines="1" android:includeFontPadding="false" android:layout_marginStart="@dimen/gm" app:w1="@id/a6x" app:w8="@id/gr" app:wp="@id/a6x" app:wu="@id/a6x" />
+    <com.xiaobu.desktop.view.CameraWarningView android:id="@id/gr" android:background="@drawable/p4" android:layout_width="0.0dp" android:layout_height="0.0dp" app:w7="w_" app:wf="0.34" app:wu="w_" app:x2="0.28" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/q8" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="@dimen/dm" app:w2="@id/gs" app:w7="w_" app:wq="w_" app:wt="@id/a6x" />
+    <com.xiaobu.desktop.view.LaneLineView android:id="@id/gs" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="wrap_content" app:w1="w_" app:w7="w_" app:wq="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/dn" android:layout_width="@dimen/g0" android:layout_height="@dimen/g0" android:layout_marginTop="@dimen/dm" android:src="@drawable/gf" android:layout_marginEnd="@dimen/f4" app:w7="w_" app:wu="w_" />
+    <ImageView android:id="@id/n3" android:background="@drawable/or" android:layout_width="@dimen/h9" android:layout_height="@dimen/h9" android:src="@drawable/lm" android:layout_marginEnd="@dimen/e8" app:w1="@id/dn" app:w8="@id/dn" app:wu="@id/dn" />
+    <ImageView android:id="@id/d4" android:layout_width="@dimen/g0" android:layout_height="@dimen/g0" android:src="@drawable/l9" android:layout_marginEnd="@dimen/e8" app:w1="@id/dn" app:w8="@id/n3" app:wu="@id/dn" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0.0dp" app:w1="w_" app:wt="@id/dn">
+        <ScrollView android:id="@id/zl" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_marginLeft="@dimen/m4" android:layout_marginTop="@dimen/dm" android:layout_marginRight="@dimen/m4" android:layout_weight="1.0" android:layout_marginHorizontal="@dimen/m4">
+            <LinearLayout android:orientation="vertical" android:id="@id/zk" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </ScrollView>
+        <View android:id="@id/a93" android:background="#eaeaea" android:layout_width="@dimen/dl" android:layout_height="match_parent" />
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/r7" android:paddingLeft="@dimen/dm" android:paddingRight="@dimen/dm" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_marginTop="@dimen/gn" android:layout_weight="1.3" android:paddingHorizontal="@dimen/dm">
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:id="@id/a4f" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/bi" />
+            <EditText android:textSize="@dimen/a43" android:id="@id/j3" android:background="@drawable/d3" android:paddingLeft="@dimen/mf" android:paddingRight="@dimen/mf" android:layout_width="match_parent" android:layout_height="@dimen/j1" android:layout_marginTop="@dimen/lo" android:hint="@string/i0" android:singleLine="true" android:paddingHorizontal="@dimen/mf" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:id="@id/a3t" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm" android:text="@string/eq" />
+            <ImageView android:id="@id/n8" android:background="@drawable/or" android:padding="@dimen/m4" android:layout_width="@dimen/ma" android:layout_height="@dimen/ma" android:layout_marginTop="@dimen/m4" android:src="@drawable/gk" android:scaleType="centerInside" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:gravity="center" android:id="@id/dk" android:background="@drawable/or" android:layout_width="match_parent" android:layout_height="@dimen/j1" android:layout_marginTop="@dimen/m4" android:text="@string/dm" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:id="@id/a5y" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm" android:text="@string/br" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:gravity="center" android:id="@id/dl" android:background="@drawable/or" android:layout_width="match_parent" android:layout_height="@dimen/jo" android:layout_marginTop="@dimen/m4" android:text="@string/dl" android:singleLine="true" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:id="@id/db" android:layout_width="@dimen/i5" android:layout_height="@dimen/i5" android:layout_marginBottom="@dimen/dm" android:src="@drawable/la" android:layout_marginEnd="@dimen/f4" app:w1="w_" app:w7="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

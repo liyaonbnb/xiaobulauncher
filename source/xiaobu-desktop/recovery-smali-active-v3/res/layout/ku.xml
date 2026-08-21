@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginLeft="@dimen/dm" android:layout_marginTop="@dimen/dm" android:layout_marginRight="@dimen/dm" android:layout_marginBottom="@dimen/dm" android:layout_marginHorizontal="@dimen/dm" android:layout_marginVertical="@dimen/dm" app:w1="w_" app:wu="w_">
+        <WebView android:id="@id/a9n" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </LinearLayout>
+    <ImageView android:id="@id/du" android:layout_width="@dimen/g0" android:layout_height="@dimen/g0" android:layout_marginTop="@dimen/dm" android:src="@drawable/gf" android:layout_marginEnd="@dimen/f4" app:w7="w_" app:wu="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

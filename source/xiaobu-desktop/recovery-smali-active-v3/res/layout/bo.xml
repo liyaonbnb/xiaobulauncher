@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eightbitlab.com.blurview.BlurView android:id="@id/co" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/q9" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.xiaobu.desktop.view.RoundedImageView android:id="@id/pn" android:background="@drawable/or" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginStart="@dimen/dm" app:w1="w_" app:w6="1:1" app:wf="0.6" app:wq="w_" app:wu="w_" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginStart="@dimen/mf" android:layout_marginEnd="@dimen/dm" app:w1="w_" app:w7="w_" app:wp="@id/pn" app:wu="w_">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/sj" android:background="@drawable/or" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:layout_marginEnd="@dimen/gm">
+                <ImageView android:id="@id/pc" android:layout_width="@dimen/if" android:layout_height="@dimen/if" />
+                <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:id="@id/a3p" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/h3" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/si" android:background="@drawable/or" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:layout_marginStart="@dimen/gm">
+                <ImageView android:id="@id/pb" android:layout_width="@dimen/if" android:layout_height="@dimen/if" />
+                <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:id="@id/a3o" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/eb" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <FrameLayout android:id="@id/ux" android:background="@android:color/transparent" android:visibility="gone" android:clipChildren="true" android:clipToPadding="true" android:layout_width="match_parent" android:layout_height="match_parent" />
+</eightbitlab.com.blurview.BlurView>

@@ -1,0 +1,46 @@
+plugins {
+    id "com.android.application" version "8.6.1" apply false
+}
+
+def recoveryScript = file("tools/assemble-recovery.ps1")
+def validationScript = file("tools/validate-recovery.ps1")
+def emulatorScript = file("tools/verify-emulator.ps1")
+def recoveredApk = layout.projectDirectory.file("artifacts/xiaobu-desktop-recovered-debug.apk")
+
+tasks.register("assembleRecoveredDex", Exec) {
+    group = "build"
+    description = "Rebuilds the recovered Smali tree into a signed APK."
+    inputs.dir(file("recovery-smali-active-v3"))
+    inputs.file(recoveryScript)
+    outputs.file(recoveredApk)
+    commandLine "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", recoveryScript,
+            "-ProjectRoot", projectDir
+}
+
+tasks.register("assembleRecoveredDebug") {
+    group = "build"
+    description = "Builds and verifies the recovered desktop APK."
+    dependsOn(tasks.named("assembleRecoveredDex"))
+    doLast {
+        exec {
+            commandLine "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", validationScript,
+                    "-ProjectRoot", projectDir,
+                    "-ApkPath", recoveredApk.asFile
+        }
+    }
+}
+
+tasks.register("verifyEmulator", Exec) {
+    group = "verification"
+    description = "Installs the recovered APK and verifies startup on an online ADB emulator."
+    dependsOn(tasks.named("assembleRecoveredDebug"))
+    commandLine "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", emulatorScript,
+            "-ProjectRoot", projectDir,
+            "-ApkPath", recoveredApk.asFile
+}
+
+gradle.projectsEvaluated {
+    project(":app").tasks.named("assembleDebug") {
+        dependsOn(rootProject.tasks.named("assembleRecoveredDebug"))
+    }
+}

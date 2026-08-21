@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<eightbitlab.com.blurview.BlurView android:id="@id/co" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fs" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/n4" app:wq="w_" app:wu="w_">
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:textStyle="bold" android:id="@id/a5u" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/mf" android:text="--" app:wq="w_" app:wu="w_" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:id="@id/a3x" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dl" android:text="km" android:layout_marginStart="1.0dp" app:w1="@id/a5u" app:wp="@id/a5u" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a40" android:id="@id/a6n" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="电量续航" app:wq="@id/a5u" app:wt="@id/a5u" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/gm" android:layout_marginStart="@dimen/n4" app:w1="w_" app:wq="w_">
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:textStyle="bold" android:id="@id/a48" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/gm" android:text="--" app:wq="w_" app:wu="w_" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:id="@id/a3z" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dl" android:text="kWh" android:layout_marginStart="1.0dp" app:w1="@id/a48" app:wp="@id/a48" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a40" android:id="@id/a4g" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="百公里电耗" app:wq="@id/a48" app:wt="@id/a48" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="0.0dp" android:layout_height="match_parent" app:w1="w_" app:w6="1:1" app:w7="w_" app:wu="w_">
+            <com.xiaobu.desktop.view.CircleProgressBar android:id="@id/wl" android:layout_width="0.0dp" android:layout_height="0.0dp" app:w1="w_" app:w6="1:1" app:w7="w_" app:wf="0.7" app:wq="w_" app:wu="w_" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3n" android:textStyle="bold" android:id="@id/a3h" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:alpha="0.9" app:w1="@id/wl" app:w7="@id/wl" app:wq="@id/wl" app:wu="@id/wl" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a40" android:id="@id/a31" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/gm" android:text="%" android:alpha="0.8" android:layout_marginStart="1.0dp" app:w1="@id/a3h" app:wp="@id/a3h" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</eightbitlab.com.blurview.BlurView>

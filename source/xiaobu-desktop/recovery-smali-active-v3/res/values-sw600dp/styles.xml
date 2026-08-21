@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="tm" parent="@style/ey">
+        <item name="a_t">e5</item>
+        <item name="aa6">jm</item>
+    </style>
+</resources>

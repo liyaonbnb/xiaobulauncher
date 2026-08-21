@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="#f5f7f9" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:paddingTop="28.0dp" android:paddingBottom="28.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="32.0dp" android:paddingEnd="32.0dp">
+        <TextView android:textSize="26.0sp" android:textStyle="bold" android:textColor="#181f28" android:id="@id/a6a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="手机上传资源" />
+        <TextView android:textSize="16.0sp" android:textColor="#56616e" android:gravity="center" android:id="@id/a4h" android:paddingTop="8.0dp" android:paddingBottom="18.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="请确保两台设备连接同一个 Wi-Fi 或热点" />
+        <ImageView android:id="@id/o5" android:background="#ffffff" android:padding="10.0dp" android:layout_width="360.0dp" android:layout_height="360.0dp" android:scaleType="fitCenter" android:adjustViewBounds="true" android:contentDescription="资源上传二维码" />
+        <TextView android:textSize="17.0sp" android:textColor="#181f28" android:gravity="center" android:id="@id/a5j" android:paddingTop="18.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:textSize="13.0sp" android:textColor="#555555" android:gravity="center" android:id="@id/a5i" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" />
+        <Button android:id="@id/dr" android:layout_width="240.0dp" android:layout_height="wrap_content" android:layout_marginTop="18.0dp" android:text="重新生成二维码" />
+        <Button android:id="@id/dm" android:layout_width="240.0dp" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="关闭" />
+    </LinearLayout>
+</ScrollView>

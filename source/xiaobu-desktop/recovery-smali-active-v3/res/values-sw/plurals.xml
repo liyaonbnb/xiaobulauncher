@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="a">
+        <item quantity="one">Sogeza mbele haraka kwa sekunde %d</item>
+        <item quantity="other">Sogeza mbele haraka kwa sekunde %d</item>
+    </plurals>
+    <plurals name="b">
+        <item quantity="one">Rudisha nyuma kwa sekunde %d</item>
+        <item quantity="other">Rudisha nyuma kwa sekunde %d</item>
+    </plurals>
+    <plurals name="c">
+        <item quantity="one">Arifa %d mpya</item>
+        <item quantity="other">Arifa %d mpya</item>
+    </plurals>
+</resources>

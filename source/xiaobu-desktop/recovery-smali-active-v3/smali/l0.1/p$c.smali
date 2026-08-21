@@ -1,0 +1,197 @@
+.class public Ll0/p$c;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Ll0/p;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "c"
+.end annotation
+
+
+# instance fields
+.field public final a:Landroid/net/Uri;
+
+.field public final b:I
+
+.field public final c:I
+
+.field public final d:Z
+
+.field public final e:I
+
+
+# direct methods
+.method public constructor <init>(Landroid/net/Uri;IIZI)V
+    .locals 0
+    .param p2    # I
+        .annotation build Lf/G;
+            from = 0x0L
+        .end annotation
+    .end param
+    .param p3    # I
+        .annotation build Lf/G;
+            from = 0x1L
+            to = 0x3e8L
+        .end annotation
+    .end param
+    .annotation build Lf/e0;
+        value = {
+            .enum Lf/e0$a;->LIBRARY_GROUP_PREFIX:Lf/e0$a;
+        }
+    .end annotation
+
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    invoke-static {p1}, Lt0/w;->l(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 5
+    .line 6
+    .line 7
+    move-result-object p1
+
+    .line 8
+    check-cast p1, Landroid/net/Uri;
+
+    .line 9
+    .line 10
+    iput-object p1, p0, Ll0/p$c;->a:Landroid/net/Uri;
+
+    .line 11
+    .line 12
+    iput p2, p0, Ll0/p$c;->b:I
+
+    .line 13
+    .line 14
+    iput p3, p0, Ll0/p$c;->c:I
+
+    .line 15
+    .line 16
+    iput-boolean p4, p0, Ll0/p$c;->d:Z
+
+    .line 17
+    .line 18
+    iput p5, p0, Ll0/p$c;->e:I
+
+    .line 19
+    .line 20
+    return-void
+.end method
+
+.method public static a(Landroid/net/Uri;IIZI)Ll0/p$c;
+    .locals 6
+    .param p1    # I
+        .annotation build Lf/G;
+            from = 0x0L
+        .end annotation
+    .end param
+    .param p2    # I
+        .annotation build Lf/G;
+            from = 0x1L
+            to = 0x3e8L
+        .end annotation
+    .end param
+
+    .line 1
+    new-instance v0, Ll0/p$c;
+
+    .line 2
+    .line 3
+    move-object v1, p0
+
+    .line 4
+    move v2, p1
+
+    .line 5
+    move v3, p2
+
+    .line 6
+    move v4, p3
+
+    .line 7
+    move v5, p4
+
+    .line 8
+    invoke-direct/range {v0 .. v5}, Ll0/p$c;-><init>(Landroid/net/Uri;IIZI)V
+
+    .line 9
+    .line 10
+    .line 11
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public b()I
+    .locals 1
+
+    .line 1
+    iget v0, p0, Ll0/p$c;->e:I
+
+    .line 2
+    .line 3
+    return v0
+.end method
+
+.method public c()I
+    .locals 1
+    .annotation build Lf/G;
+        from = 0x0L
+    .end annotation
+
+    .line 1
+    iget v0, p0, Ll0/p$c;->b:I
+
+    .line 2
+    .line 3
+    return v0
+.end method
+
+.method public d()Landroid/net/Uri;
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Ll0/p$c;->a:Landroid/net/Uri;
+
+    .line 2
+    .line 3
+    return-object v0
+.end method
+
+.method public e()I
+    .locals 1
+    .annotation build Lf/G;
+        from = 0x1L
+        to = 0x3e8L
+    .end annotation
+
+    .line 1
+    iget v0, p0, Ll0/p$c;->c:I
+
+    .line 2
+    .line 3
+    return v0
+.end method
+
+.method public f()Z
+    .locals 1
+
+    .line 1
+    iget-boolean v0, p0, Ll0/p$c;->d:Z
+
+    .line 2
+    .line 3
+    return v0
+.end method

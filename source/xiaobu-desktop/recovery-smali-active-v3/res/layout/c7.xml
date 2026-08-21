@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:paddingLeft="@dimen/dm" android:paddingRight="@dimen/dm" android:layout_width="match_parent" android:layout_height="@dimen/l6" android:layout_marginLeft="@dimen/gm" android:layout_marginTop="@dimen/m4" android:layout_marginRight="@dimen/gm" android:layout_marginHorizontal="@dimen/gm" android:paddingHorizontal="@dimen/dm"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/a91" android:layout_width="@dimen/gn" android:layout_height="@dimen/f4" app:w1="w_" app:wq="w_" app:wu="w_" />
+    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:textStyle="bold" android:textColor="@color/m9" android:gravity="center" android:id="@id/a35" android:layout_width="wrap_content" android:layout_height="match_parent" android:text="#FFFFFF" android:layout_marginStart="@dimen/dm" app:w1="w_" app:wp="@id/a91" app:wu="w_" />
+    <ImageView android:gravity="center" android:id="@id/mn" android:layout_width="@dimen/gn" android:layout_height="@dimen/gn" android:src="@drawable/gi" android:layout_marginEnd="@dimen/dm" app:w1="w_" app:w7="w_" app:wu="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

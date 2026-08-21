@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:id="@id/sa" android:background="@drawable/e8" android:visibility="gone" android:layout_width="400.0dp" android:layout_height="60.0dp" android:layout_marginTop="@dimen/mt" app:w7="w_" app:wq="w_" app:wu="w_">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:baselineAligned="false">
+            <FrameLayout android:id="@id/k7" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.2">
+                <ImageView android:layout_gravity="center" android:id="@id/oy" android:layout_width="14.0dp" android:layout_height="14.0dp" android:layout_marginLeft="3.0dp" android:src="@drawable/jq" />
+            </FrameLayout>
+            <com.xiaobu.desktop.view.NavWindLevelSeekBarDiStyle android:gravity="center_vertical" android:layout_gravity="center" android:id="@id/yp" android:layout_width="0.0dp" android:layout_height="@dimen/dm" android:max="7" android:layout_weight="7.0" android:min="1" />
+            <FrameLayout android:id="@id/k6" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_marginRight="3.0dp" android:layout_weight="1.2">
+                <ImageView android:layout_gravity="center" android:id="@id/ox" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/jq" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@id/ry" android:background="@drawable/e8" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/mt" app:w7="w_" app:wq="w_" app:wu="w_">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:paddingTop="@dimen/dm" android:paddingBottom="@dimen/dm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:baselineAligned="false" android:paddingVertical="@dimen/dm">
+            <ImageView android:layout_width="@dimen/fp" android:layout_height="@dimen/fp" android:src="@drawable/kg" />
+            <com.xiaobu.desktop.view.wheelpicker.WheelPicker android:layout_gravity="center" android:id="@id/a9q" android:layout_width="@dimen/ll" android:layout_height="@dimen/e9" app:afy="true" app:ag1="true" app:ag2="false" app:ag8="@dimen/dm" app:ag9="#1a000000" app:ag_="30.0sp" app:agd="5" app:age="#000000" app:agf="40.0sp" />
+            <ImageView android:layout_width="@dimen/fp" android:layout_height="@dimen/fp" android:src="@drawable/kh" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

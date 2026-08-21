@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ft" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:background="@drawable/sn" android:layout_width="@dimen/lq" android:layout_height="0.0dp" android:layout_marginBottom="@dimen/dm" app:w1="w_" app:w7="w_" app:wf="0.8" app:wq="w_">
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3p" android:textStyle="bold" android:textColor="@color/a7" android:id="@id/a6a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm" android:text="@string/um" app:w7="w_" app:wq="w_" app:wu="w_" />
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@id/zt" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/m4" app:w1="w_" app:w7="w_" app:wq="w_" app:wt="@id/a6a">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/xz" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginLeft="@dimen/dm" android:layout_marginRight="@dimen/dm" android:layout_marginHorizontal="@dimen/dm" />
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

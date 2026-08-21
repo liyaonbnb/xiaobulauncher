@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fl" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_">
+        <ImageView android:id="@id/os" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/gm" android:layout_marginBottom="@dimen/gm" android:layout_marginStart="@dimen/jn" android:layout_marginVertical="@dimen/gm" app:w1="w_" app:w6="1:1" app:wq="w_" app:wu="w_" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3v" android:id="@id/a6z" android:padding="0.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:layout_marginStart="@dimen/mf" app:w1="w_" app:w8="@id/a6y" app:wu="w_" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:id="@id/a6y" android:layout_width="wrap_content" android:layout_height="0.0dp" android:layout_marginBottom="@dimen/lo" android:text="°C" android:layout_marginEnd="@dimen/dm" app:w1="@id/a6z" app:w7="w_" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/m4" android:layout_marginEnd="@dimen/lo" app:w7="w_" app:wp="@id/os" app:wu="@id/a6z">
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a42" android:ellipsize="end" android:gravity="left" android:id="@id/a8j" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/gm" android:text="--" android:lines="1" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a42" android:gravity="left" android:id="@id/a8i" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/jn" android:text="--" app:wq="@id/a8j" app:wt="@id/a8j" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

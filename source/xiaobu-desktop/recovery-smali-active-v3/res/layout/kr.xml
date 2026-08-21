@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@color/m8" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_gravity="center" android:id="@id/xl" android:background="@drawable/sb" android:layout_width="280.0dp" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <ImageView android:id="@id/m5" android:visibility="visible" android:layout_width="280.0dp" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:src="@mipmap/a2" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="15.0sp" android:textColor="@color/a7" android:id="@id/a8h" android:tag="beta_upgrade_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dp" android:text="" android:layout_below="@id/m5" android:paddingStart="15.0dp" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="14.0sp" android:id="@id/a7x" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dp" android:text="更新日志:" android:layout_below="@id/a8h" android:paddingStart="15.0dp" />
+        <ScrollView android:id="@id/a83" android:layout_width="match_parent" android:layout_height="200.0dp" android:layout_below="@id/a7x">
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="13.0sp" android:id="@id/a7o" android:tag="beta_upgrade_feature" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="6.0dp" android:paddingStart="15.0dp" android:paddingEnd="15.0dp" />
+        </ScrollView>
+        <View android:id="@id/qm" android:background="#efeff4" android:layout_width="match_parent" android:layout_height="0.5dp" android:layout_below="@id/a83" />
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="50.0dp" android:layout_below="@id/qm">
+            <com.xiaobu.desktop.view.MiSansTextView android:textStyle="bold" android:textColor="@color/co" android:gravity="center" android:id="@id/a6v" android:tag="beta_cancel_button" android:background="@drawable/s8" android:layout_width="0.0dp" android:layout_height="45.0dp" android:layout_weight="1.0" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textStyle="bold" android:textColor="@color/aq" android:gravity="center" android:id="@id/a87" android:visibility="visible" android:layout_width="0.0dp" android:layout_height="45.0dp" android:layout_weight="1.0" />
+        </LinearLayout>
+    </RelativeLayout>
+</RelativeLayout>

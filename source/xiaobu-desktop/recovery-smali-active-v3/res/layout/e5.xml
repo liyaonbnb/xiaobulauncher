@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/jv" android:layout_width="0.0dp" android:layout_height="0.0dp" app:w1="w_" app:wq="w_" app:wu="w_" app:x2="0.35">
+        <FrameLayout android:id="@id/jy" android:background="@drawable/bs" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_gravity="center" android:id="@id/ni" android:layout_width="@dimen/jo" android:layout_height="@dimen/jo" android:src="@mipmap/a3" />
+        </FrameLayout>
+        <FrameLayout android:id="@id/jw" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <FrameLayout android:id="@id/jx" android:background="@drawable/bs" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_gravity="center" android:id="@id/nj" android:layout_width="@dimen/jo" android:layout_height="@dimen/jo" android:src="@mipmap/a3" />
+        </FrameLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@id/jz" android:layout_width="0.0dp" android:layout_height="0.0dp" app:w1="w_" app:w7="w_" app:wp="@id/jv" app:wu="w_">
+        <FrameLayout android:id="@id/k2" android:background="@drawable/bt" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_gravity="center" android:id="@id/oa" android:layout_width="@dimen/jo" android:layout_height="@dimen/jo" android:src="@mipmap/a3" />
+        </FrameLayout>
+        <FrameLayout android:id="@id/k0" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <FrameLayout android:id="@id/k1" android:background="@drawable/bs" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_gravity="center" android:id="@id/nk" android:layout_width="@dimen/jo" android:layout_height="@dimen/jo" android:src="@mipmap/a3" />
+        </FrameLayout>
+    </FrameLayout>
+    <ImageView android:id="@id/a5v" android:padding="@dimen/m4" android:layout_width="@dimen/i5" android:layout_height="@dimen/i5" android:src="@drawable/h2" app:w1="w_" app:wp="@id/jv" app:wu="w_" />
+    <com.lihang.ShadowLayout android:id="@id/zd" android:visibility="visible" android:clipChildren="false" android:layout_width="@dimen/l6" android:layout_height="@dimen/i5" app:fs="false" app:rm="@dimen/mf" app:s0="@color/m8" app:s3="#33000000" app:s9="@dimen/ms" app:w1="@id/a40" app:w7="@id/a40" app:wq="@id/a40" app:wu="@id/a40">
+        <RelativeLayout android:id="@id/zf" android:background="@color/m8" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.lihang.ShadowLayout>
+    <com.lihang.ShadowLayout android:id="@id/ze" android:visibility="visible" android:clipChildren="false" android:layout_width="@dimen/l6" android:layout_height="@dimen/i5" app:fs="false" app:rm="@dimen/mf" app:s0="@color/m8" app:s3="#33000000" app:s9="@dimen/ms" app:w1="@id/a57" app:w7="@id/a57" app:wq="@id/a57" app:wu="@id/a57">
+        <RelativeLayout android:id="@id/zg" android:background="@color/m8" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.lihang.ShadowLayout>
+    <ImageView android:id="@id/a40" android:padding="@dimen/m4" android:layout_width="@dimen/i5" android:layout_height="@dimen/i5" android:src="@drawable/s4" app:w7="@id/jv" app:wq="@id/jv" app:wu="@id/jv" />
+    <ImageView android:id="@id/a57" android:padding="@dimen/m4" android:layout_width="@dimen/i5" android:layout_height="@dimen/i5" android:src="@drawable/s4" app:w7="@id/jz" app:wq="@id/jz" app:wu="@id/jz" />
+</androidx.constraintlayout.widget.ConstraintLayout>

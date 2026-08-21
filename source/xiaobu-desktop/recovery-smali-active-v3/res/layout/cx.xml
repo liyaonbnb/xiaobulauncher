@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fd" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/a8x" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:paddingLeft="@dimen/mf" android:paddingTop="@dimen/m4" android:paddingRight="@dimen/mf" android:paddingBottom="@dimen/dm" android:layout_width="@dimen/g1" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/mf" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/y8" android:layout_width="match_parent" android:layout_height="wrap_content" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

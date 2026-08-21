@@ -1,0 +1,1048 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a1">About</string>
+    <string name="a2">Accessibility</string>
+    <string name="a3">Do not disable accessibility on shutdown</string>
+    <string name="a4">Off = disable accessibility on shutdown, On = keep accessibility enabled</string>
+    <string name="a5">Failed to open accessibility settings. Please open manually</string>
+    <string name="a6">Accessibility is required for DiStyle core functions. Try switching modes if permission is lost</string>
+    <string name="a7">Accessibility keep-alive mode</string>
+    <string name="a8">Action on accessibility loss</string>
+    <string name="a9">Actions to perform when accessibility service is lost</string>
+    <string name="a_">Mode 1 delay detection time (%s s)</string>
+    <string name="aa">Accessibility permission lost</string>
+    <string name="ab">Protection mode 1 delay</string>
+    <string name="ac">Delay time after boot to detect accessibility loss</string>
+    <string name="ad">Restart accessibility (unstable)</string>
+    <string name="ae">Close</string>
+    <string name="af">Double Click</string>
+    <string name="ag">I Have Read Carefully</string>
+    <string name="ah">Long Press</string>
+    <string name="ai">Do nothing</string>
+    <string name="aj">Open</string>
+    <string name="ak">Pin to Top</string>
+    <string name="al">Restart launcher</string>
+    <string name="am">Restore default</string>
+    <string name="an">Save Config</string>
+    <string name="ao">Show dialog</string>
+    <string name="ap">Single Click</string>
+    <string name="aq">Unpin</string>
+    <string name="ar">ADB connection failed. Please check if USB debugging is enabled</string>
+    <string name="as">ADB connection failed, please try again</string>
+    <string name="at">ADB not authorized</string>
+    <string name="au">ADB not authorized yet</string>
+    <string name="av">Add automation</string>
+    <string name="aw">All Apps</string>
+    <string name="ax">Already the latest version</string>
+    <string name="ay">Ambient light rhythm</string>
+    <string name="az">Atmosphere lamp rhythm scheme</string>
+    <string name="b0">Custom</string>
+    <string name="b1">Custom Setting</string>
+    <string name="b2">DiStyle</string>
+    <string name="b3">android.os.SystemProperties</string>
+    <string name="b5">3D rotate</string>
+    <string name="b6">Default</string>
+    <string name="b7">Fade</string>
+    <string name="b8">Fan</string>
+    <string name="b9">Flip</string>
+    <string name="b_">Rotate</string>
+    <string name="ba">Squeeze</string>
+    <string name="bb">Tilt</string>
+    <string name="bc">App Center</string>
+    <string name="bd">The app encountered an error. Please contact the developer</string>
+    <string name="be">Di Style</string>
+    <string name="bf">distyle</string>
+    <string name="bh">Authorization successful!</string>
+    <string name="bi">Shortcut name</string>
+    <string name="bj">Blur</string>
+    <string name="bk">Semi-transparent</string>
+    <string name="bl">Solid color</string>
+    <string name="bm">Transparent</string>
+    <string name="bn">/sdcard/DiStyleRes/DistyleSetting.backup</string>
+    <string name="bo">Backup file not found</string>
+    <string name="bp">/sdcard/DiStyleRes/DistyleSetting.backup</string>
+    <string name="bq">Path:</string>
+    <string name="br">Linked automation task</string>
+    <string name="by">Breathing</string>
+    <string name="bz">Brightness Interval</string>
+    <string name="c0">Brightness Frequency</string>
+    <string name="c1">Max Brightness</string>
+    <string name="c2">Min Brightness</string>
+    <string name="c3">Click to load more</string>
+    <string name="c4">No more data</string>
+    <string name="c5">Load failed, click retry</string>
+    <string name="c6">Loading...</string>
+    <string name="c7">Grant</string>
+    <string name="c8">Confirm</string>
+    <string name="c9">Customize</string>
+    <string name="c_">Disable</string>
+    <string name="ca">Enable</string>
+    <string name="cb">Configure</string>
+    <string name="cc">Enable</string>
+    <string name="cd">Import</string>
+    <string name="ce">Open settings</string>
+    <string name="cf">Select</string>
+    <string name="cg">Set</string>
+    <string name="ch">Set time</string>
+    <string name="ci">Set wallpaper</string>
+    <string name="cj">Settings</string>
+    <string name="cr">Vehicle control authorization granted</string>
+    <string name="cs">Requesting vehicle control authorization</string>
+    <string name="ct">Vehicle control permission not granted</string>
+    <string name="cu" formatted="false">Vehicle info: %s &amp; %s &amp; %s</string>
+    <string name="cv">Custom automation shortcuts</string>
+    <string name="cw">Remaining Range &amp; Consumption (EV)</string>
+    <string name="cx">Range / Recent Consumption (HEV)</string>
+    <string name="cy">Trip Mileage &amp; Consumption (EV)</string>
+    <string name="cz">Trip Mileage &amp; Consumption (HEV)</string>
+    <string name="d0">Vehicle Control Widget</string>
+    <string name="d1">Map Widget</string>
+    <string name="d2">Music Widget</string>
+    <string name="d3">Engine/Motor Speed</string>
+    <string name="d4">Di Style</string>
+    <string name="d5">Tire Pressure Widget</string>
+    <string name="d6">App Widget</string>
+    <string name="d7">Weather Widget</string>
+    <string name="d8">Dark &amp; light mode</string>
+    <string name="d9">Desktop mode</string>
+    <string name="d_">Desktop music</string>
+    <string name="da">Navigation bar</string>
+    <string name="db">Swipe gestures</string>
+    <string name="dc">Status bar</string>
+    <string name="dd">Floating support</string>
+    <string name="de">Desktop UI</string>
+    <string name="df">Center Display</string>
+    <string name="dj">Forced %s</string>
+    <string name="dk">Smart %s</string>
+    <string name="dl">Choose automation task</string>
+    <string name="dm">Choose custom icon</string>
+    <string name="dn">Choose icon source</string>
+    <string name="do">Cleaned successfully</string>
+    <string name="dp">Clear</string>
+    <string name="dq">Clear cache</string>
+    <string name="dr">Clear cache Success</string>
+    <string name="ds">Restored to default successfully</string>
+    <string name="du">Sync to Local</string>
+    <string name="dv">Restoring cloud data will overwrite local settings</string>
+    <string name="dw">Cloud settings synced successfully. Restart required to take effect</string>
+    <string name="dx">Synced to local successfully</string>
+    <string name="dy">Synced to cloud successfully</string>
+    <string name="dz">Cloud Sync Settings</string>
+    <string name="e0">Setup Download</string>
+    <string name="e1">Sync to Cloud</string>
+    <string name="e2">Existing cloud data will be overwritten after syncing</string>
+    <string name="e3">Cloud sync feature requires VIP access</string>
+    <string name="e4">Cluster display will disable widget animations by default</string>
+    <string name="e5">Cluster Display</string>
+    <string name="e6">Color Period</string>
+    <string name="e7">Color Frequency</string>
+    <string name="e8">Max Color</string>
+    <string name="e9">Min Color</string>
+    <string name="e_">Random Color</string>
+    <string name="ea">Color set to %s</string>
+    <string name="eb">Company</string>
+    <string name="ec">"Condition Automation Instructions:
+Swipe left on the condition automation list to expand more options including delete. Deletion is saved automatically. After editing a condition or task, you need to manually click the save button in the bottom right corner to save the data."</string>
+    <string name="ed">13.x Controller Light Theme UI Auto Fix</string>
+    <string name="ee">13.x Controller Auto UI Fix</string>
+    <string name="ef">18.x Controller Dashboard Display</string>
+    <string name="eg">Dashboard casting mode config on boot (18.x controllers only)</string>
+    <string name="en">Custom</string>
+    <string name="eo">Custom Breathing</string>
+    <string name="ep">"Custom grouping operation instructions:
+ Slide to the left to expand the custom group linkage list to more to delete this group. After deleting the group, the automation tasks under the group will not be deleted but will be moved to the ungrouped by default. Ungrouped does not support deletion and modification."</string>
+    <string name="eq">Custom icon</string>
+    <string name="er">Custom icon directory is empty</string>
+    <string name="es">Custom icon directory not found:</string>
+    <string name="et">"Duplicate custom icon names detected (ignoring extensions):
+"</string>
+    <string name="eu">Ensure each icon filename is unique (excluding extension), otherwise loading issues may occur</string>
+    <string name="ev">"Custom Icon Guide: 
+Icon directory: File Manager > DiStyleRes > CustomIcon 
+Both dark and light mode icons must be provided 
+Icons for dark mode must end with _dark 
+Icons for light mode must end with _light 
+Since version 1.0.9, file extensions are no longer limited to .png, but filenames must remain unique and match the documentation 
+Animated icons are supported, such as apng, webp, gif, and avif 
+Examples: 
+icon_map_default_logo_light.png 
+icon_map_default_logo_dark.webp 
+icon_map_home_dark.gif 
+icon_map_home_light.avif 
+Below is the mapping for desktop widget custom icons: 
+Map Widget: 
+Map icon 
+icon_map_default_logo_dark 
+icon_map_default_logo_light 
+Home icon 
+icon_map_home_dark 
+icon_map_home_light 
+Work icon 
+icon_map_company_dark 
+icon_map_company_light 
+Music Widget: 
+Default music logo 
+icon_music_default_logo_dark 
+icon_music_default_logo_light 
+Previous track 
+icon_music_pre_dark 
+icon_music_pre_light 
+Next track 
+icon_music_next_dark 
+icon_music_next_light 
+Play 
+icon_music_play_dark 
+icon_music_play_light 
+Pause 
+icon_music_pause_dark 
+icon_music_pause_light 
+Vehicle Control Widget: 
+Default vehicle control logo 
+icon_car_default_logo_dark 
+icon_car_default_logo_light 
+Tire Pressure Widget: 
+Default tire logo 
+icon_tyre_car_logo_dark 
+icon_tyre_car_logo_light 
+DiStyle Widget: 
+Default launcher logo 
+icon_byd_launcher_logo_dark 
+icon_byd_launcher_logo_light 
+Status bar top-left logo 
+icon_top_bar_left_logo_dark 
+icon_top_bar_left_logo_light 
+Status bar top-right logo 
+icon_top_bar_right_logo_dark 
+icon_top_bar_right_logo_light 
+Floating ball logo 
+icon_suspension_ball_logo_dark 
+icon_suspension_ball_logo_light 
+Status bar custom icons 
+Fuel icon 
+icon_status_fuel_dark 
+icon_status_fuel_light 
+Electricity icon 
+icon_status_electricity_dark 
+icon_status_electricity_light 
+Navigation bar custom icons 
+App center icon 
+icon_nav_app_list_light 
+icon_nav_app_list_dark 
+Back button icon 
+icon_nav_back_light 
+icon_nav_back_dark 
+Home button icon 
+icon_nav_home_light 
+icon_nav_home_dark 
+Settings icon 
+icon_nav_setting_light 
+icon_nav_setting_dark 
+HiCar icon 
+icon_nav_hicar_light 
+icon_nav_hicar_dark 
+CarPlay icon 
+icon_nav_carplay_light 
+icon_nav_carplay_dark 
+Lock screen icon 
+icon_nav_lock_screen_light 
+icon_nav_lock_screen_dark 
+Seat memory 1 icon 
+icon_nav_seat_memory_1_light 
+icon_nav_seat_memory_1_dark 
+Seat memory 2 icon 
+icon_nav_seat_memory_2_light 
+icon_nav_seat_memory_2_dark 
+Split screen icon 
+icon_nav_split_screen_light 
+icon_nav_split_screen_dark 
+(Other icon naming rules remain unchanged...)"</string>
+    <string name="ew">Custom Navigation Bar</string>
+    <string name="ex">"Custom Navbar &amp; Status Bar Instructions:
+Please note ⚠️⚠️⚠️ Portrait and landscape are two separate custom layouts, automatically displayed and saved based on the current screen orientation.
+After adjusting the status bar or navbar content, it will be saved automatically. Simply click the close button to exit edit mode."</string>
+    <string name="ey">"Custom Sound Effect Guide: 
+Sound files should be placed in /DiStyleRes/CustomSound/ directory. Create the folder if it does not exist. Supported formats: mp3 or wav 
+Click sound: 
+click_sound_effect 
+Gear shift - P: 
+gear_sound_effect_p 
+Gear shift - R: 
+gear_sound_effect_r 
+Gear shift - N: 
+gear_sound_effect_n 
+Gear shift - D: 
+gear_sound_effect_d 
+Door open alert - Driver door: 
+door_open_sound_effect_left_front 
+Door open alert - Passenger door: 
+door_open_sound_effect_right_front 
+Door open alert - Rear left door: 
+door_open_sound_effect_left_rear 
+Door open alert - Rear right door: 
+door_open_sound_effect_right_rear 
+Door close alert - Driver door: 
+door_close_sound_effect_left_front 
+Door close alert - Passenger door: 
+door_close_sound_effect_right_front 
+Door close alert - Rear left door: 
+door_close_sound_effect_left_rear 
+Door close alert - Rear right door: 
+door_close_sound_effect_right_rear 
+Auto hold alert: 
+automatic_parking_sound_effect 
+EPB enabled: 
+epb_sound_effect_enable 
+EPB released: 
+epb_sound_effect_disarm 
+Engine shutdown sound: 
+flameout_sound_effect"</string>
+    <string name="ez">Custom Status Bar</string>
+    <string name="f0">"自定义主题包说明： 
+主题包zip格式存放路径:文件管理器>DiStyleRes>CustomTheme 
+长按此按钮恢复默认主题包 和自定义图标的优先级为主题包资源优先级高 
+恢复默认主题包模式走DiStyleRes>CustomIcon图标设置 
+"</string>
+    <string name="f1">"Custom Variable Instructions:
+Swipe left on the custom variable list to expand more options including delete. Deletion is saved automatically. After editing a variable, you need to manually click the save button in the bottom right corner to save the data."</string>
+    <string name="f2">Failed to set. Please set both dark and light mode wallpapers</string>
+    <string name="f3">Failed to set. Dark mode wallpaper file is invalid</string>
+    <string name="f4">Data anomaly</string>
+    <string name="f5">Minimum delay is 5 seconds</string>
+    <string name="f6">Set a name, icon and automation task for every shortcut</string>
+    <string name="f7">Each shortcut requires both an icon and an automation task</string>
+    <string name="f8">You can select up to four desktop automation shortcuts</string>
+    <string name="f9">Desktop automation shortcuts</string>
+    <string name="f_">Bind up to four custom icons to existing automation tasks</string>
+    <string name="fa">Create and manage any number of automation shortcuts on the left. Set the name, icon and linked task on the right. Long-press the desktop card to select up to four.</string>
+    <string name="fb">Control</string>
+    <string name="fc">Widgets</string>
+    <string name="fd">Details</string>
+    <string name="fe">Di Style requires notification permission to stay alive. Please enable it in settings</string>
+    <string name="ff">Clear</string>
+    <string name="fg">Logs will be permanently deleted and cannot be used for debugging</string>
+    <string name="fh">Clear logs</string>
+    <string name="fi">Restart to apply changes</string>
+    <string name="fj">Restart launcher to apply changes</string>
+    <string name="fk">DiStyle is not set as the default launcher. After confirming, press the Home button or go to DiStyle settings to set it as default</string>
+    <string name="fl">East</string>
+    <string name="fm">Left</string>
+    <string name="fn">Left &amp; Right</string>
+    <string name="fo">North</string>
+    <string name="fp">Northeast</string>
+    <string name="fq">Northwest</string>
+    <string name="fr">Right</string>
+    <string name="fs">South</string>
+    <string name="ft">Southeast</string>
+    <string name="fu">Southwest</string>
+    <string name="fv">West</string>
+    <string name="fw">Disable built-in dashcam</string>
+    <string name="fx">Display</string>
+    <string name="fy">Large dashboard</string>
+    <string name="fz">Small dashboard</string>
+    <string name="g0">Display off</string>
+    <string name="g1">DiStyle built-in icons</string>
+    <string name="g2">Chinese</string>
+    <string name="g3">English</string>
+    <string name="g4">Language</string>
+    <string name="g5">Start Upload</string>
+    <string name="g6">Upload image wallpapers, video wallpapers, and custom sound effects via phone scan.</string>
+    <string name="g7">DiStyle Resource Upload</string>
+    <string name="g8">Lock Door</string>
+    <string name="g9">Unlock Door</string>
+    <string name="g_">Download link copied to clipboard</string>
+    <string name="ga">Drag top-right icon to move map position</string>
+    <string name="gb">Drag slider to set floating map size</string>
+    <string name="gc">End Color</string>
+    <string name="gd">Engine speed</string>
+    <string name="gh">Experimental feature. No feedback needed if ineffective.</string>
+    <string name="gi">Export settings backup</string>
+    <string name="gm">Failed</string>
+    <string name="gn">Failed to launch the app at startup; retrying.</string>
+    <string name="go">Fix</string>
+    <string name="gp">启动打开原车桌面</string>
+    <string name="gq">Floating map is not set as default. Please set and try again</string>
+    <string name="gr">Floating music is not set as default. Please set and try again</string>
+    <string name="gs">Folder Settings</string>
+    <string name="gt">Follow Music</string>
+    <string name="gu">Split screen is not allowed during screen rotation</string>
+    <string name="gv">Force restart</string>
+    <string name="gw">Force-restart the vehicle control system</string>
+    <string name="gx">FPS cannot be 0</string>
+    <string name="gy">FPS cannot exceed 60</string>
+    <string name="gz">get</string>
+    <string name="h0">getBoolean</string>
+    <string name="h1">Get online wallpapers</string>
+    <string name="h2">Get wallpaper</string>
+    <string name="h3">GoHome</string>
+    <string name="h4">Heat Level 1</string>
+    <string name="h5">Heat Level 2</string>
+    <string name="h6">Height</string>
+    <string name="h7">com.autonavi.plus.closemap</string>
+    <string name="h8">Auto-hide in map app</string>
+    <string name="h9">Automatically hide overlay when in the default map app</string>
+    <string name="h_">Hide navigation bar</string>
+    <string name="ha">Hide status bar</string>
+    <string name="hb">Hide system navigation bar</string>
+    <string name="hc">Hide navigation &amp; status bar</string>
+    <string name="hd">Hide system status bar</string>
+    <string name="he">"Accessibility keep-alive modes: 
+Mode 1 - Detect when launcher becomes visible and handle based on settings 
+Mode 2 - Check after boot, try restarting accessibility first, fallback to configured action"</string>
+    <string name="hf">"Attention ⚠️⚠️⚠️ 
+Using “Restart launcher” to recover accessibility may break startup tasks 
+If startup tasks are important, choose another method 
+Note: restarting launcher is the most reliable way to restore accessibility 
+Behavior may vary across different vehicles"</string>
+    <string name="hg">" To reduce APK size,
+ the MiSans font package is no longer included by default.
+ The custom font style switch is disabled by default.
+ Font packages are available in the cloud drive.
+ The naming format must be: distyle_font.xxx
+ Supported font formats: otf, ttf, woff, woff2
+ Place the font file in:
+ DiStyleRes/Font/
+ Example:
+ /sdcard/DiStyleRes/Font/distyle_font.otf "</string>
+    <string name="hh">"Attention ⚠️⚠️⚠️ 
+In PiP mode, use three-finger swipe up/down to show or hide the PiP window 
+You can also add a toggle button in the navigation bar 
+For version 5.0 launcher, using the button is recommended to avoid gesture conflicts"</string>
+    <string name="hi">"Play custom sound on engine off 
+Refer to the custom sound guide for naming rules 
+Path: Custom > Custom sound switch"</string>
+    <string name="hj">"Startup app settings: 
+It is recommended to set a delay of at least 5 seconds 
+Adjust the return-to-home delay based on app launch speed 
+If set to 0, it will not return to the launcher"</string>
+    <string name="hk">"Attention ⚠️⚠️⚠️ 
+If your device requires restarting launcher on boot to restore accessibility, use system broadcast listener (no delay applied) 
+If accessibility remains stable, use system callback mode 
+Choose based on your device behavior"</string>
+    <string name="hl">"Light/Dark mode: 
+DiStyle Auto / Dark / Light / Follow car lights will sync system theme by default 
+Disable “follow DiStyle” in system settings if you don’t want this behavior"</string>
+    <string name="hm" formatted="false">"If the DiStyleRes folder is missing, please create it and grant storage permission ⚠️⚠️⚠️ Otherwise, wallpapers cannot be loaded 
+Image wallpapers (max %s MB) 
+Light image path: File Manager > DiStyleRes > PictureWallpaper 
+Dark image path: File Manager > DiStyleRes > PictureWallpaperDark 
+Video wallpapers (max %s MB) 
+Light video path: File Manager > DiStyleRes > VideoWallpaper 
+Dark video path: File Manager > DiStyleRes > VideoWallpaperDark 
+Long press this button to clear wallpaper settings"</string>
+    <string name="hn">Lyrics Dark Theme Default Text Color</string>
+    <string name="ho">Lyrics Light Theme Default Text Color</string>
+    <string name="hp">Lyrics Dark Theme Playing Text Color</string>
+    <string name="hq">Lyrics Light Theme Playing Text Color</string>
+    <string name="hr">Dark Theme Time Text Color</string>
+    <string name="hs">Light Theme Time Text Color</string>
+    <string name="hu">Icon Size</string>
+    <string name="hv">Icon-Text Margin</string>
+    <string name="hw">ID: %s</string>
+    <string name="hx">ID: Not synced. Tap to sync</string>
+    <string name="hy">Invalid app signature. Exiting</string>
+    <string name="hz">In a call</string>
+    <string name="i0">Enter a shortcut name</string>
+    <string name="i1">Please enter the redeem code</string>
+    <string name="i2">Invalid parameter: FOV cannot be empty</string>
+    <string name="i3">Invalid parameter: maximum FOV is 31</string>
+    <string name="i4">Invalid parameter: rotation cannot be empty</string>
+    <string name="i5">Invalid parameter: window size cannot be empty</string>
+    <string name="i6">Invalid parameter: window size cannot be 0</string>
+    <string name="i7">360 view</string>
+    <string name="i8">Switch camera view</string>
+    <string name="i9">AC dialog</string>
+    <string name="i_">Show/hide seat ventilation &amp; heating</string>
+    <string name="ia">Accessibility settings</string>
+    <string name="ib">ADB permission</string>
+    <string name="ic">Request ADB permission</string>
+    <string name="id">Enable AC floating panel</string>
+    <string name="ie">Auto Check for Updates</string>
+    <string name="if">Auto Check for Stable Updates</string>
+    <string name="ig">Auto Hold</string>
+    <string name="ih">Check ADB on boot</string>
+    <string name="ii">Auto parking reminder</string>
+    <string name="ij">Auto-start settings</string>
+    <string name="ik">Auto Theme</string>
+    <string name="il">Automation master switch</string>
+    <string name="im">Master switch (disable to turn off all automation tasks)</string>
+    <string name="in">Automation Task Group</string>
+    <string name="io">Automation Task Group</string>
+    <string name="ip">Backup settings</string>
+    <string name="iq">Bluetooth</string>
+    <string name="ir">Vehicle control permission</string>
+    <string name="is">Request vehicle control access</string>
+    <string name="it">Vehicle Status Test</string>
+    <string name="iu">View test logs</string>
+    <string name="iv">CarPlay Adaptation Mode</string>
+    <string name="iw">CarPlay package name</string>
+    <string name="ix">Check for updates</string>
+    <string name="iy">Child Lock L</string>
+    <string name="iz">Child Lock R</string>
+    <string name="j0">Click sound</string>
+    <string name="j1">Collapse by default</string>
+    <string name="j2">Show on left (portrait)</string>
+    <string name="j3">Show control center</string>
+    <string name="j4">Create automation task</string>
+    <string name="j5">Create custom variable</string>
+    <string name="j6">Custom app drawer icon</string>
+    <string name="j7">Custom icons</string>
+    <string name="j8">Configure custom button automation actions</string>
+    <string name="j9">Master switch for custom buttons (disable to turn off all custom actions)</string>
+    <string name="j_">Custom launcher icon</string>
+    <string name="ja">Custom package</string>
+    <string name="jb">Custom sound</string>
+    <string name="jc">Dark Theme</string>
+    <string name="jd">Developer options</string>
+    <string name="je">Desktop open APP switch animation effect</string>
+    <string name="jf">Card animation</string>
+    <string name="jg">Desktop mode</string>
+    <string name="jh">Seat memory</string>
+    <string name="ji">Seat memory Resident</string>
+    <string name="jj">Always show settings button</string>
+    <string name="jk">Always visible regardless of state</string>
+    <string name="jl">Desktop settings button</string>
+    <string name="jm">Show settings button on desktop</string>
+    <string name="jn">Two-finger AC gesture</string>
+    <string name="jo">Disable DVR</string>
+    <string name="jp">Disable built-in dashcam</string>
+    <string name="jq">Door status reminder</string>
+    <string name="jr">DS Custom Instrument Screen</string>
+    <string name="js">DS Custom Instrument Screen</string>
+    <string name="jt">Electronic parking reminder</string>
+    <string name="ju">Conflicts with gear reminder (P mode)</string>
+    <string name="jv">Enable DVR</string>
+    <string name="jw">Restore built-in dashcam</string>
+    <string name="jx">Engine/Motor speed overlay</string>
+    <string name="jy">Advanced settings</string>
+    <string name="jz">Custom Font Style</string>
+    <string name="k0">Whether to customize font style</string>
+    <string name="k1">Force landscape mode</string>
+    <string name="k2">Forced Save</string>
+    <string name="k3">Amap follows vehicle system</string>
+    <string name="k4">Gear reminder</string>
+    <string name="k5">HEV/EV smart battery rule</string>
+    <string name="k6">EV: maintain 25%, HEV: maintain current battery level</string>
+    <string name="k7">Hybrid vehicle mode</string>
+    <string name="k8">Enable if your vehicle is a hybrid</string>
+    <string name="k9">HiCar package name</string>
+    <string name="k_">Home click flicker fix</string>
+    <string name="ka">May affect returning to home from apps</string>
+    <string name="kb">Map config (landscape)</string>
+    <string name="kc">Adjust position and size</string>
+    <string name="kd">Map config (portrait)</string>
+    <string name="ke">Adjust position and size</string>
+    <string name="kf">Enable floating map</string>
+    <string name="kg">Display on desktop when enabled</string>
+    <string name="kh">Music config (landscape)</string>
+    <string name="ki">Adjust position and size</string>
+    <string name="kj">Music config (portrait)</string>
+    <string name="kk">Adjust position and size</string>
+    <string name="kl">Enable floating music</string>
+    <string name="km">Display on desktop when enabled</string>
+    <string name="kn">Import settings backup</string>
+    <string name="ko">Instrument display</string>
+    <string name="kp">Smart High Beam</string>
+    <string name="kq">Light Theme</string>
+    <string name="kr">Frame rate (1–60)</string>
+    <string name="ks">Linkage frame rate settings</string>
+    <string name="kt">Linkage trigger speed</string>
+    <string name="ku">Max speed trigger</string>
+    <string name="kv">Min speed trigger</string>
+    <string name="kw">Timeout (0 = disabled)</string>
+    <string name="kx">Linkage timeout exit</string>
+    <string name="ky">Clear logs</string>
+    <string name="kz">Log collection</string>
+    <string name="l0">Helps developers diagnose issues</string>
+    <string name="l1">Export logs</string>
+    <string name="l2">Home time</string>
+    <string name="l3">Always show time</string>
+    <string name="l4">Keep visible at all times</string>
+    <string name="l5">Home Time Lunar Calendar</string>
+    <string name="l6">Music dynamic island</string>
+    <string name="l7">Always show dynamic island</string>
+    <string name="l8">Stay visible while playing, hide when paused (otherwise only shows on track change)</string>
+    <string name="l9">Scrolling display</string>
+    <string name="l_">Scroll song title / lyrics</string>
+    <string name="la">Lyrics background</string>
+    <string name="lb">Enable background for lyrics</string>
+    <string name="lc">Lyrics cover</string>
+    <string name="ld">Show album cover</string>
+    <string name="le">Rotate cover</string>
+    <string name="lf">Rotate based on playback state (applies on track change)</string>
+    <string name="lg">Global lyrics</string>
+    <string name="lh">Show lyrics across all screens</string>
+    <string name="li">Real-time lyrics</string>
+    <string name="lj">Disable to show only song title</string>
+    <string name="lk">Show desktop lyrics</string>
+    <string name="ll">Lyrics window (landscape)</string>
+    <string name="lm">Adjust size for landscape mode</string>
+    <string name="ln">Lyrics window (portrait)</string>
+    <string name="lo">Adjust size for portrait mode</string>
+    <string name="lp">Show playback progress</string>
+    <string name="lq">Mute button</string>
+    <string name="lr">Play/Pause music</string>
+    <string name="ls">Navigation bar background</string>
+    <string name="lt">Navigation bar blacklist</string>
+    <string name="lu">Nav button click action</string>
+    <string name="lv">Default opens DiStyle settings, enable to open system settings</string>
+    <string name="lw">Click animation</string>
+    <string name="lx">Customize navigation bar</string>
+    <string name="ly">Show navigation bar globally</string>
+    <string name="lz">Navbar Music Adaptation for CarPlay</string>
+    <string name="m0">Nav/status overlap fix</string>
+    <string name="m1">Not recommended with video wallpaper (high performance cost)</string>
+    <string name="m2">4.5 UI nav icons</string>
+    <string name="m3">Temperature click action</string>
+    <string name="m4">Tap to open system AC page (off = open DiStyle panel)</string>
+    <string name="m5">Personal Hotspot</string>
+    <string name="m6">Pilot Aid Reminder</string>
+    <string name="m7">Reminder when Pilot Aid is enabled or disabled</string>
+    <string name="m8">Auto launch app on startup</string>
+    <string name="m9">Automatically launch PiP app on startup</string>
+    <string name="m_">Show PiP on startup</string>
+    <string name="ma">Whether to display PiP page automatically on startup</string>
+    <string name="mb">Dual PiP content</string>
+    <string name="mc">Configure left/right display content</string>
+    <string name="md">Seamless PiP mode</string>
+    <string name="me">Enable seamless display for PiP</string>
+    <string name="mf">PiP Plus quick controls (landscape)</string>
+    <string name="mg">PiP Plus quick controls (portrait)</string>
+    <string name="mh">PiP Plus layout ratio</string>
+    <string name="mi">Left panel size ratio</string>
+    <string name="mj">Set PiP app startup delay</string>
+    <string name="mk">Adjust delay based on device performance</string>
+    <string name="ml">Quick controls (landscape)</string>
+    <string name="mm">PiP quick controls (landscape)</string>
+    <string name="mn">PiP quick controls (portrait)</string>
+    <string name="mo">Quick controls (portrait)</string>
+    <string name="mp">Show Radar Distance Background</string>
+    <string name="mq">Show background for radar distance</string>
+    <string name="mr">Show radar distance (draggable window)</string>
+    <string name="ms">Show Radar Distance (Experimental)</string>
+    <string name="mt">Minimum radar threshold</string>
+    <string name="mu">Radar alert</string>
+    <string name="mv">Restart launcher</string>
+    <string name="mw">Tap to restart the launcher</string>
+    <string name="mx">Clear default launcher</string>
+    <string name="my">Screen corner radius</string>
+    <string name="mz">Set default launcher</string>
+    <string name="n0">Left-align settings text</string>
+    <string name="n1">Swipe back</string>
+    <string name="n2">Smart Save</string>
+    <string name="n3">SOC Settings</string>
+    <string name="n4">Lock to 14-channel audio</string>
+    <string name="n5">Sound settings</string>
+    <string name="n6">Status Bar Electricity Customization</string>
+    <string name="n7">Status Bar Fuel Customization</string>
+    <string name="n8">Status bar background</string>
+    <string name="n9">Status bar blacklist</string>
+    <string name="n_">Customize status bar</string>
+    <string name="na">Show status bar globally</string>
+    <string name="nb">Enable linkage</string>
+    <string name="nc">Linkage settings</string>
+    <string name="nd">System follows DiStyle</string>
+    <string name="ne">System navigation settings</string>
+    <string name="nf">Override steering buttons</string>
+    <string name="ng">Override default steering button behavior</string>
+    <string name="nh">Theme package settings</string>
+    <string name="ni">12-hour format</string>
+    <string name="nj">Desktop Time Font Invert Color</string>
+    <string name="nk">Invert light and dark theme font color settings</string>
+    <string name="nl">Time shadow</string>
+    <string name="nm">Tire temperature display</string>
+    <string name="nn">Traffic light background</string>
+    <string name="no">Show background</string>
+    <string name="np">Traffic light perception broadcast</string>
+    <string name="nq">Whether the traffic light perception has broadcast the light reminder</string>
+    <string name="nr">Traffic light detection</string>
+    <string name="ns">Controls all traffic light features</string>
+    <string name="nt">Floating traffic light window</string>
+    <string name="nu">Show floating window</string>
+    <string name="nv">Blur effect</string>
+    <string name="nw">Enable blur</string>
+    <string name="nx">Display mode</string>
+    <string name="ny">Custom variables</string>
+    <string name="nz">Beta Version</string>
+    <string name="o0">Stable Version</string>
+    <string name="o2">Voice button</string>
+    <string name="o3">Long press to control AC</string>
+    <string name="o4">Default (dark)</string>
+    <string name="o5">Default (light)</string>
+    <string name="o6">Wallpaper mode</string>
+    <string name="o7">Scrolling (dark)</string>
+    <string name="o8">Transition effect</string>
+    <string name="o9">Auto switch interval (images)</string>
+    <string name="o_">Scrolling (light)</string>
+    <string name="oa">Switch mode</string>
+    <string name="ob">Video (dark)</string>
+    <string name="oc">Auto switch interval (video)</string>
+    <string name="od">Video (light)</string>
+    <string name="oe">Video sound</string>
+    <string name="of">Performance whitelist</string>
+    <string name="og">WIFI</string>
+    <string name="oh">XiaoDi Extension Command</string>
+    <string name="oi">DS XiaoDi Extension Command</string>
+    <string name="oj">XiaoDi Extension Command Switch</string>
+    <string name="ok">Navigation failed</string>
+    <string name="ol">Navigation failed</string>
+    <string name="om">Condition</string>
+    <string name="on">Hint</string>
+    <string name="oo">Task</string>
+    <string name="op">Left Perspective</string>
+    <string name="oq">Left Rotation</string>
+    <string name="or">Failed to set. Light mode wallpaper file is invalid</string>
+    <string name="os">Boot broadcast</string>
+    <string name="ot">System callback</string>
+    <string name="ou">/sdcard/Download/</string>
+    <string name="ov">Log exported to</string>
+    <string name="ow">Long press to choose automation shortcuts to display</string>
+    <string name="oy">Lyrics not found</string>
+    <string name="pa">Map card cruise information</string>
+    <string name="pb">Show cruise information in the desktop map card when data is available</string>
+    <string name="pc">Map card navigation</string>
+    <string name="pd">Show navigation information in the desktop map card when data is available</string>
+    <string name="q0">Maximum ratio is 90</string>
+    <string name="q1">Brightness set to maximum</string>
+    <string name="q2">Media brightness set to darkest</string>
+    <string name="q3">App Menu Settings</string>
+    <string name="q4">DiStyle mode</string>
+    <string name="q5">Mode 1</string>
+    <string name="q6">Mode 2</string>
+    <string name="q7">Mode 3</string>
+    <string name="q8">Mode 4</string>
+    <string name="q9">Motor speed</string>
+    <string name="ry">Music control error. Please restart the launcher and try again</string>
+    <string name="rz">Dark Mode - External Color</string>
+    <string name="s0">Solid Background - Dark Mode - Home Color</string>
+    <string name="s1">Light Mode - External Color</string>
+    <string name="s2">Solid Background - Light Mode - Home Color</string>
+    <string name="s3">Navigation bar transparency level</string>
+    <string name="s4">This option already exists in navigation bar</string>
+    <string name="s5">This option already exists in navigation bar</string>
+    <string name="s6">The next music is effective.</string>
+    <string name="s7">No automation tasks have been created</string>
+    <string name="s8">Not enough space available</string>
+    <string name="s9">Not enough space available</string>
+    <string name="s_">Cruise Window Scale</string>
+    <string name="sa">Adjust cruise floating window size, support 0.5x~2.0x</string>
+    <string name="sb">Cruise companion overlay</string>
+    <string name="sc">Show the cruise companion overlay when cruise data is available</string>
+    <string name="sd">Navigation companion</string>
+    <string name="se">Navi Window Scale</string>
+    <string name="sf">Adjust navigation floating window size, support 0.5x~2.0x</string>
+    <string name="sg">Navigation companion overlay</string>
+    <string name="sh">Show the navigation companion overlay when navigation data is available</string>
+    <string name="si">Cannot be empty</string>
+    <string name="sj">Cannot save empty content</string>
+    <string name="sk">No longer remind</string>
+    <string name="sm">Not set</string>
+    <string name="sn">Only supports 18.x controller</string>
+    <string name="so">Open any app before using split screen</string>
+    <string name="sp">Random</string>
+    <string name="sq">Sequential</string>
+    <string name="sr">Other icons</string>
+    <string name="sx">Modify system settings permission not granted</string>
+    <string name="t5">Pin to Top</string>
+    <string name="t6">Default</string>
+    <string name="t7">Double PiP</string>
+    <string name="t8">Status bar is not supported in PiP mode</string>
+    <string name="t9">Single PiP</string>
+    <string name="t_">Single PiP Plus</string>
+    <string name="ta">Please authorize ADB first</string>
+    <string name="tb">Please enter the share code</string>
+    <string name="tc">Please select an automation task first</string>
+    <string name="td">Please switch to Picture-in-Picture mode</string>
+    <string name="tf">Rear AC Panel Lock</string>
+    <string name="tg">Close All Windows</string>
+    <string name="th">Half Open Windows</string>
+    <string name="ti">Open All Windows</string>
+    <string name="tj">Vehicle Ventilation</string>
+    <string name="tk">Auto Hold</string>
+    <string name="tl">Trunk</string>
+    <string name="tm">CarPlay</string>
+    <string name="tn">Child Lock (Left)</string>
+    <string name="to">Child Lock (Right)</string>
+    <string name="tp">Seat Ventilation (Right)</string>
+    <string name="tq">Seat Heating (Right)</string>
+    <string name="tr">Daytime Running Lights</string>
+    <string name="ts">Engine Sound Simulator</string>
+    <string name="tt">Turn Off Screen</string>
+    <string name="tu">Energy Recovery</string>
+    <string name="tv">Reading Light</string>
+    <string name="tw">HiCar</string>
+    <string name="tx">Lock Doors</string>
+    <string name="ty">Seat Ventilation (Left)</string>
+    <string name="tz">Seat Heating (Left)</string>
+    <string name="u0">Screen Brightness Max</string>
+    <string name="u1">Screen Brightness Min</string>
+    <string name="u2">Sunroof</string>
+    <string name="u3">SOC Settings</string>
+    <string name="u4">Sunshade</string>
+    <string name="u5">Unlock Doors</string>
+    <string name="u6">Wireless Charging</string>
+    <string name="u7">Redemption code</string>
+    <string name="u8">Redemption Failure</string>
+    <string name="u9">Exchange failed, please check network connection</string>
+    <string name="u_">Redemption successful</string>
+    <string name="ua">You can release EPB by shifting gear or pressing the accelerator</string>
+    <string name="ub">Restart Di Style</string>
+    <string name="uc">Restore</string>
+    <string name="ud">Restore built-in dashcam</string>
+    <string name="ue">Restore Default Settings</string>
+    <string name="uf">Restore DiStyle default settings</string>
+    <string name="ug">Are you sure you want to restore DiStyle default settings?</string>
+    <string name="uh">Restore XiaoDi</string>
+    <string name="ui">Return to desktop and tap settings again</string>
+    <string name="uj">Rhythm Settings</string>
+    <string name="uk">Right Perspective</string>
+    <string name="ul">Right Rotation</string>
+    <string name="um">Running</string>
+    <string name="un">Save</string>
+    <string name="uo">Operation successful. Please restart the wallpaper</string>
+    <string name="up">Operation successful</string>
+    <string name="uq">It is monitored that your startup APP task failed to start normally. Is it executed again?</string>
+    <string name="uv">Seat Memory 1</string>
+    <string name="uw">Seat Memory 2</string>
+    <string name="ux">Select desktop shortcuts</string>
+    <string name="uy">Too many selected. You can select up to 10 items</string>
+    <string name="uz">Too many selected. You can select up to 4 items</string>
+    <string name="v0">DiStyle launcher keep-alive service to prevent it from being killed by the system</string>
+    <string name="v1">Voice broadcast service</string>
+    <string name="v2">set</string>
+    <string name="v3">Long press to set</string>
+    <string name="v4">Set Current Layout</string>
+    <string name="v5">Long press to set</string>
+    <string name="v6">Long press to set</string>
+    <string name="v7">Set Desktop Music Lyrics Window Size</string>
+    <string name="v8">Set DiStyle Language</string>
+    <string name="v9">Set Floating Map Window Position on Screen: Horizontal x Vertical (calculated from top-left corner)</string>
+    <string name="v_">Set Floating Map Window Size: Width x Height</string>
+    <string name="va">Set perspective range (0-31), default 2/3</string>
+    <string name="vb">Set linkage window size: W x H (default 500x250)</string>
+    <string name="vc">Set Time</string>
+    <string name="vd" formatted="false">"Set turn signal linkage view angle for left and right turn signals, value range (0~31), default left/right angle is %s, %s for reference)
+ Second parameter is rotation angle, default left(%s) right(%s)"</string>
+    <string name="ve" formatted="false">Set Turn Signal Linkage Window Size: Width x Height (default %s x %s for reference)</string>
+    <string name="vf">Settings</string>
+    <string name="vg">Common Settings</string>
+    <string name="vh">Share code:</string>
+    <string name="vi">Only saved automation tasks can be shared</string>
+    <string name="vj">com.autonavi.plus.showmap</string>
+    <string name="vk">Show navigation bar</string>
+    <string name="vl">Show status bar</string>
+    <string name="vm">Play shutdown sound</string>
+    <string name="vn">Play custom sound when engine off (ignore if not working)</string>
+    <string name="vo">On Vehicle Shutdown</string>
+    <string name="vr">Large</string>
+    <string name="vs">Standard</string>
+    <string name="vt">Smart</string>
+    <string name="vu">Span Count</string>
+    <string name="vv">Start Color</string>
+    <string name="vw">Launch App on Startup</string>
+    <string name="vx">Set startup app delay</string>
+    <string name="vy">Current startup app delay</string>
+    <string name="vz">Enable startup app</string>
+    <string name="w0">Select startup app</string>
+    <string name="w1">App settings</string>
+    <string name="w2">Detect System Startup Mode</string>
+    <string name="w3">Select System Startup Mode</string>
+    <string name="w4">Restore Music on Startup</string>
+    <string name="w5">Set music restore delay</string>
+    <string name="w6">Adjust delay based on device performance</string>
+    <string name="w7">Works only if music app was running in background before shutdown. Disable if not working</string>
+    <string name="w8">Launch system launcher first, then return to DiStyle launcher</string>
+    <string name="w9">Return to launcher delay</string>
+    <string name="w_">Delay before returning to launcher (0 = no return)</string>
+    <string name="wa">Vehicle Startup</string>
+    <string name="wb">On Vehicle Startup</string>
+    <string name="wc">Electricity progress - background color</string>
+    <string name="wd">Electricity progress - below 20%</string>
+    <string name="we">Electricity progress - 20% and above</string>
+    <string name="wf">Fuel progress - background color</string>
+    <string name="wg">Fuel progress - below 20%</string>
+    <string name="wh">Fuel progress - 20% and above</string>
+    <string name="wj">This option already exists in status bar</string>
+    <string name="wk">Dark Mode - External Color</string>
+    <string name="wl">Solid Background - Dark Mode - Home Color</string>
+    <string name="wm">Light Mode - External Color</string>
+    <string name="wn">Solid Background - Light Mode - Home Color</string>
+    <string name="wo">Status bar transparency level</string>
+    <string name="wp">Status data exception</string>
+    <string name="wq">Disabled</string>
+    <string name="wr">Enabled</string>
+    <string name="ws">Invalid status. Operation failed</string>
+    <string name="wt">Locked</string>
+    <string name="wu">Off</string>
+    <string name="wv">On</string>
+    <string name="ww">Unlocked</string>
+    <string name="wx">"Steering Wheel Key Binding Instructions:
+Due to differences in vehicle models or system versions, the supported functions of each steering wheel key may vary. Please be aware. After editing the task for a single click/double click/long press of a steering wheel key, you need to manually click the save button in the bottom right corner to save the data.
+Priority Instructions:
+If the mute key for play/pause, voice key for AC control, or 360 view switching is enabled, the steering wheel control has the highest priority.
+Key Takeover Instructions:
+If takeover is enabled, the original steering wheel events will no longer be triggered.
+For example: with takeover enabled, if the next track key is set to open Amap, pressing the next track key will open Amap and will NOT trigger the original car system track switching function.
+With takeover disabled, if the next track key is set to open Amap, pressing the next track key will open Amap AND will also trigger the original car system track switching function.
+
+"</string>
+    <string name="wy">Stop</string>
+    <string name="wz">Success</string>
+    <string name="x1">Disable XiaoDi</string>
+    <string name="x2">Floating ball</string>
+    <string name="x3">Sync failed</string>
+    <string name="x4">Sync failed. Please check network connection</string>
+    <string name="x5">Syncing</string>
+    <string name="x6">Please sync vehicle info first</string>
+    <string name="x7">Sync Settings to Cloud</string>
+    <string name="x8">Sync Settings Locally</string>
+    <string name="x9">Sync successful</string>
+    <string name="x_">Sync Vehicle Data</string>
+    <string name="xa">Syncing vehicle info, please wait</string>
+    <string name="xb">persist.sys.cloud.last_vin</string>
+    <string name="xc">sys.vin</string>
+    <string name="xd">%s Automation task retrieved successfully</string>
+    <string name="xe">Test version does not support disabling logs</string>
+    <string name="xf">Text Size</string>
+    <string name="xg">Dark</string>
+    <string name="xh">DiStyle auto</string>
+    <string name="xi">Follow car lights</string>
+    <string name="xj">Follow system</string>
+    <string name="xk">Light</string>
+    <string name="xl">Minimum timeout is 5 seconds</string>
+    <string name="xm">Set accessibility mode 1 detection delay</string>
+    <string name="xn">PiP startup delay (%s s)</string>
+    <string name="xo">Return to home delay (%s s)</string>
+    <string name="xp">Set delay to return home</string>
+    <string name="xq">Frame rate (1~60), current: %s fps</string>
+    <string name="xr">Set frame rate</string>
+    <string name="xs">Landscape layout</string>
+    <string name="xt">PiP Plus landscape layout</string>
+    <string name="xu">Portrait layout</string>
+    <string name="xv">PiP Plus portrait layout</string>
+    <string name="xw">Linkage settings</string>
+    <string name="xx">Speed ≤ %s km/h triggers linkage</string>
+    <string name="xy">Set maximum speed for linkage</string>
+    <string name="xz">Speed ≥ %s km/h triggers linkage</string>
+    <string name="y0">Set minimum speed for linkage</string>
+    <string name="y1">Timeout (0 = disabled), current: %s s</string>
+    <string name="y2">Landscape lyrics window size</string>
+    <string name="y3">Portrait lyrics window size</string>
+    <string name="y4">Landscape floating map size</string>
+    <string name="y5">Portrait floating map size</string>
+    <string name="y6">Set music restore delay</string>
+    <string name="y7">Landscape floating music size</string>
+    <string name="y8">Portrait floating music size</string>
+    <string name="y9">Set PiP startup delay</string>
+    <string name="y_">Left ratio (%s%%)</string>
+    <string name="ya">Set double PiP left ratio</string>
+    <string name="yb">Left ratio (%s%%)</string>
+    <string name="yc">Set PiP Plus left ratio</string>
+    <string name="yd" formatted="false">Landscape quick layout (%s x %s)</string>
+    <string name="ye" formatted="false">PiP Plus landscape (%s x %s)</string>
+    <string name="yf" formatted="false">Portrait quick layout (%s x %s)</string>
+    <string name="yg" formatted="false">PiP Plus portrait (%s x %s)</string>
+    <string name="yh">Set minimum radar trigger distance</string>
+    <string name="yi">Min radar broadcast threshold: %s</string>
+    <string name="yj">Music restore delay (%s s)</string>
+    <string name="yk">Current startup app (%s)</string>
+    <string name="yl">Startup app delay (%s s)</string>
+    <string name="ym">Set startup app delay</string>
+    <string name="yn">Set timeout duration</string>
+    <string name="yo">Set video wallpaper interval</string>
+    <string name="yp">Video wallpaper interval (%s s) [0 to disable]</string>
+    <string name="yq">Set wallpaper switch interval</string>
+    <string name="yr">Image wallpaper interval (%s s) [0 to disable]</string>
+    <string name="ys">"Is it fun to modify other people's software?"</string>
+    <string name="yt">Automation</string>
+    <string name="yu">Control center</string>
+    <string name="yv">Custom steering buttons</string>
+    <string name="yw">Desktop mode</string>
+    <string name="yx">Desktop time</string>
+    <string name="yy">Desktop UI</string>
+    <string name="yz">Floating map</string>
+    <string name="z0">Floating music</string>
+    <string name="z1">Desktop music</string>
+    <string name="z2">Navigation bar</string>
+    <string name="z3">Others</string>
+    <string name="z4">Side gestures</string>
+    <string name="z5">Smart reminders</string>
+    <string name="z6">Status bar</string>
+    <string name="z7">Steering controls</string>
+    <string name="z8">Steering linkage</string>
+    <string name="z9">Light/Dark mode</string>
+    <string name="z_">Default wallpaper</string>
+    <string name="za">Wallpaper mode</string>
+    <string name="zb">Scrolling wallpaper</string>
+    <string name="zc">Video wallpaper</string>
+    <string name="zd">Please enable overlay permission</string>
+    <string name="ze">Switched to driver seat heating</string>
+    <string name="zf">Switched to driver seat ventilation</string>
+    <string name="zg">Minimum setting is 3 seconds</string>
+    <string name="zh">After enabling, long press the navigation bar settings button to open DiStyle settings</string>
+    <string name="zi">Please grant ADB permission first</string>
+    <string name="zj">Invalid parameter: horizontal offset cannot be empty</string>
+    <string name="zk">Invalid parameter: vertical offset cannot be empty</string>
+    <string name="zl">Switched to passenger seat heating</string>
+    <string name="zm">Switched to passenger seat ventilation</string>
+    <string name="zn">Default launcher cleared successfully</string>
+    <string name="zo">DiStyle set as default launcher successfully (select “Always” if prompted)</string>
+    <string name="zp">Failed to reload theme %s</string>
+    <string name="zq">Theme %s reloaded successfully</string>
+    <string name="zr">Default theme restored</string>
+    <string name="zs">Failed to enable traffic light detection. Please try again</string>
+    <string name="zt">Pinned Apps</string>
+    <string name="zu">Top control switches</string>
+    <string name="zv">Top controls settings</string>
+    <string name="zw">Top Up</string>
+    <string name="zx">Please go to the About page to check VIP info. If not refreshed, click the Sync Vehicle Info button.</string>
+    <string name="zy">I have completed payment</string>
+    <string name="zz" formatted="false">Remaining time: %02d:%02d</string>
+    <string name="a00">If you encounter any recharge issues, please add WeChat: wxid_73afpxqm46f022</string>
+    <string name="a01">You are already a permanent member and cannot purchase again.</string>
+    <string name="a02">QR code expired</string>
+    <string name="a03">QR code expired, please regenerate.</string>
+    <string name="a04">"Please scan with WeChat or Alipay
+Click the QR code to refresh"</string>
+    <string name="a05">Regenerate QR Code</string>
+    <string name="a06">Please use Alipay or WeChat to scan the code for payment.</string>
+    <string name="a07">Please select a package</string>
+    <string name="a08">Traffic Light Scale</string>
+    <string name="a09">Adjust traffic light floating window size, support 0.5x~2.0x</string>
+    <string name="a0_">Traffic light perception</string>
+    <string name="a0a">Please check surroundings before opening the trunk</string>
+    <string name="a0b">Tutorial</string>
+    <string name="a0c">View</string>
+    <string name="a0d">Hide all</string>
+    <string name="a0e">Hide navigation bar</string>
+    <string name="a0f">Hide status bar</string>
+    <string name="a0g">Uninstall</string>
+    <string name="a0h">Unnamed shortcut</string>
+    <string name="a0i">%s</string>
+    <string name="a0j">Unnamed Variable-%s</string>
+    <string name="a0k">This app is not supported yet</string>
+    <string name="a0n">ro.vehicle.type</string>
+    <string name="a0o">Vent Level 1</string>
+    <string name="a0p">Vent Level 2</string>
+    <string name="a0q">Version: %s</string>
+    <string name="a0r">Operation failed. The video wallpaper is invalid. Put light-theme videos in DiStyleRes/VideoWallpaper and dark-theme videos in DiStyleRes/VideoWallpaperDark, grant storage permission, and set the wallpaper again.</string>
+    <string name="a0s">It is detected that you are currently using the video wallpaper mode and the navigation bar overlap switch is turned on. If the two are used together again, performance problems will occur. It is recommended not to turn them on at the same time.</string>
+    <string name="a0t">Please confirm compatibility with your vehicle before enabling VIP</string>
+    <string name="a0u">Your VIP expires on %s</string>
+    <string name="a0v">VIP not activated. Tap the Xianyu page below to contact the author</string>
+    <string name="a0w">You are a permanent VIP user</string>
+    <string name="a0x">This feature requires VIP. Contact the developer via Xianyu to activate</string>
+    <string name="a0y">Wallpaper</string>
+    <string name="a0z">Default wallpaper</string>
+    <string name="a10">Wallpaper Extension</string>
+    <string name="a11">Online Wallpapers</string>
+    <string name="a12">Scrolling wallpaper</string>
+    <string name="a13">You can select up to 40 wallpapers</string>
+    <string name="a14">Set wallpaper files for different modes</string>
+    <string name="a15">Set Wallpaper</string>
+    <string name="a16">Video wallpaper</string>
+    <string name="a17">Width</string>
+    <string name="a18">Driver Window</string>
+    <string name="a19">Passenger Window</string>
+    <string name="a1_">Rear Left Window</string>
+    <string name="a1a">Rear Right Window</string>
+</resources>

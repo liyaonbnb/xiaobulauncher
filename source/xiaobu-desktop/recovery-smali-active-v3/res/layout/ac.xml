@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/r0" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.jaredrummler.android.colorpicker.ColorPickerView android:id="@id/gn" android:padding="16.0dp" style="@style/zr" />
+        <LinearLayout android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.jaredrummler.android.colorpicker.ColorPanelView android:id="@id/gl" android:layout_width="@dimen/c1" android:layout_height="@dimen/c0" app:jl="a0g" />
+            <ImageView android:layout_gravity="center_vertical" android:id="@id/gi" android:paddingLeft="4.0dp" android:paddingRight="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/dm" />
+            <com.jaredrummler.android.colorpicker.ColorPanelView android:id="@id/gk" android:layout_width="@dimen/c1" android:layout_height="@dimen/c0" app:jl="a0g" />
+            <Space android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+            <LinearLayout android:gravity="right" android:orientation="horizontal" android:focusableInTouchMode="true" android:descendantFocusability="beforeDescendants" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="16.0dp">
+                <TextView android:typeface="monospace" android:id="@id/a3w" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="#" />
+                <EditText android:typeface="monospace" android:id="@id/go" android:paddingLeft="10.0dp" android:paddingRight="10.0dp" android:focusable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:maxLength="8" android:digits="0123456789ABCDEFabcdef" android:inputType="textNoSuggestions" android:imeOptions="actionGo" android:paddingStart="5.0dp" android:layout_marginStart="5.0dp" android:paddingHorizontal="10.0dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

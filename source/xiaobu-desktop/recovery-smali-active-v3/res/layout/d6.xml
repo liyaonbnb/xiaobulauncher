@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:tag="layout/popup_wallpaper_layout_0" android:background="@drawable/e8" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/yb" android:visibility="visible" android:layout_width="0.0dp" android:layout_height="@dimen/jo" android:layout_marginLeft="@dimen/dm" android:layout_marginTop="@dimen/m4" android:layout_marginRight="@dimen/dm" android:layout_marginStart="11.0dp" android:layout_marginEnd="11.0dp" android:layout_marginHorizontal="@dimen/dm" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <EditText android:textSize="@dimen/a44" android:id="@id/io" android:background="@drawable/eh" android:layout_width="match_parent" android:layout_height="@dimen/l6" android:layout_marginLeft="@dimen/dm" android:layout_marginTop="@dimen/n4" android:layout_marginRight="@dimen/dm" android:hint="请输入关键词" android:paddingStart="@dimen/n4" android:layout_marginHorizontal="@dimen/dm" app:w7="w_" app:wq="w_" app:wt="@id/yb" />
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@id/zt" android:padding="@dimen/gm" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/lo" android:layout_marginBottom="@dimen/f4" app:w1="w_" app:w7="w_" app:wq="w_" app:wt="@id/io">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/y2" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

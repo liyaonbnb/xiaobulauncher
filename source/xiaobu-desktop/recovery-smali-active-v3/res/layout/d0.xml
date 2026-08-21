@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fp" android:tag="layout/popup_wallpaper_item_layout_0" android:padding="@dimen/lo" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.xiaobu.desktop.view.RoundedImageView android:id="@id/ll" android:layout_width="match_parent" android:layout_height="0.0dp" android:scaleType="centerCrop" app:w6="16:9" app:w7="w_" app:wq="w_" app:a5r="@dimen/gm" />
+    <CheckBox android:theme="@style/fw" android:id="@id/ef" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dl" android:button="@drawable/s5" android:layout_marginEnd="@dimen/dl" app:w7="w_" app:wu="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

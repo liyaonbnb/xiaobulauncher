@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ft" android:paddingTop="@dimen/lo" android:paddingBottom="@dimen/lo" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/lo" android:paddingEnd="@dimen/lo"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/s4" android:layout_width="wrap_content" android:layout_height="wrap_content" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/s6" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ImageView android:id="@id/oo" android:layout_width="@dimen/g0" android:layout_height="@dimen/g0" android:src="@drawable/uo" />
+            <TextView android:textSize="@dimen/a3p" android:textStyle="bold" android:id="@id/a6h" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="59" android:layout_marginStart="@dimen/m4" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/s5" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginStart="@dimen/m4">
+            <ImageView android:id="@id/om" android:layout_width="@dimen/g0" android:layout_height="@dimen/g0" android:src="@drawable/uo" />
+            <TextView android:textSize="@dimen/a3p" android:textStyle="bold" android:id="@id/a6g" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Wait" android:layout_marginStart="@dimen/m4" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:id="@id/no" android:background="@drawable/lg" android:visibility="invisible" android:layout_width="@dimen/fe" android:layout_height="@dimen/fe" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    <LinearLayout android:visibility="gone" android:layout_width="match_parent" android:layout_height="@dimen/g0" android:alpha="0.8" app:w1="w_">
+        <TextView android:textSize="@dimen/a44" android:gravity="center" android:id="@id/a5t" android:tag="binding_3" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="0 km/h" android:layout_weight="1.0" />
+        <TextView android:textSize="@dimen/a44" android:gravity="center" android:id="@id/a3e" android:tag="binding_4" android:layout_width="0.0dp" android:layout_height="match_parent" android:text="0 m" android:layout_weight="1.0" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

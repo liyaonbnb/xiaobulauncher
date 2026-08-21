@@ -1,0 +1,733 @@
+.class public final Lcom/xiaobu/desktop/adapter/V;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# instance fields
+.field public final a:Ljava/lang/String;
+    .annotation build LU8/l;
+    .end annotation
+.end field
+
+.field public final b:Ljava/lang/String;
+    .annotation build LU8/l;
+    .end annotation
+.end field
+
+.field public c:Ljava/lang/Boolean;
+    .annotation build LU8/m;
+    .end annotation
+.end field
+
+.field public final d:Ljava/util/List;
+    .annotation build LU8/m;
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Lcom/xiaobu/desktop/utils/linkage/LinkageTaskHelper$RuleDTO;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;)V
+    .locals 3
+    .param p1    # Ljava/lang/String;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+    .param p3    # Ljava/lang/Boolean;
+        .annotation build LU8/m;
+        .end annotation
+    .end param
+    .param p4    # Ljava/util/List;
+        .annotation build LU8/m;
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/Boolean;",
+            "Ljava/util/List<",
+            "Lcom/xiaobu/desktop/utils/linkage/LinkageTaskHelper$RuleDTO;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 1
+    const/4 v0, 0x5
+
+    .line 2
+    new-array v0, v0, [B
+
+    .line 3
+    .line 4
+    fill-array-data v0, :array_0
+
+    .line 5
+    .line 6
+    .line 7
+    const/16 v1, 0x8
+
+    .line 8
+    .line 9
+    new-array v2, v1, [B
+
+    .line 10
+    .line 11
+    fill-array-data v2, :array_1
+
+    .line 12
+    .line 13
+    .line 14
+    invoke-static {v0, v2}, Lcom/xiaobu/desktop/e;->a([B[B)Ljava/lang/String;
+
+    .line 15
+    .line 16
+    .line 17
+    move-result-object v0
+
+    .line 18
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/M;->p(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 19
+    .line 20
+    .line 21
+    const/16 v0, 0xa
+
+    .line 22
+    .line 23
+    new-array v0, v0, [B
+
+    .line 24
+    .line 25
+    fill-array-data v0, :array_2
+
+    .line 26
+    .line 27
+    .line 28
+    new-array v1, v1, [B
+
+    .line 29
+    .line 30
+    fill-array-data v1, :array_3
+
+    .line 31
+    .line 32
+    .line 33
+    invoke-static {v0, v1}, Lcom/xiaobu/desktop/e;->a([B[B)Ljava/lang/String;
+
+    .line 34
+    .line 35
+    .line 36
+    move-result-object v0
+
+    .line 37
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/M;->p(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 38
+    .line 39
+    .line 40
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 41
+    .line 42
+    .line 43
+    iput-object p1, p0, Lcom/xiaobu/desktop/adapter/V;->a:Ljava/lang/String;
+
+    .line 44
+    .line 45
+    iput-object p2, p0, Lcom/xiaobu/desktop/adapter/V;->b:Ljava/lang/String;
+
+    .line 46
+    .line 47
+    iput-object p3, p0, Lcom/xiaobu/desktop/adapter/V;->c:Ljava/lang/Boolean;
+
+    .line 48
+    .line 49
+    iput-object p4, p0, Lcom/xiaobu/desktop/adapter/V;->d:Ljava/util/List;
+
+    .line 50
+    .line 51
+    return-void
+
+    .line 52
+    nop
+
+    .line 53
+    :array_0
+    .array-data 1
+        0x21t
+        0x2bt
+        0x11t
+        0x2dt
+        0x30t
+    .end array-data
+
+    .line 54
+    .line 55
+    .line 56
+    .line 57
+    .line 58
+    .line 59
+    .line 60
+    nop
+
+    .line 61
+    :array_1
+    .array-data 1
+        -0x80t
+        0x5ct
+        0x48t
+        0x68t
+        0x57t
+        -0x23t
+        0x1dt
+        -0x5ft
+    .end array-data
+
+    .line 62
+    .line 63
+    .line 64
+    .line 65
+    .line 66
+    .line 67
+    .line 68
+    .line 69
+    :array_2
+    .array-data 1
+        0x32t
+        0x30t
+        0xat
+        0x34t
+        0x25t
+        0xbt
+        0x36t
+        0xat
+        0x7ft
+        0xct
+    .end array-data
+
+    .line 70
+    .line 71
+    .line 72
+    .line 73
+    .line 74
+    .line 75
+    .line 76
+    .line 77
+    .line 78
+    nop
+
+    .line 79
+    :array_3
+    .array-data 1
+        0x4t
+        0x72t
+        -0x77t
+        -0x8t
+        -0x77t
+        0x39t
+        -0x67t
+        -0x28t
+    .end array-data
+.end method
+
+.method public static synthetic f(Lcom/xiaobu/desktop/adapter/V;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;ILjava/lang/Object;)Lcom/xiaobu/desktop/adapter/V;
+    .locals 0
+
+    .line 1
+    and-int/lit8 p6, p5, 0x1
+
+    if-eqz p6, :cond_0
+
+    iget-object p1, p0, Lcom/xiaobu/desktop/adapter/V;->a:Ljava/lang/String;
+
+    :cond_0
+    and-int/lit8 p6, p5, 0x2
+
+    if-eqz p6, :cond_1
+
+    iget-object p2, p0, Lcom/xiaobu/desktop/adapter/V;->b:Ljava/lang/String;
+
+    :cond_1
+    and-int/lit8 p6, p5, 0x4
+
+    if-eqz p6, :cond_2
+
+    iget-object p3, p0, Lcom/xiaobu/desktop/adapter/V;->c:Ljava/lang/Boolean;
+
+    :cond_2
+    and-int/lit8 p5, p5, 0x8
+
+    if-eqz p5, :cond_3
+
+    iget-object p4, p0, Lcom/xiaobu/desktop/adapter/V;->d:Ljava/util/List;
+
+    :cond_3
+    invoke-virtual {p0, p1, p2, p3, p4}, Lcom/xiaobu/desktop/adapter/V;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;)Lcom/xiaobu/desktop/adapter/V;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public final a()Ljava/lang/String;
+    .locals 1
+    .annotation build LU8/l;
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/xiaobu/desktop/adapter/V;->a:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public final b()Ljava/lang/String;
+    .locals 1
+    .annotation build LU8/l;
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/xiaobu/desktop/adapter/V;->b:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public final c()Ljava/lang/Boolean;
+    .locals 1
+    .annotation build LU8/m;
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/xiaobu/desktop/adapter/V;->c:Ljava/lang/Boolean;
+
+    return-object v0
+.end method
+
+.method public final d()Ljava/util/List;
+    .locals 1
+    .annotation build LU8/m;
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Lcom/xiaobu/desktop/utils/linkage/LinkageTaskHelper$RuleDTO;",
+            ">;"
+        }
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/xiaobu/desktop/adapter/V;->d:Ljava/util/List;
+
+    return-object v0
+.end method
+
+.method public final e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;)Lcom/xiaobu/desktop/adapter/V;
+    .locals 4
+    .param p1    # Ljava/lang/String;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+    .param p2    # Ljava/lang/String;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+    .param p3    # Ljava/lang/Boolean;
+        .annotation build LU8/m;
+        .end annotation
+    .end param
+    .param p4    # Ljava/util/List;
+        .annotation build LU8/m;
+        .end annotation
+    .end param
+    .annotation build LU8/l;
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/Boolean;",
+            "Ljava/util/List<",
+            "Lcom/xiaobu/desktop/utils/linkage/LinkageTaskHelper$RuleDTO;",
+            ">;)",
+            "Lcom/xiaobu/desktop/adapter/V;"
+        }
+    .end annotation
+
+    .line 1
+    const/4 v0, 0x5
+
+    new-array v0, v0, [B
+
+    fill-array-data v0, :array_0
+
+    const/16 v1, 0xa
+
+    const/16 v2, 0x8
+
+    new-array v3, v2, [B
+
+    fill-array-data v3, :array_1
+
+    invoke-static {v0, v3}, Lcom/xiaobu/desktop/e;->a([B[B)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/M;->p(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-array v0, v1, [B
+
+    fill-array-data v0, :array_2
+
+    new-array v1, v2, [B
+
+    fill-array-data v1, :array_3
+
+    invoke-static {v0, v1}, Lcom/xiaobu/desktop/e;->a([B[B)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {p2, v0}, Lkotlin/jvm/internal/M;->p(Ljava/lang/Object;Ljava/lang/String;)V
+
+    new-instance v0, Lcom/xiaobu/desktop/adapter/V;
+
+    invoke-direct {v0, p1, p2, p3, p4}, Lcom/xiaobu/desktop/adapter/V;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/util/List;)V
+
+    return-object v0
+
+    nop
+
+    :array_0
+    .array-data 1
+        0x21t
+        0x2bt
+        0x11t
+        0x2dt
+        0x30t
+    .end array-data
+
+    nop
+
+    :array_1
+    .array-data 1
+        -0x3ct
+        -0x3dt
+        -0x2ft
+        -0x1at
+        0xat
+        0x7et
+        0x7at
+        -0x7et
+    .end array-data
+
+    :array_2
+    .array-data 1
+        0x32t
+        0x30t
+        0xat
+        0x34t
+        0x25t
+        0xbt
+        0x36t
+        0xat
+        0x7ft
+        0xct
+    .end array-data
+
+    nop
+
+    :array_3
+    .array-data 1
+        -0x70t
+        0x9t
+        -0xft
+        0x68t
+        0x25t
+        0x49t
+        0x61t
+        -0x6dt
+    .end array-data
+.end method
+
+.method public equals(Ljava/lang/Object;)Z
+    .locals 4
+    .param p1    # Ljava/lang/Object;
+        .annotation build LU8/m;
+        .end annotation
+    .end param
+
+    const/4 v0, 0x1
+
+    if-ne p0, p1, :cond_0
+
+    return v0
+
+    :cond_0
+    instance-of v1, p1, Lcom/xiaobu/desktop/adapter/V;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_1
+
+    return v2
+
+    :cond_1
+    check-cast p1, Lcom/xiaobu/desktop/adapter/V;
+
+    iget-object v1, p0, Lcom/xiaobu/desktop/adapter/V;->a:Ljava/lang/String;
+
+    iget-object v3, p1, Lcom/xiaobu/desktop/adapter/V;->a:Ljava/lang/String;
+
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/M;->g(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_2
+
+    return v2
+
+    :cond_2
+    iget-object v1, p0, Lcom/xiaobu/desktop/adapter/V;->b:Ljava/lang/String;
+
+    iget-object v3, p1, Lcom/xiaobu/desktop/adapter/V;->b:Ljava/lang/String;
+
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/M;->g(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_3
+
+    return v2
+
+    :cond_3
+    iget-object v1, p0, Lcom/xiaobu/desktop/adapter/V;->c:Ljava/lang/Boolean;
+
+    iget-object v3, p1, Lcom/xiaobu/desktop/adapter/V;->c:Ljava/lang/Boolean;
+
+    invoke-static {v1, v3}, Lkotlin/jvm/internal/M;->g(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_4
+
+    return v2
+
+    :cond_4
+    iget-object v1, p0, Lcom/xiaobu/desktop/adapter/V;->d:Ljava/util/List;
+
+    iget-object p1, p1, Lcom/xiaobu/desktop/adapter/V;->d:Ljava/util/List;
+
+    invoke-static {v1, p1}, Lkotlin/jvm/internal/M;->g(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_5
+
+    return v2
+
+    :cond_5
+    return v0
+.end method
+
+.method public final g()Ljava/util/List;
+    .locals 1
+    .annotation build LU8/m;
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Lcom/xiaobu/desktop/utils/linkage/LinkageTaskHelper$RuleDTO;",
+            ">;"
+        }
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/xiaobu/desktop/adapter/V;->d:Ljava/util/List;
+
+    .line 2
+    .line 3
+    return-object v0
+.end method
+
+.method public final h()Ljava/lang/String;
+    .locals 1
+    .annotation build LU8/l;
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/xiaobu/desktop/adapter/V;->b:Ljava/lang/String;
+
+    .line 2
+    .line 3
+    return-object v0
+.end method
+
+.method public hashCode()I
+    .locals 3
+
+    iget-object v0, p0, Lcom/xiaobu/desktop/adapter/V;->a:Ljava/lang/String;
+
+    invoke-virtual {v0}, Ljava/lang/String;->hashCode()I
+
+    move-result v0
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget-object v1, p0, Lcom/xiaobu/desktop/adapter/V;->b:Ljava/lang/String;
+
+    invoke-virtual {v1}, Ljava/lang/String;->hashCode()I
+
+    move-result v1
+
+    add-int/2addr v0, v1
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget-object v1, p0, Lcom/xiaobu/desktop/adapter/V;->c:Ljava/lang/Boolean;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_0
+
+    move v1, v2
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
+
+    move-result v1
+
+    :goto_0
+    add-int/2addr v0, v1
+
+    mul-int/lit8 v0, v0, 0x1f
+
+    iget-object v1, p0, Lcom/xiaobu/desktop/adapter/V;->d:Ljava/util/List;
+
+    if-nez v1, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    invoke-virtual {v1}, Ljava/lang/Object;->hashCode()I
+
+    move-result v2
+
+    :goto_1
+    add-int/2addr v0, v2
+
+    return v0
+.end method
+
+.method public final i()Ljava/lang/String;
+    .locals 1
+    .annotation build LU8/l;
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/xiaobu/desktop/adapter/V;->a:Ljava/lang/String;
+
+    .line 2
+    .line 3
+    return-object v0
+.end method
+
+.method public final j()Ljava/lang/Boolean;
+    .locals 1
+    .annotation build LU8/m;
+    .end annotation
+
+    .line 1
+    iget-object v0, p0, Lcom/xiaobu/desktop/adapter/V;->c:Ljava/lang/Boolean;
+
+    .line 2
+    .line 3
+    return-object v0
+.end method
+
+.method public final k(Ljava/lang/Boolean;)V
+    .locals 0
+    .param p1    # Ljava/lang/Boolean;
+        .annotation build LU8/m;
+        .end annotation
+    .end param
+
+    .line 1
+    iput-object p1, p0, Lcom/xiaobu/desktop/adapter/V;->c:Ljava/lang/Boolean;
+
+    .line 2
+    .line 3
+    return-void
+.end method
+
+.method public toString()Ljava/lang/String;
+    .locals 6
+    .annotation build LU8/l;
+    .end annotation
+
+    iget-object v0, p0, Lcom/xiaobu/desktop/adapter/V;->a:Ljava/lang/String;
+
+    iget-object v1, p0, Lcom/xiaobu/desktop/adapter/V;->b:Ljava/lang/String;
+
+    iget-object v2, p0, Lcom/xiaobu/desktop/adapter/V;->c:Ljava/lang/Boolean;
+
+    iget-object v3, p0, Lcom/xiaobu/desktop/adapter/V;->d:Ljava/util/List;
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "NodeEntity(title="
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", groupingId="
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", isOpen="
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, ", childNode="
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, ")"
+
+    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method

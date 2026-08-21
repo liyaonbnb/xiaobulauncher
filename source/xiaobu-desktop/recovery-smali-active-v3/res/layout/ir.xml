@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:tag="layout/popup_setup_item_6_layout_0" android:background="@drawable/eh" android:paddingLeft="@dimen/m4" android:paddingRight="@dimen/m4" android:layout_width="match_parent" android:layout_height="@dimen/jo" android:layout_margin="@dimen/gm" android:paddingHorizontal="@dimen/m4"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:textColor="@color/a7" android:gravity="center" android:id="@id/a8b" android:layout_width="wrap_content" android:layout_height="match_parent" app:w1="w_" app:wq="w_" app:wu="w_" />
+    <com.bitvale.switcher.SwitcherX android:id="@id/a13" android:background="@null" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/m4" app:w1="w_" app:w7="w_" app:wu="w_" app:a_n="@color/cw" app:a_o="@color/l_" app:a_p="@color/lb" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:background="@drawable/eh" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/mf" android:paddingEnd="@dimen/mf"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:w1="w_" app:wu="w_">
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a42" android:textColor="@color/a7" android:gravity="center" android:id="@id/a6d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:singleLine="true" app:wq="w_" app:wu="w_" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/y6" android:layout_width="match_parent" android:layout_height="@dimen/g0" android:layout_marginTop="@dimen/lo" android:layout_marginBottom="@dimen/gm" app:wq="w_" app:wt="@id/a6d" />
+        <ImageView android:id="@id/n2" android:padding="@dimen/gm" android:visibility="gone" android:layout_width="@dimen/ei" android:layout_height="@dimen/ei" android:src="@drawable/lm" app:w1="@id/a6d" app:wp="@id/a6d" app:wu="@id/a6d" />
+        <ImageView android:id="@id/oq" android:background="@drawable/lk" android:visibility="gone" android:layout_width="@dimen/dm" android:layout_height="@dimen/dm" android:layout_marginStart="@dimen/m4" app:w1="@id/a6d" app:wp="@id/n2" app:wu="@id/a6d" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

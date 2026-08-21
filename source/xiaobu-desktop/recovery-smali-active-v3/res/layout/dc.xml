@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ft" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:background="@drawable/sn" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginBottom="@dimen/dm" app:w1="w_" app:w7="w_" app:wf="0.8" app:wq="w_">
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3p" android:textStyle="bold" android:textColor="@color/a7" android:id="@id/a6a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm" android:text="@string/uj" app:w7="w_" app:wq="w_" app:wu="w_" />
+        <ScrollView android:id="@id/a0z" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginLeft="@dimen/f4" android:layout_marginTop="@dimen/dm" android:layout_marginRight="@dimen/f4" android:fillViewport="false" android:overScrollMode="ifContentScrolls" android:layout_marginHorizontal="@dimen/f4" app:w2="@id/rb" app:w7="w_" app:wq="w_" app:wt="@id/a6a">
+            <LinearLayout android:orientation="vertical" android:id="@id/r5" android:paddingBottom="@dimen/n4" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <com.xiaobu.desktop.view.ConfigSliderView android:id="@id/h1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/m4" app:jx="@string/c2" app:jy="1.0" app:jz="5.0" />
+                <com.xiaobu.desktop.view.ConfigSliderView android:id="@id/h0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm" app:jx="@string/c1" app:jy="1.0" app:jz="5.0" />
+                <com.xiaobu.desktop.view.ConfigSliderView android:id="@id/gz" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm" app:jx="@string/c0" app:jy="1.0" app:jz="30000.0" />
+                <com.xiaobu.desktop.view.ConfigSliderView android:id="@id/h2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm" app:jx="@string/e7" app:jy="1.0" app:jz="30000.0" />
+                <com.xiaobu.desktop.view.ConfigSliderView android:id="@id/hd" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm" app:jx="@string/vv" app:jy="1.0" app:jz="31.0" />
+                <com.xiaobu.desktop.view.ConfigSliderView android:id="@id/h5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm" app:jx="@string/gc" app:jy="1.0" app:jz="31.0" />
+                <com.xiaobu.desktop.view.ConfigSliderView android:id="@id/h4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm" app:jx="@string/e9" app:jy="1.0" app:jz="31.0" />
+                <com.xiaobu.desktop.view.ConfigSliderView android:id="@id/h3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm" app:jx="@string/e8" app:jy="1.0" app:jz="31.0" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm">
+                    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:textColor="@color/a7" android:gravity="center" android:id="@id/a3n" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gt" android:layout_marginEnd="@dimen/dm" />
+                    <FrameLayout android:layout_width="@dimen/mg" android:layout_height="@dimen/jo">
+                        <com.bitvale.switcher.SwitcherX android:layout_gravity="center" android:id="@id/a12" android:layout_width="wrap_content" android:layout_height="wrap_content" app:a_m="@dimen/ei" app:a_n="@color/cw" app:a_o="@color/l_" app:a_p="@color/lb" app:a_q="@dimen/if" />
+                    </FrameLayout>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dm">
+                    <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a44" android:textColor="@color/a7" android:gravity="center" android:id="@id/a36" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/e_" android:layout_marginEnd="@dimen/dm" />
+                    <FrameLayout android:layout_width="@dimen/mg" android:layout_height="@dimen/jo">
+                        <com.bitvale.switcher.SwitcherX android:layout_gravity="center" android:id="@id/a11" android:layout_width="wrap_content" android:layout_height="wrap_content" app:a_m="@dimen/ei" app:a_n="@color/cw" app:a_o="@color/l_" app:a_p="@color/lb" app:a_q="@dimen/if" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+        <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/rb" android:background="@drawable/sf" android:layout_width="match_parent" android:layout_height="@dimen/i5" android:layout_marginLeft="@dimen/m5" android:layout_marginTop="@dimen/dm" android:layout_marginRight="@dimen/m5" android:layout_marginHorizontal="@dimen/m5" app:w1="w_" app:w7="w_" app:wq="w_">
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a3n" android:textColor="@color/m9" android:gravity="center" android:id="@id/dv" android:layout_width="0.0dp" android:layout_height="49.0dp" android:text="@string/c8" android:layout_weight="1.0" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

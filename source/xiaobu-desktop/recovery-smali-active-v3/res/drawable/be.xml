@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset android:insetLeft="@dimen/a3" android:insetRight="@dimen/a3" android:insetTop="@dimen/a3" android:insetBottom="@dimen/a3"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <selector>
+        <item android:state_checked="false" android:state_pressed="false">
+            <layer-list>
+                <item android:drawable="@drawable/tj" />
+                <item android:drawable="@drawable/tc" />
+            </layer-list>
+        </item>
+        <item>
+            <layer-list>
+                <item android:drawable="@drawable/ti" />
+                <item android:drawable="@drawable/tc" />
+            </layer-list>
+        </item>
+    </selector>
+</inset>

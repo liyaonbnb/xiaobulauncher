@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/el" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fk" android:layout_width="match_parent" android:layout_height="match_parent" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_">
+        <ImageView android:id="@id/op" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/m4" android:layout_marginBottom="@dimen/m4" android:src="@drawable/u_" android:layout_marginVertical="@dimen/m4" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" app:x2="0.3" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:textStyle="bold" android:id="@id/a8c" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/lo" android:text="--" android:layout_marginStart="@dimen/n4" app:wq="w_" app:wu="w_" />
+        <include android:id="@id/lo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dk" app:w1="@id/a8c" app:wp="@id/a8c" layout="@layout/br" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:id="@id/a60" android:layout_width="wrap_content" android:layout_height="wrap_content" app:wq="@id/a8c" app:wt="@id/a8c" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:textStyle="bold" android:id="@id/a8d" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/n4" android:text="--" android:layout_marginStart="@dimen/n4" app:w1="w_" app:wq="w_" />
+        <include android:id="@id/lp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dk" app:w1="@id/a8d" app:wp="@id/a8d" layout="@layout/br" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:id="@id/a61" android:layout_width="wrap_content" android:layout_height="wrap_content" app:wq="@id/a8d" app:wt="@id/a8d" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:textStyle="bold" android:id="@id/a8e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/lo" android:text="--" android:layout_marginEnd="@dimen/fe" app:w7="w_" app:wu="w_" />
+        <include android:id="@id/lq" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dk" app:w1="@id/a8e" app:wp="@id/a8e" layout="@layout/br" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:id="@id/a62" android:layout_width="wrap_content" android:layout_height="wrap_content" app:wq="@id/a8e" app:wt="@id/a8e" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a43" android:textStyle="bold" android:id="@id/a8f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/n4" android:text="--" android:layout_marginEnd="@dimen/fe" app:w1="w_" app:w7="w_" />
+        <include android:id="@id/lr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/dk" app:w1="@id/a8f" app:wp="@id/a8f" layout="@layout/br" />
+        <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a41" android:id="@id/a63" android:layout_width="wrap_content" android:layout_height="wrap_content" app:wq="@id/a8f" app:wt="@id/a8f" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

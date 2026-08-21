@@ -1,0 +1,261 @@
+.class public abstract Lcom/google/common/collect/w1;
+.super Lcom/google/common/collect/n1;
+.source "SourceFile"
+
+
+# annotations
+.annotation runtime Lcom/google/common/collect/Y;
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<E:",
+        "Ljava/lang/Object;",
+        ">",
+        "Lcom/google/common/collect/n1<",
+        "TE;>;"
+    }
+.end annotation
+
+.annotation build Le5/c;
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Lcom/google/common/collect/n1;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public static builder()Lcom/google/common/collect/v1$a;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Ljava/lang/Object;",
+            ">()",
+            "Lcom/google/common/collect/v1$a<",
+            "TE;>;"
+        }
+    .end annotation
+
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .annotation build Lo5/e;
+        value = "Use naturalOrder."
+    .end annotation
+
+    .line 1
+    new-instance v0, Ljava/lang/UnsupportedOperationException;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    throw v0
+.end method
+
+.method public static copyOf([Ljava/lang/Object;)Lcom/google/common/collect/v1;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Ljava/lang/Object;",
+            ">([TE;)",
+            "Lcom/google/common/collect/v1<",
+            "TE;>;"
+        }
+    .end annotation
+
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .annotation build Lo5/e;
+        value = "Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)"
+    .end annotation
+
+    .line 1
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    .line 2
+    .line 3
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    throw p0
+.end method
+
+.method public static of(Ljava/lang/Object;)Lcom/google/common/collect/v1;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Ljava/lang/Object;",
+            ">(TE;)",
+            "Lcom/google/common/collect/v1<",
+            "TE;>;"
+        }
+    .end annotation
+
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .annotation build Lo5/e;
+        value = "Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)"
+    .end annotation
+
+    .line 1
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p0
+.end method
+
+.method public static of(Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/v1;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Ljava/lang/Object;",
+            ">(TE;TE;)",
+            "Lcom/google/common/collect/v1<",
+            "TE;>;"
+        }
+    .end annotation
+
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .annotation build Lo5/e;
+        value = "Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)"
+    .end annotation
+
+    .line 2
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p0
+.end method
+
+.method public static of(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/v1;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Ljava/lang/Object;",
+            ">(TE;TE;TE;)",
+            "Lcom/google/common/collect/v1<",
+            "TE;>;"
+        }
+    .end annotation
+
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .annotation build Lo5/e;
+        value = "Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)"
+    .end annotation
+
+    .line 3
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p0
+.end method
+
+.method public static of(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/v1;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Ljava/lang/Object;",
+            ">(TE;TE;TE;TE;)",
+            "Lcom/google/common/collect/v1<",
+            "TE;>;"
+        }
+    .end annotation
+
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .annotation build Lo5/e;
+        value = "Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)"
+    .end annotation
+
+    .line 4
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p0
+.end method
+
+.method public static of(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Lcom/google/common/collect/v1;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Ljava/lang/Object;",
+            ">(TE;TE;TE;TE;TE;)",
+            "Lcom/google/common/collect/v1<",
+            "TE;>;"
+        }
+    .end annotation
+
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .annotation build Lo5/e;
+        value = "Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)"
+    .end annotation
+
+    .line 5
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p0
+.end method
+
+.method public static varargs of(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/Object;)Lcom/google/common/collect/v1;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<E:",
+            "Ljava/lang/Object;",
+            ">(TE;TE;TE;TE;TE;TE;[TE;)",
+            "Lcom/google/common/collect/v1<",
+            "TE;>;"
+        }
+    .end annotation
+
+    .annotation runtime Ljava/lang/Deprecated;
+    .end annotation
+
+    .annotation build Lo5/e;
+        value = "Elements must be Comparable. (Or, pass a Comparator to orderedBy or copyOf.)"
+    .end annotation
+
+    .line 6
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p0
+.end method

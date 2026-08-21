@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@android:color/transparent" android:paddingTop="@dimen/gm" android:paddingBottom="@dimen/gm" android:clipChildren="true" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="@dimen/jn" android:paddingEnd="@dimen/jn"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/qg" android:background="@drawable/ov" android:layout_width="0.0dp" android:layout_height="0.0dp" app:w2="@id/a2a" app:w6="1:1.2" app:wf="0.8" app:wq="w_" app:wu="w_">
+        <ImageView android:id="@id/pv" android:paddingLeft="@dimen/jn" android:paddingRight="@dimen/jn" android:paddingBottom="@dimen/mf" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@mipmap/w" android:scaleType="centerInside" android:paddingHorizontal="@dimen/jn" app:adg="#ffffff" />
+        <TextView android:textSize="@dimen/a41" android:textStyle="bold" android:textColor="#ffffff" android:ellipsize="end" android:gravity="center" android:layout_gravity="bottom" android:id="@id/a79" android:paddingLeft="@dimen/dl" android:paddingRight="@dimen/dl" android:paddingBottom="@dimen/dl" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:paddingHorizontal="@dimen/dl" />
+    </FrameLayout>
+    <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:id="@id/q_" android:clipChildren="true" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="@dimen/gm" android:layout_marginStart="@dimen/jn" app:w8="@id/qh" app:wp="@id/qg" app:wu="w_">
+        <TextView android:textSize="@dimen/a3u" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/a72" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" />
+        <TextView android:textSize="@dimen/a43" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/a74" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:layout_marginStart="3.0dp" />
+        <TextView android:textSize="@dimen/a43" android:textColor="#ccffffff" android:id="@id/a6r" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:layout_marginStart="3.0dp" />
+    </LinearLayout>
+    <FrameLayout android:id="@id/qh" android:clipChildren="true" android:clipToPadding="true" android:layout_width="0.0dp" android:layout_height="0.0dp" app:w7="w_" app:wf="0.34" app:wu="w_" app:x2="0.26">
+        <com.xiaobu.desktop.view.TrafficLightView android:id="@id/a2f" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <com.xiaobu.desktop.view.CameraWarningView android:id="@id/e1" android:background="@drawable/p4" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </FrameLayout>
+    <TextView android:textSize="@dimen/a43" android:textStyle="bold" android:textColor="#ffffff" android:ellipsize="end" android:id="@id/a7y" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:layout_marginEnd="4.0dp" app:w2="@id/a2a" app:w8="@id/qb" app:wq="@id/q_" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/qb" android:layout_width="wrap_content" android:layout_height="wrap_content" app:w1="@id/a7y" app:w7="w_">
+        <ImageView android:id="@id/pl" android:layout_width="@dimen/f4" android:layout_height="@dimen/f4" android:src="@drawable/pb" android:scaleType="centerInside" android:rotation="90.0" />
+        <TextView android:textSize="@dimen/a44" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/a7i" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+    </LinearLayout>
+    <com.xiaobu.desktop.view.TmcProgressBar android:id="@id/a2a" android:layout_width="0.0dp" android:layout_height="wrap_content" app:w1="w_" app:w7="w_" app:wq="w_" />
+</androidx.constraintlayout.widget.ConstraintLayout>

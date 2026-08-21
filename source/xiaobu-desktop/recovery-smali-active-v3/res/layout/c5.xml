@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/ft" android:background="@color/m8" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fq" android:background="@drawable/sn" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginLeft="@dimen/mf" android:layout_marginTop="@dimen/gn" android:layout_marginRight="@dimen/mf" android:layout_marginBottom="@dimen/dm" android:layout_marginHorizontal="@dimen/mf" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_">
+        <FrameLayout android:id="@id/ju" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="@dimen/dm" app:w1="w_" app:w7="w_" app:wq="w_" app:wu="w_" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

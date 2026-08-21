@@ -1,0 +1,600 @@
+.class public final Lu6/B$a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lf3/b$c;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lu6/B;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "a"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lf3/b$c<",
+        "Lcom/xiaobu/desktop/data/custom_bar/CustomBarItem;",
+        "Lu6/B;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final a:I
+
+
+# direct methods
+.method public constructor <init>(I)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput p1, p0, Lu6/B$a;->a:I
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+
+# virtual methods
+.method public a(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
+    .locals 0
+    .param p1    # Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+
+    .line 1
+    invoke-super {p0, p1}, Lf3/b$c;->a(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public b(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
+    .locals 0
+    .param p1    # Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+
+    .line 1
+    invoke-super {p0, p1}, Lf3/b$c;->b(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public c(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
+    .locals 0
+    .param p1    # Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+
+    .line 1
+    invoke-super {p0, p1}, Lf3/b$c;->c(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public bridge synthetic d(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;ILjava/lang/Object;Ljava/util/List;)V
+    .locals 0
+
+    .line 1
+    check-cast p1, Lu6/B;
+
+    .line 2
+    .line 3
+    check-cast p3, Lcom/xiaobu/desktop/data/custom_bar/CustomBarItem;
+
+    .line 4
+    .line 5
+    invoke-virtual {p0, p1, p2, p3, p4}, Lu6/B$a;->k(Lu6/B;ILcom/xiaobu/desktop/data/custom_bar/CustomBarItem;Ljava/util/List;)V
+
+    .line 6
+    .line 7
+    .line 8
+    return-void
+.end method
+
+.method public e(I)Z
+    .locals 0
+
+    .line 1
+    invoke-super {p0, p1}, Lf3/b$c;->e(I)Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result p1
+
+    .line 5
+    return p1
+.end method
+
+.method public bridge synthetic f(Landroid/content/Context;Landroid/view/ViewGroup;I)Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
+    .locals 0
+
+    .line 1
+    invoke-virtual {p0, p1, p2, p3}, Lu6/B$a;->l(Landroid/content/Context;Landroid/view/ViewGroup;I)Lu6/B;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object p1
+
+    .line 5
+    return-object p1
+.end method
+
+.method public g(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)Z
+    .locals 0
+    .param p1    # Landroidx/recyclerview/widget/RecyclerView$ViewHolder;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+
+    .line 1
+    invoke-super {p0, p1}, Lf3/b$c;->g(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;)Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result p1
+
+    .line 5
+    return p1
+.end method
+
+.method public bridge synthetic h(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;ILjava/lang/Object;)V
+    .locals 0
+
+    .line 1
+    check-cast p1, Lu6/B;
+
+    .line 2
+    .line 3
+    check-cast p3, Lcom/xiaobu/desktop/data/custom_bar/CustomBarItem;
+
+    .line 4
+    .line 5
+    invoke-virtual {p0, p1, p2, p3}, Lu6/B$a;->j(Lu6/B;ILcom/xiaobu/desktop/data/custom_bar/CustomBarItem;)V
+
+    .line 6
+    .line 7
+    .line 8
+    return-void
+.end method
+
+.method public final i()I
+    .locals 1
+
+    .line 1
+    iget v0, p0, Lu6/B$a;->a:I
+
+    .line 2
+    .line 3
+    return v0
+.end method
+
+.method public j(Lu6/B;ILcom/xiaobu/desktop/data/custom_bar/CustomBarItem;)V
+    .locals 1
+    .param p1    # Lu6/B;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+    .param p3    # Lcom/xiaobu/desktop/data/custom_bar/CustomBarItem;
+        .annotation build LU8/m;
+        .end annotation
+    .end param
+
+    .line 1
+    const/4 p2, 0x6
+
+    .line 2
+    new-array p2, p2, [B
+
+    .line 3
+    .line 4
+    fill-array-data p2, :array_0
+
+    .line 5
+    .line 6
+    .line 7
+    const/16 v0, 0x8
+
+    .line 8
+    .line 9
+    new-array v0, v0, [B
+
+    .line 10
+    .line 11
+    fill-array-data v0, :array_1
+
+    .line 12
+    .line 13
+    .line 14
+    invoke-static {p2, v0}, Lcom/xiaobu/desktop/e;->a([B[B)Ljava/lang/String;
+
+    .line 15
+    .line 16
+    .line 17
+    move-result-object p2
+
+    .line 18
+    invoke-static {p1, p2}, Lkotlin/jvm/internal/M;->p(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 19
+    .line 20
+    .line 21
+    invoke-virtual {p1, p3}, Lcom/xiaobu/desktop/ui/floatview/bar/view_holder/i;->m(Lcom/xiaobu/desktop/data/custom_bar/CustomBarItem;)V
+
+    .line 22
+    .line 23
+    .line 24
+    return-void
+
+    .line 25
+    :array_0
+    .array-data 1
+        0x3dt
+        0x2dt
+        0x9t
+        0x25t
+        0x30t
+        0x10t
+    .end array-data
+
+    .line 26
+    .line 27
+    .line 28
+    .line 29
+    .line 30
+    .line 31
+    .line 32
+    nop
+
+    .line 33
+    :array_1
+    .array-data 1
+        0x5ft
+        -0x50t
+        0x37t
+        0x4at
+        0x6ft
+        0x3et
+        -0x47t
+        -0x29t
+    .end array-data
+.end method
+
+.method public k(Lu6/B;ILcom/xiaobu/desktop/data/custom_bar/CustomBarItem;Ljava/util/List;)V
+    .locals 0
+    .param p1    # Lu6/B;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+    .param p3    # Lcom/xiaobu/desktop/data/custom_bar/CustomBarItem;
+        .annotation build LU8/m;
+        .end annotation
+    .end param
+    .param p4    # Ljava/util/List;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lu6/B;",
+            "I",
+            "Lcom/xiaobu/desktop/data/custom_bar/CustomBarItem;",
+            "Ljava/util/List<",
+            "+",
+            "Ljava/lang/Object;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 1
+    invoke-super {p0, p1, p2, p3, p4}, Lf3/b$c;->d(Landroidx/recyclerview/widget/RecyclerView$ViewHolder;ILjava/lang/Object;Ljava/util/List;)V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public l(Landroid/content/Context;Landroid/view/ViewGroup;I)Lu6/B;
+    .locals 3
+    .param p1    # Landroid/content/Context;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+    .param p2    # Landroid/view/ViewGroup;
+        .annotation build LU8/l;
+        .end annotation
+    .end param
+    .annotation build LU8/l;
+    .end annotation
+
+    .line 1
+    const/4 p3, 0x7
+
+    .line 2
+    new-array p3, p3, [B
+
+    .line 3
+    .line 4
+    fill-array-data p3, :array_0
+
+    .line 5
+    .line 6
+    .line 7
+    const/4 v0, 0x6
+
+    .line 8
+    const/16 v1, 0x8
+
+    .line 9
+    .line 10
+    new-array v2, v1, [B
+
+    .line 11
+    .line 12
+    fill-array-data v2, :array_1
+
+    .line 13
+    .line 14
+    .line 15
+    invoke-static {p3, v2}, Lcom/xiaobu/desktop/e;->a([B[B)Ljava/lang/String;
+
+    .line 16
+    .line 17
+    .line 18
+    move-result-object p3
+
+    .line 19
+    invoke-static {p1, p3}, Lkotlin/jvm/internal/M;->p(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 20
+    .line 21
+    .line 22
+    new-array p3, v0, [B
+
+    .line 23
+    .line 24
+    fill-array-data p3, :array_2
+
+    .line 25
+    .line 26
+    .line 27
+    new-array v0, v1, [B
+
+    .line 28
+    .line 29
+    fill-array-data v0, :array_3
+
+    .line 30
+    .line 31
+    .line 32
+    invoke-static {p3, v0}, Lcom/xiaobu/desktop/e;->a([B[B)Ljava/lang/String;
+
+    .line 33
+    .line 34
+    .line 35
+    move-result-object p3
+
+    .line 36
+    invoke-static {p2, p3}, Lkotlin/jvm/internal/M;->p(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 37
+    .line 38
+    .line 39
+    new-instance p3, Lu6/B;
+
+    .line 40
+    .line 41
+    invoke-static {p1}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
+
+    .line 42
+    .line 43
+    .line 44
+    move-result-object p1
+
+    .line 45
+    const/4 v0, 0x0
+
+    .line 46
+    invoke-static {p1, p2, v0}, Lp6/E3;->e(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Z)Lp6/E3;
+
+    .line 47
+    .line 48
+    .line 49
+    move-result-object p1
+
+    .line 50
+    const/16 p2, 0xc
+
+    .line 51
+    .line 52
+    new-array p2, p2, [B
+
+    .line 53
+    .line 54
+    fill-array-data p2, :array_4
+
+    .line 55
+    .line 56
+    .line 57
+    new-array v0, v1, [B
+
+    .line 58
+    .line 59
+    fill-array-data v0, :array_5
+
+    .line 60
+    .line 61
+    .line 62
+    invoke-static {p2, v0}, Lcom/xiaobu/desktop/e;->a([B[B)Ljava/lang/String;
+
+    .line 63
+    .line 64
+    .line 65
+    move-result-object p2
+
+    .line 66
+    invoke-static {p1, p2}, Lkotlin/jvm/internal/M;->o(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 67
+    .line 68
+    .line 69
+    iget p2, p0, Lu6/B$a;->a:I
+
+    .line 70
+    .line 71
+    invoke-direct {p3, p1, p2}, Lu6/B;-><init>(Lp6/E3;I)V
+
+    .line 72
+    .line 73
+    .line 74
+    return-object p3
+
+    .line 75
+    :array_0
+    .array-data 1
+        0x36t
+        0x2dt
+        0xbt
+        0x35t
+        0x30t
+        0x1at
+        0x2ct
+    .end array-data
+
+    .line 76
+    .line 77
+    .line 78
+    .line 79
+    .line 80
+    .line 81
+    .line 82
+    .line 83
+    :array_1
+    .array-data 1
+        0x2at
+        0x28t
+        0x6t
+        -0x1at
+        -0x36t
+        0x4dt
+        -0x4dt
+        0x7dt
+    .end array-data
+
+    .line 84
+    .line 85
+    .line 86
+    .line 87
+    .line 88
+    .line 89
+    .line 90
+    .line 91
+    :array_2
+    .array-data 1
+        0x25t
+        0x23t
+        0x17t
+        0x24t
+        0x3bt
+        0x16t
+    .end array-data
+
+    .line 92
+    .line 93
+    .line 94
+    .line 95
+    .line 96
+    .line 97
+    .line 98
+    nop
+
+    .line 99
+    :array_3
+    .array-data 1
+        -0x20t
+        0x11t
+        -0x79t
+        0x13t
+        -0x6et
+        0x18t
+        0x40t
+        -0x22t
+    .end array-data
+
+    .line 100
+    .line 101
+    .line 102
+    .line 103
+    .line 104
+    .line 105
+    .line 106
+    .line 107
+    :array_4
+    .array-data 1
+        0x3ct
+        0x2ct
+        0x3t
+        0x2dt
+        0x34t
+        0x16t
+        0x3dt
+        0x45t
+        0x18t
+        0x46t
+        0x17t
+        0x43t
+    .end array-data
+
+    .line 108
+    .line 109
+    .line 110
+    .line 111
+    .line 112
+    .line 113
+    .line 114
+    .line 115
+    .line 116
+    .line 117
+    :array_5
+    .array-data 1
+        0x46t
+        0x46t
+        0x59t
+        0x36t
+        0x43t
+        -0x73t
+        0x1t
+        0x2ft
+    .end array-data
+.end method
