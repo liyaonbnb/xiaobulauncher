@@ -11,6 +11,9 @@ tasks.register("assembleRecoveredDex", Exec) {
     group = "build"
     description = "Rebuilds the recovered Smali tree into a signed APK."
     inputs.dir(file("recovery-smali-active-v3"))
+    inputs.files(
+            file("../../tools/arcfox_vehicle_bridge/src/com/deepalhome/launcher/XiaobuLicenseBridge.java"),
+            file("../../tools/arcfox_vehicle_bridge/src/com/deepalhome/launcher/XiaobuLicensePolicy.java"))
     inputs.file(recoveryScript)
     outputs.file(recoveredApk)
     commandLine "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", recoveryScript,

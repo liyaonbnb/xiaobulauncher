@@ -52,7 +52,16 @@
     .end annotation
 .end method
 
-.method public final native getB9l()Z
+.method public final getB9l()Z
+    .locals 1
+
+    const-string v0, "launcher.premium"
+
+    invoke-static {v0}, Lcom/deepalhome/launcher/XiaobuLicenseBridge;->isFeatureEnabled(Ljava/lang/String;)Z
+
+    move-result v0
+
+    return v0
 .end method
 
 .method public final native getFveSWWGNa()Ljava/lang/String;

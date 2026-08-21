@@ -177,7 +177,7 @@
     <string name="e0">设置下载</string>
     <string name="e1">确定上传到云端</string>
     <string name="e2">云端已有数据点击上传将覆盖云端设置数据</string>
-    <string name="e3">云同步功能需要VIP</string>
+    <string name="e3">云同步功能需要小布授权码</string>
     <string name="e4">请注意仪表显示会默认关闭桌面组件动画效果</string>
     <string name="e5">仪表显示</string>
     <string name="e6">颜色切换周期</string>
@@ -1468,8 +1468,8 @@ DiStyle自动、深色、浅色、跟随车灯模式默认会同步系统深浅�
     <string name="zt">置顶 APP</string>
     <string name="zu">顶部功能项开关</string>
     <string name="zv">顶部功能设置</string>
-    <string name="zw">充值</string>
-    <string name="zx">请前往关于页面查看VIP信息,如未刷新请点击同步车机信息按钮</string>
+    <string name="zw">授权码</string>
+    <string name="zx">请前往桌面设置查看授权状态</string>
     <string name="zy">我已完成充值</string>
     <string name="zz" formatted="false">支付剩余 %02d:%02d</string>
     <string name="a00">如您遇到充值问题可以添加微信:wxid_73afpxqm46f022</string>
@@ -1503,11 +1503,11 @@ DiStyle自动、深色、浅色、跟随车灯模式默认会同步系统深浅�
     <string name="a0q">版本信息:%s</string>
     <string name="a0r">操作失败，视频壁纸文件异常～请确保浅色视频位于 DiStyleRes/VideoWallpaper，深色视频位于 DiStyleRes/VideoWallpaperDark，授予桌面存储权限并重新设置壁纸</string>
     <string name="a0s">监测到您当前使用了视频壁纸模式并且修复导航栏重叠开关打开状态，这两个在一起使用会造成性能问题，建议不要同时开启,您可以前往设置>显示>桌面UI>找到修复导航栏重叠开关进行关闭</string>
-    <string name="a0t">请充分了解该功能在您车机上的兼容性后开通VIP服务</string>
-    <string name="a0u">您的VIP到期时间为%s</string>
-    <string name="a0v">VIP未开通点击设置->充值->扫码充值</string>
-    <string name="a0w">您是尊贵的永久VIP用户</string>
-    <string name="a0x">此功能需要VIP点击设置弹窗>充值->扫码支付开通</string>
+    <string name="a0t">请充分了解功能兼容性后使用授权码激活</string>
+    <string name="a0u">授权有效期至%s</string>
+    <string name="a0v">尚未激活授权码，请前往桌面设置完成激活</string>
+    <string name="a0w">小布桌面已授权</string>
+    <string name="a0x">此功能需要小布授权码，请在桌面设置中激活</string>
     <string name="a0y">壁纸</string>
     <string name="a0z">默认壁纸</string>
     <string name="a10">壁纸扩展</string>
@@ -1527,4 +1527,21 @@ DiStyle自动、深色、浅色、跟随车灯模式默认会同步系统深浅�
     <string name="a1d">Error, please try again</string>
     <string name="a1e">Loading, please wait later</string>
     <string name="a1f">No more data</string>
+    <string name="xiaobu_license_title">小布桌面授权</string>
+    <string name="xiaobu_license_hint">一机一码绑定；断网时仅在有限离线宽限期内保持高级功能</string>
+    <string name="xiaobu_license_status_initial">未激活</string>
+    <string name="xiaobu_license_activate">输入授权码</string>
+    <string name="about_version_format">当前版本：小布MAX %1$s</string>
+    <string name="about_maintainer_format">维护团队：%1$s</string>
+    <string name="about_maintainer_value">小布MAX 车机桌面适配组</string>
+    <string name="about_pm_format">车型适配：%1$s</string>
+    <string name="about_pm_value">北汽极狐 8155 车机</string>
+    <string name="about_special_thanks_format">特别鸣谢：%1$s</string>
+    <string name="about_special_thanks_value">原桌面项目及开源社区贡献者</string>
+    <string name="about_thanks_format">适配说明：%1$s</string>
+    <string name="about_thanks_value">面向北汽极狐 8155 车机定制适配</string>
+    <string name="about_support_format">技术支持：%1$s</string>
+    <string name="about_support_value">小布MAX 适配与维护团队</string>
+    <string name="about_compile_time_format">发布渠道：%1$s</string>
+    <string name="about_compile_time_placeholder">小布MAX 管理后台</string>
 </resources>

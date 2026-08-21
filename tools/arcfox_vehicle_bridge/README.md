@@ -30,8 +30,16 @@ $env:XIAOBU_PLATFORM_CERT = '<path-to-platform.x509.pem>'
 Vehicle write access requires the correct platform signature/system UID. A
 normal debug build must remain read-only when the permission preflight fails.
 
+## RuoYi authorization
+
+The bridge integrates the existing RuoYi-compatible license service. The
+recovered membership entry opens a one-code-per-head-unit activation dialog;
+the code is exchanged for an opaque device token, which is cached only in
+Android Keystore-backed storage. Premium checks are routed through
+`ConfigurationHelper.getB9l()` and validated with the `launcher.premium`
+feature code. The service URL is HTTPS-only.
+
 ## Core regression tests
 
 After `build.ps1`, compile and run the JDK-only policy tests in `tests/` against
 `build/classes`. These cover media identity/lyrics guards and P/D gear policy.
-

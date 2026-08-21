@@ -397,6 +397,11 @@
 .method public static final O(Lp6/q3;Lcom/xiaobu/desktop/ui/floatview/bar/view_holder/setting/l0;Landroid/view/View;)V
     .locals 6
 
+    # Xiaobu authorization replaces the legacy QR/payment toggle.
+    invoke-virtual {p1}, Lcom/xiaobu/desktop/ui/floatview/bar/view_holder/setting/l0;->K()V
+
+    return-void
+
     .line 1
     const/16 p2, 0xb
 
@@ -3256,6 +3261,26 @@
 .method public final K()V
     .locals 4
 
+    # Route the recovered VIP purchase action to the device-bound RuoYi code flow.
+    invoke-virtual {p0}, Lcom/xiaobu/desktop/ui/floatview/bar/view_holder/h;->g()Lc2/b;
+
+    move-result-object v0
+
+    check-cast v0, Lp6/q3;
+
+    if-eqz v0, :xiaobu_auth_done
+
+    iget-object v0, v0, Lp6/q3;->e:Landroid/widget/Button;
+
+    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/deepalhome/launcher/XiaobuLicenseBridge;->showActivationDialog(Landroid/content/Context;)V
+
+    :xiaobu_auth_done
+    return-void
+
     .line 1
     invoke-virtual {p0}, Lcom/xiaobu/desktop/ui/floatview/bar/view_holder/setting/l0;->J()Lcom/xiaobu/desktop/adapter/n2;
 
@@ -5217,7 +5242,19 @@
     .line 137
     .line 138
     :cond_0
-    invoke-direct {p0}, Lcom/xiaobu/desktop/ui/floatview/bar/view_holder/setting/l0;->T()V
+    invoke-virtual {p0}, Lcom/xiaobu/desktop/ui/floatview/bar/view_holder/h;->c()Lc2/b;
+
+    move-result-object v0
+
+    check-cast v0, Lp6/q3;
+
+    if-eqz v0, :cond_license_done
+
+    iget-object v0, v0, Lp6/q3;->a:Landroidx/constraintlayout/widget/ConstraintLayout;
+
+    invoke-static {v0}, Lcom/deepalhome/launcher/XiaobuLicenseBridge;->bindSettings(Landroid/view/View;)V
+
+    :cond_license_done
 
     .line 139
     .line 140

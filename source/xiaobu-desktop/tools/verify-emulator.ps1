@@ -54,6 +54,8 @@ if ([string]::IsNullOrWhiteSpace($processId)) {
 
 $log = Get-Content (Join-Path $out "logcat.txt") -Raw
 $crash = Get-Content (Join-Path $out "crash.txt") -Raw
+if ($null -eq $log) { $log = "" }
+if ($null -eq $crash) { $crash = "" }
 $fatal = [regex]::Matches($log, "FATAL EXCEPTION|VerifyError|Unknown color|Illegal application signature|signatureFromSVC|System\.exit")
 if ($crash.Trim().Length -gt 0 -or $fatal.Count -gt 0) {
     throw "Emulator verification found runtime errors; see $out"

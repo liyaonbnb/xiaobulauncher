@@ -45,11 +45,63 @@ if ($LASTEXITCODE -ne 0) { throw "javac failed: $LASTEXITCODE" }
 & $jar cf $classesJar -C $classesDir .
 if ($LASTEXITCODE -ne 0) { throw "jar failed: $LASTEXITCODE" }
 
-& $d8 --release --min-api 30 --output $dexDir $classesJar
+& $d8 --release --min-api 28 --output $dexDir $classesJar
 if ($LASTEXITCODE -ne 0) { throw "d8 failed: $LASTEXITCODE" }
 
 Copy-Item -LiteralPath (Join-Path $dexDir 'classes.dex') -Destination $outputDex -Force
-Copy-Item -LiteralPath $outputDex -Destination (Join-Path $ApktoolWorkDir 'classes2.dex') -Force
+
+# Never overwrite a baseline multidex payload. Reuse a previously injected
+# Xiaobu bridge dex when its class marker is present; otherwise allocate the
+# first dex index after every existing smali root and raw classesN.dex file.
+$bridgeDescriptor = 'Lcom/deepalhome/launcher/XiaobuLicenseBridge;'
+$rawDexFiles = @(Get-ChildItem -LiteralPath $ApktoolWorkDir -File -Filter 'classes*.dex')
+$existingBridgeDex = @($rawDexFiles | Where-Object {
+    try {
+        $bytes = [IO.File]::ReadAllBytes($_.FullName)
+        [Text.Encoding]::UTF8.GetString($bytes).Contains($bridgeDescriptor)
+    } catch {
+        $false
+    }
+})
+if ($existingBridgeDex.Count -gt 1) {
+    throw "Multiple existing Xiaobu bridge dex files found: $($existingBridgeDex.Name -join ', ')"
+}
+
+if ($existingBridgeDex.Count -eq 1) {
+    $bridgeTargetDex = $existingBridgeDex[0].FullName
+} else {
+    $usedDexIndexes = New-Object 'System.Collections.Generic.HashSet[int]'
+    foreach ($directory in @(Get-ChildItem -LiteralPath $ApktoolWorkDir -Directory -Filter 'smali*')) {
+        if ($directory.Name -eq 'smali') {
+            [void]$usedDexIndexes.Add(1)
+        } elseif ($directory.Name -match '^smali_classes(\d+)$') {
+            [void]$usedDexIndexes.Add([int]$Matches[1])
+        }
+    }
+    foreach ($dex in $rawDexFiles) {
+        if ($dex.Name -eq 'classes.dex') {
+            [void]$usedDexIndexes.Add(1)
+        } elseif ($dex.Name -match '^classes(\d+)\.dex$') {
+            [void]$usedDexIndexes.Add([int]$Matches[1])
+        }
+    }
+    $nextDexIndex = if ($usedDexIndexes.Count -eq 0) {
+        1
+    } else {
+        [int](($usedDexIndexes | Measure-Object -Maximum).Maximum) + 1
+    }
+    $bridgeDexName = if ($nextDexIndex -eq 1) {
+        'classes.dex'
+    } else {
+        'classes' + $nextDexIndex + '.dex'
+    }
+    $bridgeTargetDex = Join-Path $ApktoolWorkDir $bridgeDexName
+    if (Test-Path -LiteralPath $bridgeTargetDex) {
+        throw "Refusing to overwrite baseline dex: $bridgeTargetDex"
+    }
+}
+Copy-Item -LiteralPath $outputDex -Destination $bridgeTargetDex -Force
+Write-Host "Injected bridge dex without replacing baseline multidex: $bridgeTargetDex"
 
 $smaliTemplateRoot = Join-Path $root 'smali'
 if (Test-Path -LiteralPath $smaliTemplateRoot) {
@@ -259,6 +311,26 @@ if (Test-Path -LiteralPath $layoutSettingsLayout) {
         $xml = $xml.Insert($customNavMatch.Index, $amapCardSettingsRow + "`r`n")
     }
 
+    if (-not $xml.Contains('@+id/xiaobuLicenseCard') -and
+        -not $xml.Contains('@id/xiaobuLicenseCard')) {
+        $licenseCard = @'
+                <LinearLayout android:id="@+id/xiaobuLicenseCard" android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp">
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                        <TextView android:tag="xiaobu_theme_text" android:textSize="20.0sp" android:textColor="@color/text_light_night" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/xiaobu_license_title" />
+                        <TextView android:tag="xiaobu_theme_text" android:textSize="14.0sp" android:textColor="@color/text_light_night" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="@string/xiaobu_license_hint" />
+                        <TextView android:tag="xiaobu_theme_text" android:textSize="14.0sp" android:textColor="@color/text_light_night" android:id="@+id/xiaobuLicenseStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="@string/xiaobu_license_status_initial" />
+                    </LinearLayout>
+                    <Button android:id="@+id/xiaobuLicenseButton" android:text="@string/xiaobu_license_activate" android:layout_width="140.0dp" android:layout_height="48.0dp" />
+                </LinearLayout>
+'@
+        $customNavPattern = '(?ms)^[ \t]*<LinearLayout\b(?=[^>]*android:id="@\+?id/customNavigationBarContainer")[^>]*>'
+        $customNavMatch = [regex]::Match($xml, $customNavPattern)
+        if (-not $customNavMatch.Success) {
+            throw "License settings layout anchor not found: $layoutSettingsLayout"
+        }
+        $xml = $xml.Insert($customNavMatch.Index, $licenseCard + "`r`n")
+    }
+
     $themeTextResources = @(
         'park_gear_fullscreen_title',
         'park_gear_fullscreen_hint',
@@ -276,7 +348,10 @@ if (Test-Path -LiteralPath $layoutSettingsLayout) {
         'xiaobu_diagnostic_title',
         'xiaobu_diagnostic_hint',
         'amap_card_default_title',
-        'amap_card_default_hint'
+        'amap_card_default_hint',
+        'xiaobu_license_title',
+        'xiaobu_license_hint',
+        'xiaobu_license_status_initial'
     )
     foreach ($resourceName in $themeTextResources) {
         $textPattern = '(?s)<TextView\b(?=[^>]*android:text="@string/' +
@@ -315,6 +390,12 @@ if (Test-Path -LiteralPath $layoutSettingsLayout) {
     if (([regex]::Matches(
             $xml, 'android:id="@\+?id/steeringMappingEnabledSwitch"')).Count -ne 1) {
         throw "Steering mapping enabled switch layout patch failed: $layoutSettingsLayout"
+    }
+    if (([regex]::Matches(
+            $xml, 'android:id="@\+?id/xiaobuLicenseStatus"')).Count -ne 1 -or
+        ([regex]::Matches(
+            $xml, 'android:id="@\+?id/xiaobuLicenseButton"')).Count -ne 1) {
+        throw "License settings layout patch failed: $layoutSettingsLayout"
     }
 
     & $writeUtf8 $layoutSettingsLayout $xml
@@ -389,6 +470,38 @@ if (Test-Path -LiteralPath $stringsXml) {
 '@
         $xml = $xml.Replace('</resources>', $amapCardStrings + '</resources>')
     }
+    $licenseStrings = [ordered]@{
+        xiaobu_license_title = '小布桌面授权'
+        xiaobu_license_hint = '一机一码绑定；断网时仅在有限离线宽限期内保持高级功能'
+        xiaobu_license_status_initial = '未激活'
+        xiaobu_license_activate = '输入授权码'
+        e3 = '云同步功能需要小布授权码'
+        zx = '请前往桌面设置查看授权状态'
+        a0t = '请充分了解功能兼容性后使用授权码激活'
+        a0u = '授权有效期至%s'
+        a0v = '尚未激活授权码，请前往桌面设置完成激活'
+        a0w = '小布桌面已授权'
+        a0x = '此功能需要小布授权码，请在桌面设置中激活'
+    }
+    foreach ($entry in $licenseStrings.GetEnumerator()) {
+        $stringPattern = '(?s)<string\s+name="' +
+            [regex]::Escape($entry.Key) + '">.*?</string>'
+        $stringMatches = [regex]::Matches($xml, $stringPattern)
+        if ($stringMatches.Count -gt 1) {
+            throw "License string is duplicated ($($entry.Key)): $stringsXml"
+        }
+        $replacement = '<string name="' + $entry.Key + '">' +
+            $entry.Value + '</string>'
+        if ($stringMatches.Count -eq 1) {
+            $xml = $xml.Remove($stringMatches[0].Index, $stringMatches[0].Length)
+            $xml = $xml.Insert($stringMatches[0].Index, $replacement)
+        } else {
+            if (-not $xml.Contains('</resources>')) {
+                throw "String resource root not found: $stringsXml"
+            }
+            $xml = $xml.Replace('</resources>', '    ' + $replacement + "`r`n</resources>")
+        }
+    }
     $amapHintPattern = '(?s)(<string\s+name="amap_card_default_hint">).*?(</string>)'
     $amapHintMatches = [regex]::Matches($xml, $amapHintPattern)
     if ($amapHintMatches.Count -ne 1) {
@@ -406,7 +519,9 @@ if (Test-Path -LiteralPath $stringsXml) {
             'steering_mapping_volume_up', 'steering_mapping_learn',
             'steering_mapping_reset', 'xiaobu_diagnostic_title',
             'xiaobu_diagnostic_hint', 'xiaobu_diagnostic_export',
-            'amap_card_default_title', 'amap_card_default_hint')) {
+            'amap_card_default_title', 'amap_card_default_hint',
+            'xiaobu_license_title', 'xiaobu_license_hint',
+            'xiaobu_license_status_initial', 'xiaobu_license_activate')) {
         if (-not $xml.Contains('name="' + $name + '"')) {
             throw "Steering mapping string patch failed: $name"
         }
@@ -553,6 +668,7 @@ if (Test-Path -LiteralPath $layoutSettingsSmali) {
     $bindSteeringCall = 'invoke-static {p0}, Lcom/deepalhome/launcher/ArcfoxSteeringKeyMapper;->bindSettings(Landroid/view/View;)V'
     $bindDiagnosticsCall = 'invoke-static {p0}, Lcom/deepalhome/launcher/XiaobuDiagnosticExporter;->bindSettings(Landroid/view/View;)V'
     $bindAmapCardCall = 'invoke-static {p0}, Lcom/deepalhome/launcher/AmapCardSettings;->bindSettings(Landroid/view/View;)V'
+    $bindLicenseCall = 'invoke-static {p0}, Lcom/deepalhome/launcher/XiaobuLicenseBridge;->bindSettings(Landroid/view/View;)V'
     if (-not $smali.Contains($bindSettingsCall)) {
         $onInitPattern = '(?m)(^\.method public final onInit\(\)V\s*\r?\n^\s*\.locals 12\s*$)'
         if (-not [regex]::IsMatch($smali, $onInitPattern)) {
@@ -588,14 +704,25 @@ if (Test-Path -LiteralPath $layoutSettingsSmali) {
             $bindDiagnosticsCall,
             $bindDiagnosticsCall + "`r`n`r`n    " + $bindAmapCardCall)
     }
+    if (-not $smali.Contains($bindLicenseCall)) {
+        if (-not $smali.Contains($bindAmapCardCall)) {
+            throw "Amap card settings binding missing before license binding: $layoutSettingsSmali"
+        }
+        $smali = $smali.Replace(
+            $bindAmapCardCall,
+            $bindAmapCardCall + "`r`n`r`n    " + $bindLicenseCall)
+    }
     $bindSettingsCount = ([regex]::Matches($smali, [regex]::Escape($bindSettingsCall))).Count
     $bindSteeringCount = ([regex]::Matches($smali, [regex]::Escape($bindSteeringCall))).Count
     $bindDiagnosticsCount = ([regex]::Matches(
         $smali, [regex]::Escape($bindDiagnosticsCall))).Count
     $bindAmapCardCount = ([regex]::Matches(
         $smali, [regex]::Escape($bindAmapCardCall))).Count
+    $bindLicenseCount = ([regex]::Matches(
+        $smali, [regex]::Escape($bindLicenseCall))).Count
     if ($bindSettingsCount -ne 1 -or $bindSteeringCount -ne 1 -or
-        $bindDiagnosticsCount -ne 1 -or $bindAmapCardCount -ne 1) {
+        $bindDiagnosticsCount -ne 1 -or $bindAmapCardCount -ne 1 -or
+        $bindLicenseCount -ne 1) {
         throw "P/D-gear fullscreen settings binding patch failed: $layoutSettingsSmali"
     }
 
@@ -624,6 +751,163 @@ if (Test-Path -LiteralPath $layoutSettingsSmali) {
     & $writeUtf8 $layoutSettingsSmali $smali
     Write-Host "Patched P/D-gear settings binding and theme bridge: $layoutSettingsSmali"
 }
+
+# Route every original VIP feature gate through the device-bound Xiaobu
+# authorization cache. Keeping this at ConfigurationHelper.getB9l() covers
+# settings, cards, linkage, instrument overlays, and update/download gates
+# without changing the native setter or unrelated libdistyle entry points.
+$configurationHelpers = @(
+    Get-ChildItem -LiteralPath $ApktoolWorkDir -Directory -Filter 'smali*' |
+        ForEach-Object {
+            Join-Path $_.FullName 'com\lmy\desktop\utils\ConfigurationHelper.smali'
+        } | Where-Object { Test-Path -LiteralPath $_ }
+)
+if ($configurationHelpers.Count -ne 1) {
+    throw "ConfigurationHelper authorization gate is not unique: $($configurationHelpers.Count)"
+}
+$configurationHelper = $configurationHelpers[0]
+$smali = [IO.File]::ReadAllText($configurationHelper, $utf8NoBom)
+$nativeVipPattern = '(?ms)^\.method public final native getB9l\(\)Z\s*^\.end method'
+$licenseVipMethod = @'
+.method public final getB9l()Z
+    .locals 1
+
+    const-string v0, "launcher.premium"
+
+    invoke-static {v0}, Lcom/deepalhome/launcher/XiaobuLicenseBridge;->isFeatureEnabled(Ljava/lang/String;)Z
+
+    move-result v0
+
+    return v0
+.end method
+'@
+$licenseGateCall = 'Lcom/deepalhome/launcher/XiaobuLicenseBridge;->isFeatureEnabled(Ljava/lang/String;)Z'
+$legacyFeatureConstant = 'const-string v0, "vip"'
+if ($smali.Contains($licenseGateCall) -and $smali.Contains($legacyFeatureConstant)) {
+    $smali = $smali.Replace(
+        $legacyFeatureConstant,
+        'const-string v0, "launcher.premium"')
+}
+if (-not $smali.Contains($licenseGateCall)) {
+    if (([regex]::Matches($smali, $nativeVipPattern)).Count -ne 1) {
+        throw "Native VIP gate anchor is not unique: $configurationHelper"
+    }
+    $smali = [regex]::Replace(
+        $smali, $nativeVipPattern, $licenseVipMethod.TrimEnd(), 1)
+}
+if (([regex]::Matches($smali, [regex]::Escape($licenseGateCall))).Count -ne 1 -or
+    [regex]::IsMatch($smali, $nativeVipPattern)) {
+    throw "Xiaobu authorization gate patch failed: $configurationHelper"
+}
+& $writeUtf8 $configurationHelper $smali
+Write-Host "Routed original VIP gates through Xiaobu authorization: $configurationHelper"
+
+# Start cache loading and periodic feature checks from Application.onCreate.
+# The bridge catches every failure internally, so this call cannot make the
+# launcher startup depend on network, keystore, or backend availability.
+$xiaobuApps = @(
+    Get-ChildItem -LiteralPath $ApktoolWorkDir -Directory -Filter 'smali*' |
+        ForEach-Object {
+            Join-Path $_.FullName 'com\xiaobu\desktop\App.smali'
+        } | Where-Object { Test-Path -LiteralPath $_ }
+)
+if ($xiaobuApps.Count -ne 1) {
+    throw "Xiaobu Application class is not unique: $($xiaobuApps.Count)"
+}
+$xiaobuApp = $xiaobuApps[0]
+$smali = [IO.File]::ReadAllText($xiaobuApp, $utf8NoBom)
+$licenseInitializeCall = 'invoke-static {p0}, Lcom/deepalhome/launcher/XiaobuLicenseBridge;->initialize(Landroid/content/Context;)V'
+if (-not $smali.Contains($licenseInitializeCall)) {
+    $onCreateSuperPattern = '(?ms)(^\.method public onCreate\(\)V\s+.*?^\s*invoke-super \{p0\}, Landroid/app/Application;->onCreate\(\)V[ \t]*$)'
+    if (([regex]::Matches($smali, $onCreateSuperPattern)).Count -ne 1) {
+        throw "Application onCreate authorization anchor is not unique: $xiaobuApp"
+    }
+    $smali = [regex]::Replace(
+        $smali,
+        $onCreateSuperPattern,
+        '$1' + "`r`n`r`n    " + $licenseInitializeCall,
+        1)
+}
+if (([regex]::Matches(
+        $smali, [regex]::Escape($licenseInitializeCall))).Count -ne 1) {
+    throw "Xiaobu authorization initialization patch failed: $xiaobuApp"
+}
+& $writeUtf8 $xiaobuApp $smali
+Write-Host "Initialized Xiaobu authorization from Application.onCreate: $xiaobuApp"
+
+# Reuse the recovered membership page as the visible authorization-code entry.
+# Both its QR image and action button converge on K(); O() used to toggle the
+# legacy QR/payment state, so short-circuit both methods before that old flow.
+$topUpSettings = @(
+    Get-ChildItem -LiteralPath $ApktoolWorkDir -Directory -Filter 'smali*' |
+        ForEach-Object {
+            Join-Path $_.FullName 'com\xiaobu\desktop\ui\floatview\bar\view_holder\setting\l0.smali'
+        } | Where-Object { Test-Path -LiteralPath $_ }
+)
+if ($topUpSettings.Count -ne 1) {
+    throw "Recovered membership settings entry is not unique: $($topUpSettings.Count)"
+}
+$topUpSetting = $topUpSettings[0]
+$smali = [IO.File]::ReadAllText($topUpSetting, $utf8NoBom)
+$licenseDialogCall = 'Lcom/deepalhome/launcher/XiaobuLicenseBridge;->showActivationDialog(Landroid/content/Context;)V'
+$topUpActionPrefix = @'
+    # Route the recovered VIP purchase action to the device-bound RuoYi code flow.
+    invoke-virtual {p0}, Lcom/xiaobu/desktop/ui/floatview/bar/view_holder/h;->g()Lc2/b;
+
+    move-result-object v0
+
+    check-cast v0, Lp6/q3;
+
+    if-eqz v0, :xiaobu_auth_done
+
+    iget-object v0, v0, Lp6/q3;->e:Landroid/widget/Button;
+
+    invoke-virtual {v0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/deepalhome/launcher/XiaobuLicenseBridge;->showActivationDialog(Landroid/content/Context;)V
+
+    :xiaobu_auth_done
+    return-void
+'@
+if (-not $smali.Contains($licenseDialogCall)) {
+    $topUpActionPattern = '(?m)(^\.method public final K\(\)V\s*\r?\n^\s*\.locals \d+\s*$)'
+    if (([regex]::Matches($smali, $topUpActionPattern)).Count -ne 1) {
+        throw "Recovered membership action anchor is not unique: $topUpSetting"
+    }
+    $smali = [regex]::Replace(
+        $smali,
+        $topUpActionPattern,
+        '$1' + "`r`n`r`n" + $topUpActionPrefix.TrimEnd(),
+        1)
+}
+$topUpButtonPrefix = @'
+    # Xiaobu authorization replaces the legacy QR/payment toggle.
+    invoke-virtual {p1}, Lcom/xiaobu/desktop/ui/floatview/bar/view_holder/setting/l0;->K()V
+
+    return-void
+'@
+$topUpButtonPattern = '(?m)(^\.method public static final O\(Lp6/q3;Lcom/xiaobu/desktop/ui/floatview/bar/view_holder/setting/l0;Landroid/view/View;\)V\s*\r?\n^\s*\.locals \d+\s*$)'
+$topUpButtonMarker = '# Xiaobu authorization replaces the legacy QR/payment toggle.'
+if (-not $smali.Contains($topUpButtonMarker)) {
+    if (([regex]::Matches($smali, $topUpButtonPattern)).Count -ne 1) {
+        throw "Recovered membership button anchor is not unique: $topUpSetting"
+    }
+    $smali = [regex]::Replace(
+        $smali,
+        $topUpButtonPattern,
+        '$1' + "`r`n`r`n" + $topUpButtonPrefix.TrimEnd(),
+        1)
+}
+if (([regex]::Matches(
+        $smali, [regex]::Escape($licenseDialogCall))).Count -ne 1 -or
+    ([regex]::Matches(
+        $smali, [regex]::Escape($topUpButtonMarker))).Count -ne 1) {
+    throw "Recovered membership authorization routing failed: $topUpSetting"
+}
+& $writeUtf8 $topUpSetting $smali
+Write-Host "Routed recovered membership page to Xiaobu authorization: $topUpSetting"
 
 $controller = Join-Path $ApktoolWorkDir 'smali\com\deepalhome\launcher\hvac\HvacController.smali'
 if (Test-Path -LiteralPath $controller) {
@@ -2999,4 +3283,5 @@ foreach ($relativeActivityPath in $settingsActivities) {
 }
 
 Write-Host "Built: $outputDex"
+Write-Host "Injected as: $bridgeTargetDex"
 Write-Host "SHA256: $((Get-FileHash -LiteralPath $outputDex -Algorithm SHA256).Hash)"
