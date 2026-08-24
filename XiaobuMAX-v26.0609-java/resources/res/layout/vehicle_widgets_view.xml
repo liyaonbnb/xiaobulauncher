@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:tag="layout/vehicle_widgets_view_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@drawable/divider_24dp" android:showDividers="middle">
+    <com.deepalhome.launcher.widget.TirePressureWidgetView android:background="@drawable/navigation_bar_bg" android:layout_width="432dp" android:layout_height="144dp"/>
+    <com.deepalhome.launcher.widget.SpeedWidgetView android:layout_gravity="center_horizontal" android:background="@drawable/navigation_bar_bg" android:layout_width="144dp" android:layout_height="144dp"/>
+    <com.deepalhome.launcher.widget.GearWidgetView android:layout_gravity="center_horizontal" android:background="@drawable/navigation_bar_bg" android:layout_width="144dp" android:layout_height="144dp"/>
+    <com.deepalhome.launcher.widget.AltitudeWidgetView android:layout_gravity="center_horizontal" android:background="@drawable/navigation_bar_bg" android:layout_width="144dp" android:layout_height="144dp"/>
+    <com.deepalhome.launcher.widget.CabinTemperatureWidgetView android:layout_gravity="center_horizontal" android:background="@drawable/navigation_bar_bg" android:layout_width="144dp" android:layout_height="144dp"/>
+    <com.deepalhome.launcher.widget.OutsideTemperatureWidgetView android:layout_gravity="center_horizontal" android:background="@drawable/navigation_bar_bg" android:layout_width="144dp" android:layout_height="144dp"/>
+    <com.deepalhome.launcher.widget.AdasWidgetView android:background="@drawable/navigation_bar_bg" android:layout_width="@dimen/adas_widget_host_width" android:layout_height="@dimen/adas_widget_host_height"/>
+    <com.deepalhome.launcher.widget.FloatingMapWidgetView android:background="@drawable/navigation_bar_bg" android:layout_width="432dp" android:layout_height="288dp"/>
+    <com.deepalhome.launcher.widget.RangeWidgetView android:background="@drawable/navigation_bar_bg" android:layout_width="432dp" android:layout_height="wrap_content"/>
+</LinearLayout>

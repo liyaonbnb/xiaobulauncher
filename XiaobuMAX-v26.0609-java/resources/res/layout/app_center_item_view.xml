@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center_horizontal" android:orientation="vertical" android:tag="layout/app_center_item_view_0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:layout_marginBottom="44dp">
+    <FrameLayout android:id="@+id/iconContainer" android:layout_width="88dp" android:layout_height="88dp">
+        <com.makeramen.roundedimageview.RoundedImageView android:id="@+id/iconIv" android:layout_width="88dp" android:layout_height="88dp" android:src="@drawable/ic_app_placeholder" android:scaleType="centerCrop" app:riv_corner_radius="12dp"/>
+        <ImageView android:layout_gravity="end" android:id="@+id/pinIv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/app_center_item_pin"/>
+        <View android:layout_gravity="end|top" android:id="@+id/updateBadgeView" android:background="@drawable/s05_update_badge_dot" android:visibility="gone" android:layout_width="14dp" android:layout_height="14dp"/>
+    </FrameLayout>
+    <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="#fff" android:gravity="center_horizontal" android:id="@+id/nameTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lines="2" android:layout_marginHorizontal="88dp"/>
+</LinearLayout>

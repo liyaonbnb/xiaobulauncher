@@ -4,11 +4,15 @@ import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.IBinder;
 import android.os.Looper;
 import android.provider.Settings;
 import android.util.Log;
+import android.util.TypedValue;
 import android.view.DragEvent;
 import android.view.Gravity;
 import android.view.View;
@@ -16,13 +20,20 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.CompoundButton;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import java.lang.ref.WeakReference;
 import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * Small, reflection-only P-gear window adapter. It intentionally does not
@@ -53,20 +64,24 @@ public final class PGearFullscreen {
     private static final String DRIVE_FULLSCREEN_KEY = "drive_gear_fullscreen";
     private static final String PARK_FULLSCREEN_SWITCH_ID = "parkGearFullscreenSwitch";
     private static final String DRIVE_FULLSCREEN_SWITCH_ID = "driveGearFullscreenSwitch";
+    private static final String FULLSCREEN_CONTROLS_TAG = "xiaobu_gear_fullscreen_controls";
     private static final String SETTINGS_THEME_TEXT_TAG = "xiaobu_theme_text";
     private static final String WIDGETS_VIEW_ID = "widgetsView";
     private static final long RETRY_MS = 3000L;
+    private static final long SETTINGS_BIND_RETRY_MS = 700L;
     private static final long SOURCE_RETRY_MS = 700L;
     private static final long WINDOW_VERIFY_MS = 420L;
     private static final int WINDOW_VERIFY_LIMIT = 8;
+    private static final long OVERLAY_NORMALIZE_RETRY_MS = 500L;
+    private static final int OVERLAY_NORMALIZE_RETRY_LIMIT = 10;
     private static final long BCM_FALLBACK_DELAY_MS = 2500L;
     private static final long FULL_VIEW_RECOVERY_THROTTLE_MS = 700L;
     private static final long FULL_VIEW_RECOVERY_WINDOW_MS = 10000L;
     private static final int FULL_VIEW_RECOVERY_LIMIT = 6;
     private static final long FULL_VIEW_REDECLARE_MS = 350L;
-    // Leco keeps this vendor-recognized title active for its full-view window.
-    // On Adayo WMS builds that clamp ordinary launcher windows, the title is
-    // the part that selects the real 1920x1080 layout policy.
+    // Leco keeps this vendor-recognized title active for the launcher Activity
+    // full-view window. It must not be copied to independent overlay roots:
+    // Adayo WMS treats that title as a normal-width application surface.
     private static final String LECO_COMPAT_WINDOW_TITLE = "SnapshotStarting";
     // DeviceService broadcasts global display resets with the SystemUI package
     // instead of echoing the app that originally requested full view.  Those
@@ -97,6 +112,25 @@ public final class PGearFullscreen {
     };
     private static final Runnable VERIFY_WINDOW = new Runnable() {
         @Override public void run() { verifyAppliedWindow(); }
+    };
+    private static int overlayNormalizeRetryCount;
+    private static WeakReference<Context> overlayNormalizeContext = new WeakReference<>(null);
+    private static final Runnable NORMALIZE_OVERLAY_WINDOWS = new Runnable() {
+        @Override public void run() {
+            Context context = overlayNormalizeContext == null
+                    ? null : overlayNormalizeContext.get();
+            if (context == null) return;
+            int normalized = normalizeLauncherOverlayWindows(context);
+            if (normalized < 2 && overlayNormalizeRetryCount++ < OVERLAY_NORMALIZE_RETRY_LIMIT) {
+                MAIN.postDelayed(this, OVERLAY_NORMALIZE_RETRY_MS);
+            } else {
+                overlayNormalizeRetryCount = 0;
+                if (normalized > 0) {
+                    Log.d(TAG, "overlay normalization settled roots=" + normalized
+                            + " full=" + shouldUseFullWindow());
+                }
+            }
+        }
     };
     private static final Runnable BIND_FULL_VIEW_LISTENER = new Runnable() {
         @Override public void run() {
@@ -133,6 +167,22 @@ public final class PGearFullscreen {
             if (activity != null && !gearKnown) {
                 ensureBcmFallback(activity.getApplicationContext());
             }
+        }
+    };
+    private static boolean settingsBindLoopActive;
+    private static final Runnable BIND_SETTINGS_LOOP = new Runnable() {
+        @Override public void run() {
+            Activity activity = activeActivity == null ? null : activeActivity.get();
+            if (activity == null || activity.isFinishing()
+                    || activity.getWindow() == null) {
+                settingsBindLoopActive = false;
+                return;
+            }
+            // The launcher changes settings pages inside MainActivity without
+            // recreating the Activity. Keep the binding alive long enough to
+            // catch those in-place transitions.
+            bindSettingsWindowRoots(activity.getApplicationContext());
+            MAIN.postDelayed(this, SETTINGS_BIND_RETRY_MS);
         }
     };
     private static int cardLayerRetryCount;
@@ -189,6 +239,12 @@ public final class PGearFullscreen {
     };
 
     private static WeakReference<Activity> activeActivity = new WeakReference<>(null);
+   private static WeakReference<View> settingsPopupRoot = new WeakReference<>(null);
+   private static WeakReference<View> settingsControls = new WeakReference<>(null);
+    // rvFunction holds the actual settings list; pushing its content down
+    // with top padding lets the injected P/D panel sit above the 桌面模式
+    // option row without covering it.
+    private static WeakReference<View> settingsRecycler = new WeakReference<>(null);
     // Activity references are intentionally weak, but preference reads and
     // delayed binder callbacks still need a stable process context after
     // onPause()/onStop().
@@ -214,6 +270,10 @@ public final class PGearFullscreen {
     private static long lastSourceRequestMs;
     private static int windowVerifyCount;
     private static Boolean windowVerifyDesiredFull;
+    // Holds the original WindowManager.LayoutParams for launcher overlay
+    // roots that were reparented into the MainActivity decor while full.
+    private static final Map<View, WindowManager.LayoutParams> overlayRestoreParams =
+            new WeakHashMap<>();
     private static boolean lecoCompatTitleActive;
     private static CharSequence originalWindowTitle;
     private static WeakReference<Activity> windowTitleActivity = new WeakReference<>(null);
@@ -259,6 +319,7 @@ public final class PGearFullscreen {
                 MAIN.removeCallbacks(BIND_BCM_FALLBACK);
                 MAIN.postDelayed(BIND_BCM_FALLBACK, BCM_FALLBACK_DELAY_MS);
                 applyWindow(shouldUseFullWindow(), true);
+                scheduleOverlayNormalization(activity.getApplicationContext());
                 scheduleReapplyBurst();
             }
         });
@@ -330,9 +391,44 @@ public final class PGearFullscreen {
     /** Binds the dependent P/D fullscreen switches added to layout settings. */
     public static void bindSettings(View root) {
         if (root == null) return;
+        View popupRoot = settingsPopupRoot.get();
+        if (popupRoot != null && popupRoot.isAttachedToWindow()) {
+            bindSettingsRoot(popupRoot);
+        }
+        // The settings list item is a RecyclerView card, not the owner of the
+        // floating settings window. Never inject into that card when the
+        // native FloatSettingRvDialog has not announced its clAll root yet.
+    }
+
+    /** Binds against the supplied view without promoting it to PopupDecorView. */
+    private static void bindSettingsRoot(View root) {
+        if (root == null) return;
         try {
             Context context = root.getContext();
             adoptActiveActivity(context);
+            View existingControls = findTaggedView(root, FULLSCREEN_CONTROLS_TAG);
+            View rememberedControls = settingsControls.get();
+            if (existingControls == null && rememberedControls != null
+                    && rememberedControls.getParent() != root
+                    && root instanceof ViewGroup) {
+                ViewGroup oldParent = rememberedControls.getParent() instanceof ViewGroup
+                        ? (ViewGroup) rememberedControls.getParent() : null;
+                if (oldParent != null) oldParent.removeView(rememberedControls);
+                ((ViewGroup) root).addView(rememberedControls,
+                        createSettingsLayoutParams(root, context, (ViewGroup) root));
+                existingControls = rememberedControls;
+                Log.d(TAG, "moved P/D controls into native popup parent="
+                        + root.getClass().getName());
+            }
+            boolean displayPage = isDisplaySettingsPage(root, context);
+            Log.d(TAG, "bindSettings root=" + root.getClass().getName()
+                    + " displayPage=" + displayPage);
+            if (!displayPage) {
+                if (existingControls != null) {
+                    existingControls.setVisibility(View.GONE);
+                }
+                return;
+            }
             int parkId = context.getResources().getIdentifier(
                     PARK_FULLSCREEN_SWITCH_ID, "id", context.getPackageName());
             int driveId = context.getResources().getIdentifier(
@@ -341,8 +437,40 @@ public final class PGearFullscreen {
             View driveView = driveId == 0 ? null : root.findViewById(driveId);
             if (!(parkView instanceof CompoundButton)
                     || !(driveView instanceof CompoundButton)) {
-                Log.d(TAG, "P/D-gear fullscreen switches unavailable");
+                ViewGroup injected = ensureFullscreenControls(root, context);
+                if (injected != null) {
+                    parkView = findTaggedView(injected, PARK_FULLSCREEN_SWITCH_ID);
+                    driveView = findTaggedView(injected, DRIVE_FULLSCREEN_SWITCH_ID);
+                }
+            }
+            if (!(parkView instanceof CompoundButton)
+                    || !(driveView instanceof CompoundButton)) {
+                Log.d(TAG, "P/D-gear fullscreen switches unavailable rootChildren="
+                        + (((root instanceof ViewGroup)
+                        ? ((ViewGroup) root).getChildCount() : -1)));
                 return;
+            }
+
+            View controls = findTaggedView(root, FULLSCREEN_CONTROLS_TAG);
+            if (controls != null) {
+                ViewGroup.LayoutParams params = createSettingsLayoutParams(root, context,
+                        (ViewGroup) root);
+                controls.setLayoutParams(params);
+                controls.setVisibility(View.VISIBLE);
+                // ConstraintLayout positions this child through its LayoutParams.
+                // A translation here would move it outside clAll and make the
+                // RecyclerView clip one side of the panel.
+                controls.setTranslationX(0f);
+                controls.setTranslationY(0f);
+                positionSettingsControls(controls, context);
+                controls.post(new Runnable() {
+                    @Override public void run() {
+                        positionSettingsControls(controls, context);
+                    }
+                });
+                controls.bringToFront();
+                controls.requestLayout();
+                logControlsGeometry(controls);
             }
 
             final CompoundButton parkToggle = (CompoundButton) parkView;
@@ -390,6 +518,732 @@ public final class PGearFullscreen {
         }
     }
 
+    /**
+     * Entry point for FloatSettingRvDialog after its WindowManager root is
+     * attached. The dialog populates its RecyclerView asynchronously, so
+     * retry the same real root while the user changes settings sections.
+     */
+    public static void bindSettingsPopup(final View root) {
+        if (root == null) return;
+        settingsPopupRoot = new WeakReference<>(root);
+        bindSettingsRoot(root);
+        schedulePopupRootRetries(root);
+    }
+
+    /**
+     * Binds the real SettingPopWindowRv owner without consuming a Dalvik
+     * register in FloatSettingRvDialog.Q(). The owner keeps its generated
+     * p6/a1 binding in the obfuscated field b; that binding's b view is the
+     * visible clAll panel.
+     */
+    public static void bindSettingsPopupOwner(Object owner) {
+        if (owner == null) return;
+        try {
+            Object binding = bindingObjectField(owner, "b");
+            if (binding == null) {
+                Log.d(TAG, "native popup owner has no binding field");
+                return;
+            }
+            scheduleOverlayNormalization(bindingViewField(binding, "a").getContext());
+            alignNativeSettingsWindow(owner, bindingViewField(binding, "a"));
+            bindSettingsPopupBinding(binding);
+        } catch (Throwable error) {
+            Log.d(TAG, "native popup owner binding unavailable: "
+                    + error.getClass().getSimpleName() + ":" + error.getMessage());
+        }
+    }
+
+    /** Aligns the native settings overlay with the full 1920x960 content area. */
+    private static void alignNativeSettingsWindow(Object owner, View root) {
+        if (owner == null || root == null) return;
+        try {
+            Object manager = bindingObjectField(owner, "a");
+            if (!(manager instanceof WindowManager)) return;
+            ViewGroup.LayoutParams rawParams = root.getLayoutParams();
+            if (!(rawParams instanceof WindowManager.LayoutParams)) return;
+            WindowManager.LayoutParams params = (WindowManager.LayoutParams) rawParams;
+            Context context = root.getContext();
+            int displayWidth = context.getResources().getDisplayMetrics().widthPixels;
+            int displayHeight = context.getResources().getDisplayMetrics().heightPixels;
+            int contentHeight = Math.max(1, displayHeight - dp(context, 120));
+            params.setTitle(LECO_COMPAT_WINDOW_TITLE);
+            params.width = displayWidth;
+            params.height = contentHeight;
+            params.gravity = Gravity.TOP | Gravity.LEFT;
+            params.x = 0;
+            params.y = 0;
+            ((WindowManager) manager).updateViewLayout(root, params);
+            Log.d(TAG, "aligned native settings window=" + displayWidth + "x"
+                    + contentHeight + " title=" + LECO_COMPAT_WINDOW_TITLE);
+        } catch (Throwable error) {
+            Log.d(TAG, "native settings window alignment unavailable: "
+                    + error.getClass().getSimpleName() + ":" + error.getMessage());
+        }
+    }
+
+    /**
+     * Rebinds this process' top/bottom roots to a system overlay surface.
+     *
+     * The vehicle WMS places TYPE_APPLICATION_OVERLAY roots in the 1304px
+     * normal-width area even while MainActivity is full-width. These two roots
+     * are owned by uid 1000 and can use TYPE_SYSTEM_ALERT, which is mapped to
+     * the physical display area on this image. Rebinding is necessary because
+     * changing width alone cannot move an existing WindowToken out of the
+     * normal-width area.
+     */
+    private static void scheduleOverlayNormalization(Context context) {
+        if (context == null) return;
+        Context appContext = context.getApplicationContext();
+        overlayNormalizeContext = new WeakReference<>(appContext == null ? context : appContext);
+        overlayNormalizeRetryCount = 0;
+        MAIN.removeCallbacks(NORMALIZE_OVERLAY_WINDOWS);
+        MAIN.post(NORMALIZE_OVERLAY_WINDOWS);
+    }
+
+    private static int normalizeLauncherOverlayWindows(Context context) {
+        if (context == null) return 0;
+        try {
+            Class<?> globalType = Class.forName("android.view.WindowManagerGlobal");
+            Object global = globalType.getMethod("getInstance").invoke(null);
+            Field viewsField = globalType.getDeclaredField("mViews");
+            viewsField.setAccessible(true);
+            Object rawViews = viewsField.get(global);
+            if (!(rawViews instanceof List)) return 0;
+            List<?> views = new ArrayList<Object>((List<?>) rawViews);
+            Field paramsField = null;
+            List<?> globalParams = null;
+            try {
+                paramsField = globalType.getDeclaredField("mParams");
+                paramsField.setAccessible(true);
+                Object rawParams = paramsField.get(global);
+                if (rawParams instanceof List) {
+                    globalParams = new ArrayList<Object>((List<?>) rawParams);
+                }
+            } catch (Throwable ignored) {
+                // Older vendor builds may not expose mParams.
+            }
+            android.view.WindowManager windowManager = (android.view.WindowManager)
+                    context.getSystemService(Context.WINDOW_SERVICE);
+            android.util.DisplayMetrics realMetrics = new android.util.DisplayMetrics();
+            if (windowManager == null) return 0;
+            windowManager.getDefaultDisplay().getRealMetrics(realMetrics);
+            Activity owner = activeActivity == null ? null : activeActivity.get();
+            IBinder activityToken = owner == null || owner.getWindow() == null
+                    ? null : owner.getWindow().getDecorView().getWindowToken();
+            boolean full = shouldUseFullWindow();
+            // The vendor's overlay display area clamps non-Activity windows
+            // to the right-hand 1304px region. The only reliable full-width
+            // surface is the MainActivity decor itself, so reparent the top
+            // and bottom bars there while full and restore them as overlay
+            // roots when returning to normal mode.
+            ViewGroup decor = (owner == null || owner.getWindow() == null)
+                    ? null : (ViewGroup) owner.getWindow().getDecorView();
+            int updated = 0;
+            for (int index = 0; index < views.size(); index++) {
+                Object candidate = views.get(index);
+                if (!(candidate instanceof View)) continue;
+                View view = (View) candidate;
+                if (!context.getPackageName().equals(
+                        view.getContext().getPackageName())) continue;
+                ViewGroup.LayoutParams rawParams = null;
+                if (globalParams != null && index < globalParams.size()
+                        && globalParams.get(index) instanceof ViewGroup.LayoutParams) {
+                    rawParams = (ViewGroup.LayoutParams) globalParams.get(index);
+                }
+                if (rawParams == null) rawParams = view.getLayoutParams();
+                if (!(rawParams instanceof WindowManager.LayoutParams)) continue;
+                WindowManager.LayoutParams params =
+                        (WindowManager.LayoutParams) rawParams;
+                if (params.height != 56 && params.height != 96) continue;
+                boolean currentlyReparented = overlayRestoreParams.containsKey(view);
+                if (full) {
+                    if (!currentlyReparented) {
+                        overlayRestoreParams.put(view, params);
+                        if (view.getParent() != null) {
+                            try {
+                                windowManager.removeViewImmediate(view);
+                            } catch (Throwable removalError) {
+                                Log.d(TAG, "overlay root removal unavailable: "
+                                        + removalError.getClass().getSimpleName());
+                            }
+                        }
+                    }
+                    if (decor != null && view.getParent() != decor) {
+                        ViewGroup oldParent = view.getParent() instanceof ViewGroup
+                                ? (ViewGroup) view.getParent() : null;
+                        if (oldParent != null) {
+                            try { oldParent.removeView(view); } catch (Throwable ignored) {}
+                        }
+                        FrameLayout.LayoutParams decorParams = new FrameLayout.LayoutParams(
+                                FULL_WIDTH, params.height);
+                        decorParams.gravity = params.height == 96
+                                ? Gravity.BOTTOM : Gravity.TOP;
+                        try {
+                            decor.addView(view, decorParams);
+                        } catch (Throwable addError) {
+                            Log.d(TAG, "overlay root reparent failed height=" + params.height
+                                    + " error=" + addError.getClass().getSimpleName() + ":"
+                                    + addError.getMessage());
+                        }
+                    }
+                    updated++;
+                    continue;
+                }
+                if (currentlyReparented) {
+                    if (view.getParent() == decor && decor != null) {
+                        decor.removeView(view);
+                    }
+                    WindowManager.LayoutParams saved = overlayRestoreParams.remove(view);
+                    if (saved != null) {
+                        try {
+                            windowManager.addView(view, saved);
+                        } catch (Throwable restoreError) {
+                            Log.d(TAG, "overlay root restore failed height=" + params.height
+                                    + " error=" + restoreError.getClass().getSimpleName() + ":"
+                                    + restoreError.getMessage());
+                        }
+                    }
+                    updated++;
+                    continue;
+                }
+                // Normal mode while still a WindowManager root: keep native width.
+                params.width = NORMAL_WIDTH;
+                params.gravity = Gravity.TOP | Gravity.RIGHT;
+                params.x = 0;
+                params.y = params.height == 96
+                        ? realMetrics.heightPixels - params.height
+                        : 0;
+                if (params.type == WindowManager.LayoutParams.TYPE_APPLICATION_PANEL) {
+                    params.token = activityToken;
+                }
+                try {
+                    Method update = globalType.getMethod("updateViewLayout",
+                            View.class, ViewGroup.LayoutParams.class);
+                    update.invoke(global, view, params);
+                } catch (Throwable updateError) {
+                    Log.d(TAG, "launcher overlay update failed height=" + params.height
+                            + " full=" + full + " error="
+                            + updateError.getClass().getSimpleName() + ":"
+                            + updateError.getMessage());
+                }
+                updated++;
+            }
+            if (updated > 0) {
+                Log.d(TAG, "normalized launcher overlay roots=" + updated
+                        + " full=" + full + " activityToken=" + (activityToken != null));
+            }
+            return updated;
+        } catch (Throwable error) {
+            Log.d(TAG, "launcher overlay alignment unavailable: "
+                    + error.getClass().getSimpleName() + ":" + error.getMessage());
+            return 0;
+        }
+    }
+
+
+    /** Uses FloatSettingRvDialog's generated binding so the controls stay in its native panel. */
+    public static void bindSettingsPopupBinding(final Object binding) {
+        if (binding == null) return;
+        bindSettingsPopupBindingNow(binding);
+        final WeakReference<Object> reference = new WeakReference<>(binding);
+        MAIN.postDelayed(new Runnable() {
+            @Override public void run() {
+                Object current = reference.get();
+                if (current != null) bindSettingsPopupBindingNow(current);
+            }
+        }, 180L);
+        MAIN.postDelayed(new Runnable() {
+            @Override public void run() {
+                Object current = reference.get();
+                if (current != null) bindSettingsPopupBindingNow(current);
+            }
+        }, 700L);
+        MAIN.postDelayed(new Runnable() {
+            @Override public void run() {
+                Object current = reference.get();
+                if (current != null) bindSettingsPopupBindingNow(current);
+            }
+        }, 1400L);
+    }
+
+   private static void bindSettingsPopupBindingNow(Object binding) {
+       try {
+           View root = bindingViewField(binding, "a");
+           View all = bindingViewField(binding, "b");
+           View content = bindingViewField(binding, "c");
+           View recycler = bindingViewField(binding, "d");
+            if (recycler == null) recycler = findSettingsRecycler(binding);
+           settingsRecycler = new WeakReference<>(recycler);
+           logPopupBindingView("root", root);
+           logPopupBindingView("all", all);
+           logPopupBindingView("content", content);
+            logPopupBindingView("recycler", recycler);
+
+            // p6/a1.b is clAll, the visible right-hand settings container.
+            // The generated root and clRootLayout are outer shells and adding
+            // controls there makes them appear in a separate/offset layer.
+            // Keep the fallback only for the short interval before b exists.
+            View target = all != null ? all
+                    : content != null ? content : root;
+            if (target == null) return;
+           Log.d(TAG, "native popup target=" + target.getClass().getName());
+           settingsPopupRoot = new WeakReference<>(target);
+           bindSettingsRoot(target);
+       } catch (Throwable error) {
+            Log.d(TAG, "native settings binding unavailable: "
+                    + error.getClass().getSimpleName() + ":" + error.getMessage());
+        }
+    }
+
+    private static void schedulePopupRootRetries(final View root) {
+        if (root == null) return;
+        final WeakReference<View> reference = new WeakReference<>(root);
+        MAIN.postDelayed(new Runnable() {
+            @Override public void run() {
+                View current = reference.get();
+                if (current != null) bindSettingsRoot(current);
+            }
+        }, 180L);
+        MAIN.postDelayed(new Runnable() {
+            @Override public void run() {
+                View current = reference.get();
+                if (current != null) bindSettingsRoot(current);
+            }
+        }, 700L);
+        MAIN.postDelayed(new Runnable() {
+            @Override public void run() {
+                View current = reference.get();
+                if (current != null) bindSettingsRoot(current);
+            }
+        }, 1400L);
+    }
+
+    private static View bindingViewField(Object binding, String name) {
+        Object value = bindingObjectField(binding, name);
+        return value instanceof View ? (View) value : null;
+    }
+
+    private static Object bindingObjectField(Object binding, String name) {
+        if (binding == null || name == null) return null;
+        Class<?> type = binding.getClass();
+        while (type != null) {
+            try {
+                Field field = type.getDeclaredField(name);
+                field.setAccessible(true);
+                return field.get(binding);
+            } catch (NoSuchFieldException missing) {
+                type = type.getSuperclass();
+            } catch (Throwable error) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static void logPopupBindingView(String name, View view) {
+        if (view == null) {
+            Log.d(TAG, "native popup " + name + "=null");
+            return;
+        }
+        Rect rect = new Rect();
+        view.getGlobalVisibleRect(rect);
+        Log.d(TAG, "native popup " + name + "=" + view.getClass().getName()
+                + " children=" + (view instanceof ViewGroup
+                ? ((ViewGroup) view).getChildCount() : -1)
+                + " bounds=" + rect.toShortString());
+    }
+
+    /**
+     * The settings panel is rendered in an APPLICATION_OVERLAY window owned by
+     * this process. MainActivity.getWindow() therefore cannot see its content.
+     * The native popup owner supplies the process' actual root view, so bind
+     * only that root and never scan arbitrary WindowManagerGlobal entries.
+     */
+    private static void bindSettingsWindowRoots(Context context) {
+        if (context == null) return;
+        View popupRoot = settingsPopupRoot.get();
+        // FloatSettingRvDialog calls bindSettingsPopupOwner() after its
+        // WindowManager root is attached. Never scan arbitrary process roots:
+        // doing so races the RecyclerView and creates a second panel in a
+        // different overlay instead of the native settings container.
+        if (popupRoot != null && popupRoot.isAttachedToWindow()) {
+            bindSettingsRoot(popupRoot);
+        }
+    }
+
+    /**
+     * Binds from the activity window because the settings list ViewHolder only
+     * owns the left navigation item, not the right-hand detail page.
+     */
+    public static void bindSettings(Activity activity) {
+        if (activity == null || activity.isFinishing()) return;
+        activeActivity = new WeakReference<>(activity);
+        if (settingsBindLoopActive) return;
+        settingsBindLoopActive = true;
+        MAIN.removeCallbacks(BIND_SETTINGS_LOOP);
+        MAIN.post(BIND_SETTINGS_LOOP);
+    }
+
+    /** Only expose these switches inside 设置 -> 显示 -> 桌面模式. */
+    private static boolean isDisplaySettingsPage(View root, Context context) {
+        if (root == null || context == null) return false;
+        try {
+            int desktopModeCount = 0;
+            boolean desktopModeHeading = false;
+            ArrayList<TextView> labels = new ArrayList<>();
+            collectTextViews(root, labels);
+            int screenWidth = root.getWidth() > 0
+                    ? root.getWidth()
+                    : context.getResources().getDisplayMetrics().widthPixels;
+            for (TextView label : labels) {
+                if (label.getVisibility() != View.VISIBLE) continue;
+                String text = String.valueOf(label.getText()).trim();
+                if (!"桌面模式".equals(text)) continue;
+                desktopModeCount++;
+                Rect visible = new Rect();
+                if (label.getGlobalVisibleRect(visible)
+                        && (visible.left >= screenWidth / 2
+                        || label.getTextSize() >= dp(context, 22))) {
+                    desktopModeHeading = true;
+                }
+            }
+            // The left navigation item is always present. The active page adds
+            // a second, right-side heading with the same text.
+            return desktopModeHeading || desktopModeCount >= 2;
+        } catch (Throwable error) {
+            Log.d(TAG, "display settings page check unavailable: "
+                    + error.getClass().getSimpleName());
+            return false;
+        }
+    }
+
+    private static void collectTextViews(View view, ArrayList<TextView> output) {
+        if (view instanceof TextView) output.add((TextView) view);
+        if (!(view instanceof ViewGroup)) return;
+        ViewGroup group = (ViewGroup) view;
+        for (int index = 0; index < group.getChildCount(); index++) {
+            collectTextViews(group.getChildAt(index), output);
+        }
+    }
+
+    /**
+     * The recovered settings page does not retain the original switch IDs.
+     * Add ordinary platform switches to its ConstraintLayout at runtime and
+     * anchor them below the last existing child through reflection, keeping
+     * this bridge independent of the optional ConstraintLayout dependency.
+     */
+    private static ViewGroup ensureFullscreenControls(View root, Context context) {
+        if (!(root instanceof ViewGroup) || context == null) return null;
+        View existing = findTaggedView(root, FULLSCREEN_CONTROLS_TAG);
+        if (existing instanceof ViewGroup) return (ViewGroup) existing;
+
+        ViewGroup parent = (ViewGroup) root;
+        LinearLayout controls = new LinearLayout(context);
+        controls.setOrientation(LinearLayout.VERTICAL);
+        controls.setTag(FULLSCREEN_CONTROLS_TAG);
+        controls.setClipChildren(false);
+        controls.setClipToPadding(false);
+       int hPad = dp(context, 32);
+        int vPad = dp(context, 12);
+        controls.setPadding(hPad, vPad, hPad, vPad);
+        controls.setElevation(0);
+        GradientDrawable panel = new GradientDrawable();
+        // Match the native settings card background so the injected rows do
+        // not look like a floating popup.
+        panel.setColor(0xff2c2d33);
+        panel.setCornerRadius(dp(context, 16));
+        controls.setBackground(panel);
+        controls.setMinimumHeight(dp(context, 0));
+
+       Switch parkToggle = createFullscreenSwitch(context,
+               PARK_FULLSCREEN_SWITCH_ID, "P档全屏");
+       Switch driveToggle = createFullscreenSwitch(context,
+               DRIVE_FULLSCREEN_SWITCH_ID, "D档全屏");
+       controls.addView(parkToggle, new LinearLayout.LayoutParams(
+               ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+       LinearLayout.LayoutParams driveParams = new LinearLayout.LayoutParams(
+               ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        driveParams.topMargin = dp(context, 4);
+        controls.addView(driveToggle, driveParams);
+
+        try {
+            parent.addView(controls, createSettingsLayoutParams(root, context, parent));
+            Log.d(TAG, "P/D controls attached parent=" + parent.getClass().getName()
+                    + " count=" + parent.getChildCount()
+                    + " lp=" + controls.getLayoutParams().getClass().getName());
+            settingsControls = new WeakReference<>(controls);
+            logControlsGeometry(controls);
+        } catch (Throwable error) {
+            Log.d(TAG, "P/D-gear fullscreen controls could not attach: "
+                    + error.getClass().getSimpleName());
+            return null;
+        }
+        return controls;
+    }
+
+   private static Switch createFullscreenSwitch(Context context, String tag, String label) {
+        Switch toggle = new Switch(context);
+        toggle.setTag(tag);
+        toggle.setText(label);
+        toggle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
+        toggle.setMinHeight(dp(context, 48));
+        toggle.setGravity(Gravity.CENTER_VERTICAL);
+        toggle.setTextColor(0xffe8e8e8);
+        toggle.setVisibility(View.VISIBLE);
+        toggle.setBackground(null);
+        return toggle;
+    }
+
+    private static int dp(Context context, int value) {
+        return (int) (value * context.getResources().getDisplayMetrics().density + 0.5f);
+    }
+
+    private static View findTaggedView(View view, String tag) {
+        if (view == null) return null;
+        if (tag.equals(view.getTag())) return view;
+        if (!(view instanceof ViewGroup)) return null;
+        ViewGroup group = (ViewGroup) view;
+        for (int index = 0; index < group.getChildCount(); index++) {
+            View result = findTaggedView(group.getChildAt(index), tag);
+            if (result != null) return result;
+        }
+        return null;
+    }
+
+    private static ViewGroup.LayoutParams createSettingsLayoutParams(
+            View anchorRoot, Context context, ViewGroup parent) {
+        int width = ViewGroup.LayoutParams.MATCH_PARENT;
+        int height = ViewGroup.LayoutParams.WRAP_CONTENT;
+        if (parent instanceof FrameLayout) {
+            FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(width, height);
+            Rect parentRect = new Rect();
+            Rect headingRect = new Rect();
+            TextView heading = findDisplayModeHeading(anchorRoot, context);
+            parent.getGlobalVisibleRect(parentRect);
+            if (heading != null && heading.getGlobalVisibleRect(headingRect)) {
+                params.gravity = Gravity.TOP | Gravity.START;
+                params.leftMargin = Math.max(dp(context, 24),
+                        headingRect.left - parentRect.left);
+                params.topMargin = headingRect.bottom - parentRect.top + dp(context, 34);
+                params.rightMargin = dp(context, 24);
+            } else {
+                params.gravity = Gravity.BOTTOM | Gravity.START;
+                params.leftMargin = dp(context, 24);
+                params.rightMargin = dp(context, 24);
+                params.bottomMargin = dp(context, 24);
+            }
+            return params;
+        }
+        if (parent instanceof LinearLayout) {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(width, height);
+            params.topMargin = dp(context, 8);
+            params.bottomMargin = dp(context, 8);
+            return params;
+        }
+        try {
+            // AndroidX is obfuscated in the recovered APK, so the runtime
+            // class is ConstraintLayout$b rather than ConstraintLayout$LayoutParams.
+            // Ask the actual parent for its default params instead of guessing
+            // the inner-class name.
+            ViewGroup.LayoutParams parentParams = parent.getLayoutParams();
+            if (parentParams != null) {
+            Class<?> type = parentParams.getClass();
+            java.lang.reflect.Constructor<?> constructor =
+                    type.getDeclaredConstructor(int.class, int.class);
+            constructor.setAccessible(true);
+            int parentWidth = parent.getWidth() > 0
+                    ? parent.getWidth() : dp(context, 1240);
+            ViewGroup.LayoutParams params = (ViewGroup.LayoutParams)
+                    constructor.newInstance(ViewGroup.LayoutParams.MATCH_PARENT,
+                            ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (params instanceof ViewGroup.MarginLayoutParams) {
+                int left = settingsPaneLeft(anchorRoot, context, parent);
+                int right = Math.max(dp(context, 24),
+                        parentWidth - left - dp(context, 880));
+                ((ViewGroup.MarginLayoutParams) params).setMargins(
+                        left, dp(context, 24), right, dp(context, 16));
+            }
+            return params;
+            }
+            return new ViewGroup.LayoutParams(dp(context, 820), dp(context, 142));
+        } catch (Throwable error) {
+            Log.d(TAG, "ConstraintLayout params unavailable: "
+                    + error.getClass().getSimpleName());
+            return new ViewGroup.LayoutParams(width, dp(context, 142));
+        }
+    }
+
+    private static void logControlsGeometry(final View controls) {
+        if (controls == null) return;
+        MAIN.post(new Runnable() {
+            @Override public void run() {
+                Rect rect = new Rect();
+                boolean visible = controls.getGlobalVisibleRect(rect);
+                ViewGroup.LayoutParams lp = controls.getLayoutParams();
+                Log.d(TAG, "controls geometry visible=" + visible
+                        + " visibility=" + controls.getVisibility()
+                        + " measured=" + controls.getMeasuredWidth() + "x"
+                        + controls.getMeasuredHeight()
+                        + " bounds=" + rect.toShortString()
+                        + " x=" + controls.getX() + " y=" + controls.getY()
+                        + " lp=" + (lp == null ? "null" : lp.getClass().getName())
+                        + " parent=" + (controls.getParent() == null
+                        ? "null" : controls.getParent().getClass().getName()));
+            }
+        });
+    }
+
+    private static void positionSettingsControls(View controls, Context context) {
+        if (controls == null || context == null) return;
+        View rawParent = controls.getParent() instanceof View
+                ? (View) controls.getParent() : null;
+        if (!(rawParent instanceof ViewGroup)) return;
+        ViewGroup parent = (ViewGroup) rawParent;
+        TextView heading = findDisplayModeHeading(parent, context);
+        Rect parentRect = new Rect();
+        Rect headingRect = new Rect();
+        if (heading != null && heading.getGlobalVisibleRect(headingRect)
+                && parent.getGlobalVisibleRect(parentRect)) {
+            int x = headingRect.left - parentRect.left;
+            int y = headingRect.bottom - parentRect.top + dp(context, 12);
+           controls.setX(x);
+           controls.setY(y);
+           ViewGroup.LayoutParams lp = controls.getLayoutParams();
+           if (lp instanceof ViewGroup.MarginLayoutParams) {
+               ((ViewGroup.MarginLayoutParams) lp).topMargin = 0;
+               ((ViewGroup.MarginLayoutParams) lp).bottomMargin = 0;
+               ((ViewGroup.MarginLayoutParams) lp).leftMargin = 0;
+               ((ViewGroup.MarginLayoutParams) lp).rightMargin = 0;
+           }
+            reserveSpaceForSettingsControls(controls);
+           return;
+        }
+        // Fallback: place at the top of the content area with a comfortable
+        // top margin so it sits above the native 桌面模式 option row.
+       int fallbackTop = dp(context, 96);
+       controls.setX(dp(context, 24));
+       controls.setY(fallbackTop);
+        reserveSpaceForSettingsControls(controls);
+   }
+
+    /** Returns the right-hand detail column's local x origin inside clAll. */
+    private static int settingsPaneLeft(View anchorRoot, Context context,
+            ViewGroup parent) {
+        int parentWidth = parent.getWidth() > 0
+                ? parent.getWidth() : context.getResources().getDisplayMetrics().widthPixels;
+        Rect parentRect = new Rect();
+        Rect headingRect = new Rect();
+        TextView heading = findDisplayModeHeading(anchorRoot, context);
+        if (heading != null && heading.getGlobalVisibleRect(headingRect)
+                && parent.getGlobalVisibleRect(parentRect)) {
+            int relativeLeft = headingRect.left - parentRect.left;
+            if (relativeLeft >= dp(context, 24)
+                    && relativeLeft < parentWidth - dp(context, 320)) {
+                return relativeLeft;
+            }
+        }
+        return Math.max(dp(context, 24),
+                parentWidth - dp(context, 960) - dp(context, 24));
+    }
+
+   private static TextView findDisplayModeHeading(View root, Context context) {
+       if (root == null || context == null) return null;
+       ArrayList<TextView> labels = new ArrayList<>();
+       collectTextViews(root, labels);
+       TextView best = null;
+       for (TextView label : labels) {
+           if (label.getVisibility() != View.VISIBLE
+                   || !"桌面模式".equals(String.valueOf(label.getText()).trim())) continue;
+           Rect rect = new Rect();
+           if (!label.getGlobalVisibleRect(rect)) continue;
+           // The 桌面模式 heading is the largest matching text. The sidebar
+           // navigation item is smaller and the option row label includes an
+           // info icon, so only the bare heading matches exactly.
+           if (best == null || label.getTextSize() > best.getTextSize()) {
+               best = label;
+           }
+       }
+       return best;
+   }
+
+   /**
+    * Searches the native popup binding for the RecyclerView that owns the
+    * settings content. Field names are obfuscated; fall back to scanning the
+    * binding object's declared fields.
+    */
+    private static View findSettingsRecycler(Object binding) {
+        if (binding == null) return null;
+        try {
+            Class<?> type = binding.getClass();
+            for (java.lang.reflect.Field field : type.getDeclaredFields()) {
+                field.setAccessible(true);
+                Object value = field.get(binding);
+                if (value instanceof android.view.View) {
+                    String className = value.getClass().getName();
+                    if (className.contains("RecyclerView")
+                            || className.contains("recyclerview")) {
+                        return (View) value;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    /**
+     * Adds top padding to the native settings RecyclerView so the injected
+     * P/D panel does not cover the first settings row. The panel sits in the
+     * padding area and the RecyclerView content starts below it.
+     */
+    private static void reserveSpaceForSettingsControls(final View controls) {
+        if (controls == null) return;
+        final View recycler = settingsRecycler.get();
+        if (!(recycler instanceof ViewGroup)) return;
+        controls.post(new Runnable() {
+            @Override public void run() {
+                try {
+                    Rect controlsRect = new Rect();
+                    Rect recyclerRect = new Rect();
+                    if (!controls.getGlobalVisibleRect(controlsRect)
+                            || !recycler.getGlobalVisibleRect(recyclerRect)) {
+                        return;
+                    }
+                    int controlsBottom = controlsRect.bottom - recyclerRect.top;
+                    int desiredTop = controlsBottom + dp(controls.getContext(), 16);
+                    int currentPadding = recycler.getPaddingTop();
+                    if (desiredTop > currentPadding) {
+                        recycler.setPadding(recycler.getPaddingLeft(), desiredTop,
+                                recycler.getPaddingRight(), recycler.getPaddingBottom());
+                        recycler.requestLayout();
+                        Log.d(TAG, "reserved recycler top padding=" + desiredTop
+                                + " controlsBottom=" + controlsBottom);
+                    }
+                } catch (Throwable error) {
+                    Log.d(TAG, "reserve space unavailable: "
+                            + error.getClass().getSimpleName());
+                }
+            }
+        });
+    }
+
+   private static void setIntField(Class<?> type, Object target,
+           String fieldName, int value) {
+        Class<?> current = type;
+        while (current != null) {
+            try {
+                java.lang.reflect.Field field = current.getDeclaredField(fieldName);
+                field.setAccessible(true);
+                field.setInt(target, value);
+                return;
+            } catch (NoSuchFieldException missing) {
+                current = current.getSuperclass();
+            } catch (Throwable ignored) {
+                return;
+            }
+        }
+    }
+
     /** Keeps injected setting labels readable when the launcher theme changes. */
     public static void updateSettingsUIMode(View root, boolean nightMode) {
         if (root == null) return;
@@ -417,8 +1271,11 @@ public final class PGearFullscreen {
     }
 
     private static void applyTaggedSettingsTextColor(View view, int color) {
+        Object tag = view.getTag();
         if (view instanceof TextView
-                && SETTINGS_THEME_TEXT_TAG.equals(String.valueOf(view.getTag()))) {
+                && (SETTINGS_THEME_TEXT_TAG.equals(String.valueOf(tag))
+                || PARK_FULLSCREEN_SWITCH_ID.equals(String.valueOf(tag))
+                || DRIVE_FULLSCREEN_SWITCH_ID.equals(String.valueOf(tag)))) {
             ((TextView) view).setTextColor(color);
         }
         if (!(view instanceof ViewGroup)) return;
@@ -1135,6 +1992,7 @@ public final class PGearFullscreen {
             window.setAttributes(lp);
             window.setLayout(width, WindowManager.LayoutParams.MATCH_PARENT);
             window.getDecorView().requestLayout();
+            scheduleOverlayNormalization(activity.getApplicationContext());
             putWindowWidth(activity, width);
             applyConfiguredSystemUi(activity);
             lastAppliedFull = Boolean.valueOf(full);

@@ -906,8 +906,26 @@ if (([regex]::Matches(
         $smali, [regex]::Escape($topUpButtonMarker))).Count -ne 1) {
     throw "Recovered membership authorization routing failed: $topUpSetting"
 }
+
+# The recovered settings page is the obfuscated l0 view-holder rather than
+# the legacy LayoutSettingsView. Its j() method owns the visible settings
+# root, so bind the P/D fullscreen controls beside the authorization bridge.
+$gearSettingsCall = 'invoke-static {v0}, Lcom/deepalhome/launcher/PGearFullscreen;->bindSettings(Landroid/view/View;)V'
+if (-not $smali.Contains($gearSettingsCall)) {
+    $licenseSettingsCall = 'invoke-static {v0}, Lcom/deepalhome/launcher/XiaobuLicenseBridge;->bindSettings(Landroid/view/View;)V'
+    if (([regex]::Matches($smali, [regex]::Escape($licenseSettingsCall))).Count -ne 1) {
+        throw "Recovered settings root anchor is not unique: $topUpSetting"
+    }
+    $smali = $smali.Replace(
+        $licenseSettingsCall,
+        $licenseSettingsCall + "`r`n`r`n    " + $gearSettingsCall)
+}
+if (([regex]::Matches($smali, [regex]::Escape($gearSettingsCall))).Count -ne 1) {
+    throw "Recovered P/D fullscreen settings binding failed: $topUpSetting"
+}
 & $writeUtf8 $topUpSetting $smali
 Write-Host "Routed recovered membership page to Xiaobu authorization: $topUpSetting"
+Write-Host "Bound P/D fullscreen settings on recovered settings page: $topUpSetting"
 
 $controller = Join-Path $ApktoolWorkDir 'smali\com\deepalhome\launcher\hvac\HvacController.smali'
 if (Test-Path -LiteralPath $controller) {

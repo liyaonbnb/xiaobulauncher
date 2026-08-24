@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:tag="layout/app_widget_view_0" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <com.makeramen.roundedimageview.RoundedImageView android:id="@+id/iconIv" android:layout_width="88dp" android:layout_height="88dp" android:scaleType="centerCrop" app:riv_corner_radius="12dp"/>
+    <TextView android:textSize="16sp" android:textStyle="bold" android:textColor="@color/text_light_day" android:ellipsize="end" android:gravity="center_horizontal" android:id="@+id/nameTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lines="1" android:layout_marginHorizontal="16dp"/>
+</LinearLayout>

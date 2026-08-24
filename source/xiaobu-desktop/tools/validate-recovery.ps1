@@ -98,6 +98,12 @@ $smaliRoot = Join-Path $root "recovery-smali-active-v3"
 $legacyFiles = @(Get-ChildItem -LiteralPath $smaliRoot -File -Recurse -Filter "*.smali" | Where-Object {
     (Get-Content -LiteralPath $_.FullName -Raw) -match "Lcom/lmy/desktop/"
 })
+# A small number of compatibility shims intentionally retain their old
+# descriptor while forwarding into the migrated com.xiaobu.desktop classes.
+$allowedLegacyDescriptors = @(
+    "Lcom/lmy/desktop/utils/ConfigurationHelper;",
+    "Lcom/lmy/desktop/service/CarControlCoreService;"
+)
 $legacyViolations = @()
 foreach ($file in $legacyFiles) {
     $text = Get-Content -LiteralPath $file.FullName -Raw
@@ -106,7 +112,7 @@ foreach ($file in $legacyFiles) {
     # migrated to com.xiaobu.desktop.
     $matches = [regex]::Matches($text, "Lcom/lmy/desktop/[^;]+;")
     foreach ($match in $matches) {
-        if ($match.Value -ne "Lcom/lmy/desktop/utils/ConfigurationHelper;") {
+        if ($allowedLegacyDescriptors -notcontains $match.Value) {
             $legacyViolations += "$($file.FullName): $($match.Value)"
         }
     }

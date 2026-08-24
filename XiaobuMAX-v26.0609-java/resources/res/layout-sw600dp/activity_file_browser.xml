@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:background="?android:attr/colorBackground" android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.appcompat.widget.LinearLayoutCompat android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="100dp" android:paddingHorizontal="48dp">
+            <com.google.android.material.button.MaterialButton android:textSize="28sp" android:textColor="?android:attr/textColorPrimary" android:id="@+id/backBtn" android:layout_width="wrap_content" android:layout_height="64dp" android:text="@string/back" app:icon="@drawable/ic_arrow_back" app:iconTint="?android:attr/textColorPrimary" style="@style/Widget.Material3.Button.TextButton"/>
+            <TextView android:textSize="22sp" android:textColor="?android:attr/textColorPrimary" android:ellipsize="start" android:id="@+id/directoryPath" android:layout_width="0dp" android:layout_height="wrap_content" android:text="/" android:maxLines="1" android:layout_weight="1" android:layout_marginStart="16dp"/>
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/recyclerView" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="16dp" android:layout_weight="1" android:paddingHorizontal="24dp"/>
+        <LinearLayout android:orientation="horizontal" android:id="@+id/bottomActionContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="32dp" android:layout_marginHorizontal="48dp">
+            <com.google.android.material.button.MaterialButton android:enabled="false" android:textSize="24sp" android:textColor="?android:attr/textColorPrimary" android:id="@+id/confirmBtn" android:layout_width="match_parent" android:layout_height="72dp" android:text="@string/import_local" app:cornerRadius="36dp" style="@style/Widget.Material3.Button"/>
+        </LinearLayout>
+    </androidx.appcompat.widget.LinearLayoutCompat>
+</FrameLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:tag="layout/wallpaper_center_item_0" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="16dp" app:cardElevation="4dp" app:strokeWidth="0dp">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@+id/coverIv" android:background="#f0f0f0" android:layout_width="match_parent" android:layout_height="200dp" android:scaleType="centerCrop"/>
+        <View android:layout_gravity="bottom" android:background="@drawable/wallpaper_center_item_bg" android:layout_width="match_parent" android:layout_height="80dp"/>
+        <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="22sp" android:textStyle="bold" android:textColor="@android:color/white" android:ellipsize="end" android:id="@+id/titleTv" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:shadowColor="#80000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="2"/>
+            <TextView android:textSize="17sp" android:textColor="#ddffffff" android:ellipsize="end" android:id="@+id/resolutionTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:singleLine="true" android:shadowColor="#80000000" android:shadowDx="1" android:shadowDy="1" android:shadowRadius="2"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/videoIv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="10dp" android:src="@drawable/wallpaper_item_video"/>
+    </FrameLayout>
+</com.google.android.material.card.MaterialCardView>

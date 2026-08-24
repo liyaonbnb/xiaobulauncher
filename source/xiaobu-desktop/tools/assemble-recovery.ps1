@@ -3,7 +3,9 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$ProjectRoot,
     [string]$ApktoolPath = $env:APKTOOL_PATH,
-    [string]$AndroidSdkRoot = $env:ANDROID_HOME
+    [string]$AndroidSdkRoot = $env:ANDROID_HOME,
+    [string]$PlatformKey = $env:XIAOBU_PLATFORM_KEY,
+    [string]$PlatformCert = $env:XIAOBU_PLATFORM_CERT
 )
 
 $ErrorActionPreference = "Stop"
@@ -14,8 +16,9 @@ $intermediate = Join-Path $root "build\recovery"
 $workspaceRoot = (Resolve-Path -LiteralPath (Join-Path $root "..\..")).Path
 $licenseBridgeRoot = Join-Path $workspaceRoot "tools\arcfox_vehicle_bridge"
 $licenseBridgeSources = @(
-    (Join-Path $licenseBridgeRoot "src\com\deepalhome\launcher\XiaobuLicenseBridge.java"),
-    (Join-Path $licenseBridgeRoot "src\com\deepalhome\launcher\XiaobuLicensePolicy.java")
+    Get-ChildItem -LiteralPath (Join-Path $licenseBridgeRoot "src") -Recurse -Filter *.java |
+        Sort-Object -Property FullName |
+        Select-Object -ExpandProperty FullName
 )
 
 if ([string]::IsNullOrWhiteSpace($ApktoolPath)) {
@@ -28,6 +31,20 @@ if ([string]::IsNullOrWhiteSpace($AndroidSdkRoot)) {
 }
 if ([string]::IsNullOrWhiteSpace($AndroidSdkRoot)) {
     throw "Set ANDROID_HOME or pass -AndroidSdkRoot."
+}
+
+$hasPlatformKey = -not [string]::IsNullOrWhiteSpace($PlatformKey)
+$hasPlatformCert = -not [string]::IsNullOrWhiteSpace($PlatformCert)
+if ($hasPlatformKey -xor $hasPlatformCert) {
+    throw "Platform signing requires both -PlatformKey and -PlatformCert (or both XIAOBU_PLATFORM_KEY/XIAOBU_PLATFORM_CERT)."
+}
+$usePlatformSigning = $hasPlatformKey -and $hasPlatformCert
+if ($usePlatformSigning) {
+    foreach ($signingFile in @($PlatformKey, $PlatformCert)) {
+        if (-not (Test-Path -LiteralPath $signingFile -PathType Leaf)) {
+            throw "Platform signing file not found: $signingFile"
+        }
+    }
 }
 
 $buildTools = Join-Path $AndroidSdkRoot "build-tools\35.0.0"
@@ -53,13 +70,35 @@ foreach ($source in $licenseBridgeSources) {
 New-Item -ItemType Directory -Path $artifacts, $intermediate -Force | Out-Null
 $unsigned = Join-Path $intermediate "xiaobu-desktop-unsigned.apk"
 $aligned = Join-Path $intermediate "xiaobu-desktop-aligned.apk"
-$signed = Join-Path $artifacts "xiaobu-desktop-recovered-debug.apk"
+$signingLabel = if ($usePlatformSigning) { "platform" } else { "debug" }
+$signed = Join-Path $artifacts ("xiaobu-desktop-recovered-{0}.apk" -f $signingLabel)
 $keystore = Join-Path $intermediate "recovery-debug.keystore"
 $licenseBuild = Join-Path $intermediate "license-bridge"
 $licenseClasses = Join-Path $licenseBuild "classes"
 $licenseDexOutput = Join-Path $licenseBuild "dex"
 $licenseJar = Join-Path $licenseBuild "license-bridge.jar"
 $licenseDex = Join-Path $licenseDexOutput "classes.dex"
+
+# A shared system UID is valid only with the vehicle's matching platform
+# certificate. Keep the source manifest ordinary for debug builds.
+$manifestPath = Join-Path $recovery "AndroidManifest.xml"
+$manifestOriginal = $null
+$manifestChanged = $false
+if ($usePlatformSigning) {
+    $manifestOriginal = [IO.File]::ReadAllText($manifestPath)
+    if (-not $manifestOriginal.Contains('android:sharedUserId="android.uid.system"')) {
+        $manifestPatched = [regex]::Replace(
+            $manifestOriginal,
+            '(?s)<manifest\b[^>]*>',
+            { param($match) $match.Value -replace '>$', ' android:sharedUserId="android.uid.system">' },
+            1)
+        if ($manifestPatched -eq $manifestOriginal) {
+            throw "Manifest root not found while enabling the system shared UID: $manifestPath"
+        }
+        [IO.File]::WriteAllText($manifestPath, $manifestPatched, (New-Object System.Text.UTF8Encoding($false)))
+        $manifestChanged = $true
+    }
+}
 
 Remove-Item -LiteralPath $licenseBuild -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Path $licenseClasses, $licenseDexOutput -Force | Out-Null
@@ -96,7 +135,9 @@ if ($null -eq $substLetter) {
 
 try {
     Remove-Item -LiteralPath $unsigned, $aligned, $signed -Force -ErrorAction SilentlyContinue
-    $apktoolArgs = @('b', $recoveryBuildPath, '-o', $unsigned)
+    # Smali sources are patched in place during recovery work; force Apktool
+    # to rebuild every dex so its change detector cannot reuse stale classes.
+    $apktoolArgs = @('b', '-f', $recoveryBuildPath, '-o', $unsigned)
     if ($ApktoolPath -match '\.jar$') {
         & java -jar $ApktoolPath @apktoolArgs
     } else {
@@ -104,79 +145,51 @@ try {
     }
     if ($LASTEXITCODE -ne 0) { throw "apktool rebuild failed with exit code $LASTEXITCODE" }
 } finally {
+    if ($manifestChanged) {
+        [IO.File]::WriteAllText($manifestPath, $manifestOriginal, (New-Object System.Text.UTF8Encoding($false)))
+    }
     if ($null -ne $substLetter) {
         & subst $substLetter /D | Out-Null
     }
 }
 
-# Apktool rebuilds the four recovered Smali roots. Repack the unsigned APK
-# into a fresh ZIP while adding the authorization bridge as a separate DEX.
-# Updating an APK in-place with ZipArchiveMode.Update can leave the original
-# Apktool central-directory offsets stale; a full Create-mode rewrite avoids
-# that corruption before zipalign and signing.
-Add-Type -AssemblyName System.IO.Compression
-Add-Type -AssemblyName System.IO.Compression.FileSystem
+# Use Python to repack so that resources.arsc and native libraries are kept
+# STORED (not DEFLATE level 0), which the R+ package manager requires.
 $repacked = Join-Path $intermediate "xiaobu-desktop-repacked.apk"
-Remove-Item -LiteralPath $repacked -Force -ErrorAction SilentlyContinue
-$sourceArchive = [IO.Compression.ZipFile]::OpenRead($unsigned)
-$archive = [IO.Compression.ZipFile]::Open($repacked, [IO.Compression.ZipArchiveMode]::Create)
-try {
-    $dexIndexes = New-Object 'System.Collections.Generic.HashSet[int]'
-    foreach ($entry in @($sourceArchive.Entries | Where-Object { $_.FullName -match '^classes(\d*)\.dex$' })) {
-        if ($entry.FullName -eq 'classes.dex') {
-            [void]$dexIndexes.Add(1)
-        } elseif ($entry.FullName -match '^classes(\d+)\.dex$') {
-            [void]$dexIndexes.Add([int]$Matches[1])
-        }
-    }
-    $nextDexIndex = if ($dexIndexes.Count -eq 0) {
-        1
-    } else {
-        [int](($dexIndexes | Measure-Object -Maximum).Maximum) + 1
-    }
-    $licenseDexName = if ($nextDexIndex -eq 1) { 'classes.dex' } else { "classes$nextDexIndex.dex" }
-    foreach ($sourceEntry in $sourceArchive.Entries) {
-        if ($sourceEntry.FullName -eq $licenseDexName) {
-            throw "Refusing to replace existing DEX entry: $licenseDexName"
-        }
-        $targetEntry = $archive.CreateEntry(
-                $sourceEntry.FullName, [IO.Compression.CompressionLevel]::NoCompression)
-        $targetEntry.LastWriteTime = $sourceEntry.LastWriteTime
-        $input = $sourceEntry.Open()
-        $output = $targetEntry.Open()
-        try {
-            $input.CopyTo($output)
-        } finally {
-            $output.Dispose()
-            $input.Dispose()
-        }
-    }
-    $entry = $archive.CreateEntry($licenseDexName, [IO.Compression.CompressionLevel]::NoCompression)
-    $entry.LastWriteTime = [DateTimeOffset]::FromUnixTimeSeconds(1230768000)
-    $input = [IO.File]::OpenRead($licenseDex)
-    $output = $entry.Open()
-    try {
-        $input.CopyTo($output)
-    } finally {
-        $output.Dispose()
-        $input.Dispose()
-    }
-    Write-Host "Injected authorization bridge as $licenseDexName"
-} finally {
-    $archive.Dispose()
-    $sourceArchive.Dispose()
-}
+$repackScript = Join-Path $root "tools\repack-with-license.py"
+& python $repackScript $unsigned $licenseDex $repacked
+if ($LASTEXITCODE -ne 0) { throw "Python repack failed with exit code $LASTEXITCODE" }
 Move-Item -LiteralPath $repacked -Destination $unsigned -Force
 
 & $zipalign -f -p 4 $unsigned $aligned
 if ($LASTEXITCODE -ne 0) { throw "zipalign failed with exit code $LASTEXITCODE" }
 
-if (-not (Test-Path -LiteralPath $keystore)) {
-    & keytool -genkeypair -keystore $keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-    if ($LASTEXITCODE -ne 0) { throw "keytool failed with exit code $LASTEXITCODE" }
+if ($usePlatformSigning) {
+    Write-Host "Signing mode: AOSP platform certificate"
+    & $apksigner sign --min-sdk-version 28 --v1-signing-enabled false --v2-signing-enabled false --v3-signing-enabled true --key $PlatformKey --cert $PlatformCert --out $signed $aligned
+} else {
+    Write-Host "Signing mode: debug certificate (uid will remain ordinary)"
+    if (-not (Test-Path -LiteralPath $keystore)) {
+        & keytool -genkeypair -keystore $keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+        if ($LASTEXITCODE -ne 0) { throw "keytool failed with exit code $LASTEXITCODE" }
+    }
+    & $apksigner sign --min-sdk-version 28 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --ks $keystore --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out $signed $aligned
 }
-
-& $apksigner sign --min-sdk-version 28 --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --ks $keystore --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out $signed $aligned
 if ($LASTEXITCODE -ne 0) { throw "apksigner sign failed with exit code $LASTEXITCODE" }
 
+& $zipalign -c -P 4 4 $signed
+if ($LASTEXITCODE -ne 0) { throw "zipalign verification failed: $LASTEXITCODE" }
+$signatureReport = (& $apksigner verify --verbose --print-certs $signed 2>&1 | Out-String)
+if ($LASTEXITCODE -ne 0) { throw "signature verification failed: $LASTEXITCODE`n$signatureReport" }
+if ($usePlatformSigning -and $signatureReport -notmatch '(?i)c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8') {
+    throw "Platform certificate does not match the vehicle AOSP certificate recorded in the project."
+}
+Write-Host $signatureReport.TrimEnd()
+
 Write-Host "Recovered APK: $signed"
+
+
+
+
+
+

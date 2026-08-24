@@ -30,6 +30,20 @@ $env:XIAOBU_PLATFORM_CERT = '<path-to-platform.x509.pem>'
 Vehicle write access requires the correct platform signature/system UID. A
 normal debug build must remain read-only when the permission preflight fails.
 
+The recovered desktop assembler supports the same environment variables:
+
+```powershell
+$env:XIAOBU_PLATFORM_KEY = '<path-to-platform.pk8>'
+$env:XIAOBU_PLATFORM_CERT = '<path-to-platform.x509.pem>'
+.\source\xiaobu-desktop\tools\assemble-recovery.ps1 `
+    -ProjectRoot .\source\xiaobu-desktop
+```
+
+When both files are present, the manifest temporarily receives
+`android.uid.system` during the build and the output is
+`artifacts\xiaobu-desktop-recovered-platform.apk`. Without them, the output
+remains the ordinary debug APK.
+
 ## RuoYi authorization
 
 The bridge integrates the existing RuoYi-compatible license service. The
@@ -37,7 +51,9 @@ recovered membership entry opens a one-code-per-head-unit activation dialog;
 the code is exchanged for an opaque device token, which is cached only in
 Android Keystore-backed storage. Premium checks are routed through
 `ConfigurationHelper.getB9l()` and validated with the `launcher.premium`
-feature code. The service URL is HTTPS-only.
+feature code. The device UUID is read from the installed `cn.leexiaobu.tool`
+vehicle assistant's `config.json` (`appsCookie=user_uuid=...`) so activation
+matches the identifier used by the assistant. The service URL is HTTPS-only.
 
 ## Core regression tests
 

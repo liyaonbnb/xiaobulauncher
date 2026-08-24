@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:tag="layout/audio_settings_view_0" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="vertical" android:id="@+id/audioCard" android:background="@drawable/settings_section_bg_night" android:padding="20dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="16sp" android:textColor="@color/text_light_night" android:id="@+id/audioSettingsTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/audio_settings"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/audioUploadBtn" android:paddingTop="2dp" android:paddingBottom="2dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="20sp" android:textColor="@color/text_light_night" android:id="@+id/audioUploadTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/go_upload"/>
+                    <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:id="@+id/audioUploadHintTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/audio_upload"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/audioManagerBtn" android:paddingTop="2dp" android:paddingBottom="2dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="20sp" android:textColor="@color/text_light_night" android:id="@+id/audioManagerTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/audio_manager_title"/>
+                    <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:id="@+id/audioManagerHintTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/audio_manager_summary"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@+id/speakerCard" android:background="@drawable/settings_section_bg_night" android:padding="20dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="@dimen/settings_item_spacing">
+            <TextView android:textSize="16sp" android:textColor="@color/text_light_night" android:id="@+id/speakerSettingsTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/speaker_settings"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/inSpeakerBtn" android:paddingTop="2dp" android:paddingBottom="2dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="20sp" android:textColor="@color/text_light_night" android:id="@+id/inSpeakerTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/in_speaker"/>
+                    <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:id="@+id/inSpeakerHintTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/in_speaker_summary"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="2dp" android:paddingBottom="2dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="20sp" android:textColor="@color/text_light_night" android:id="@+id/inVolumeTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/in_volume_title"/>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+                        <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:gravity="center_horizontal" android:id="@+id/inVolumeValueTv" android:layout_width="48dp" android:layout_height="wrap_content"/>
+                        <SeekBar android:id="@+id/inVolumeSeekBar" android:layout_width="0dp" android:layout_height="wrap_content" android:progress="100" android:layout_weight="1"/>
+                        <TextView android:textSize="12sp" android:textColor="@color/text_hint_night" android:id="@+id/inVolumeMaxTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="100"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/outSpeakerBtn" android:paddingTop="2dp" android:paddingBottom="2dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="20sp" android:textColor="@color/text_light_night" android:id="@+id/outSpeakerTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/out_speaker"/>
+                    <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:id="@+id/outSpeakerHintTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/out_speaker_summary"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="2dp" android:paddingBottom="2dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="20sp" android:textColor="@color/text_light_night" android:id="@+id/outVolumeTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/out_volume_title"/>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+                        <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:gravity="center_horizontal" android:id="@+id/outVolumeValueTv" android:layout_width="48dp" android:layout_height="wrap_content"/>
+                        <SeekBar android:id="@+id/outVolumeSeekBar" android:layout_width="0dp" android:layout_height="wrap_content" android:progress="100" android:layout_weight="1"/>
+                        <TextView android:textSize="12sp" android:textColor="@color/text_hint_night" android:id="@+id/outVolumeMaxTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="100"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

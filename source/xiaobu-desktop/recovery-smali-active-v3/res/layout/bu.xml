@@ -2,9 +2,9 @@
 <eightbitlab.com.blurview.BlurView android:id="@id/co" android:tag="layout/mew_desk_card_map_layout_0" android:layout_width="match_parent" android:layout_height="match_parent"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/default_desk_card_use_apps_layout_0" android:layout_width="match_parent" android:layout_height="match_parent">
-        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fu" android:layout_width="@dimen/m8" android:layout_height="@dimen/m8" app:w1="w_" app:wq="w_" app:wu="w_">
-            <ImageView android:id="@id/p4" android:layout_width="0.0dp" android:layout_height="0.0dp" android:src="@drawable/gk" app:w2="@id/a8b" app:w6="1:1" app:w7="w_" app:wf="0.5" app:wq="w_" app:wu="w_" app:ww="w8" />
-            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a42" android:gravity="center" android:id="@id/a8b" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/lo" android:text="@string/v3" android:lines="1" android:maxLength="6" app:w1="w_" app:wt="@id/p4" />
+        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/fu" android:layout_width="68.0dp" android:layout_height="68.0dp" app:w1="w_" app:wq="w_" app:wu="w_">
+            <ImageView android:id="@id/p4" android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/gk" android:scaleType="centerInside" app:w1="w_" app:wq="w_" app:wu="w_" />
+            <com.xiaobu.desktop.view.MiSansTextView android:textSize="@dimen/a42" android:gravity="center" android:id="@id/a8b" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/lo" android:text="@string/v3" android:lines="1" android:ellipsize="end" app:w1="w_" app:wt="@id/p4" />
         </androidx.constraintlayout.widget.ConstraintLayout>
         <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/sq" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:minWidth="@dimen/m8" android:paddingStart="@dimen/lo" android:paddingEnd="@dimen/lo" app:w7="w_" app:wq="w_" />
     </androidx.constraintlayout.widget.ConstraintLayout>

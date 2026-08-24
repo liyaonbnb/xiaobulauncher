@@ -5254,6 +5254,8 @@
 
     invoke-static {v0}, Lcom/deepalhome/launcher/XiaobuLicenseBridge;->bindSettings(Landroid/view/View;)V
 
+    invoke-static {v0}, Lcom/deepalhome/launcher/PGearFullscreen;->bindSettings(Landroid/view/View;)V
+
     :cond_license_done
 
     .line 139

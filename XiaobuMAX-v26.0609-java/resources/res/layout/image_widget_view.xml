@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:tag="layout/image_widget_view_0" android:padding="12dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <com.deepalhome.launcher.view.RoundedFrameLayout android:id="@+id/contentContainer" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ImageView android:id="@+id/imageIv" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="@null"/>
+        <com.deepalhome.launcher.view.SafeTextureView android:id="@+id/videoTextureView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/placeholderContainer" android:padding="20dp" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:id="@+id/placeholderIconIv" android:layout_width="56dp" android:layout_height="56dp" android:src="@drawable/ic_widget_image_placeholder" android:contentDescription="@null"/>
+            <TextView android:textSize="16sp" android:id="@+id/placeholderTextTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp"/>
+        </LinearLayout>
+    </com.deepalhome.launcher.view.RoundedFrameLayout>
+</FrameLayout>

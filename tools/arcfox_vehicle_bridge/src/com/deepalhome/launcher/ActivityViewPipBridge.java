@@ -171,6 +171,14 @@ public final class ActivityViewPipBridge {
             activityView.setFocusable(true);
             activityView.setFocusableInTouchMode(true);
             activityView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+            // The virtual display inside ActivityView only forwards input when the
+            // view itself has focus and the host does not block touch propagation.
+            activityView.setTouchscreenBlocksFocus(false);
+            activityView.setFocusable(View.FOCUSABLE_AUTO);
+            activityView.setFocusableInTouchMode(true);
+            activityView.setClickable(true);
+            activityView.setLongClickable(false);
+            activityView.requestFocus();
             activityView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
                 @Override public void onLayoutChange(
                         View view,
@@ -249,7 +257,10 @@ public final class ActivityViewPipBridge {
 
     private static void showEmbedded(HostState state) {
         if (state.startButton != null) state.startButton.setVisibility(View.GONE);
-        if (state.activityView != null) state.activityView.setVisibility(View.VISIBLE);
+        if (state.activityView != null) {
+            state.activityView.setVisibility(View.VISIBLE);
+            state.activityView.requestFocus();
+        }
         if (state.touchOverlay != null) {
             state.touchOverlay.setVisibility(View.VISIBLE);
             state.touchOverlay.bringToFront();

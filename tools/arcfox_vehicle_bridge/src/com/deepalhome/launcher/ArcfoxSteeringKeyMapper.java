@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Learns ARCFOX steering-wheel key codes and routes them to generic media controls. */
+/** Learns ARCFOX steering-wheel key codes and routes them to desktop or media controls. */
 public final class ArcfoxSteeringKeyMapper {
     private static final String TAG = "ArcfoxSteeringKeys";
     private static final String PREFS = "xiaobu_steering_mapping";
@@ -31,11 +31,76 @@ public final class ArcfoxSteeringKeyMapper {
     private static final String ADAYO_KEY_UP = "adayo.keyEvent.onKeyUp";
     private static final String ADAYO_KEY_LONG = "adayo.keyEvent.onKeyLongPress";
     private static final String ADAYO_KEY_SINGLE = "adayo.keyEvent.onSingleValue";
+
+    // Mirrors XiaobuControlActionDispatcher.ACTIONS so every desktop control / component
+    // function can be learned onto a steering-wheel or panel key.
     private static final String[] ACTIONS = {
-            "play_pause", "previous", "next", "volume_down", "volume_up"
+            "play_pause", "previous", "next", "volume_down", "volume_up",
+            "toggle_wifi",
+            "toggle_bluetooth",
+            "toggle_hotspot",
+            "toggle_theme",
+            "brightness_up",
+            "brightness_down",
+            "toggle_esp",
+            "toggle_epb",
+            "toggle_auto_hold",
+            "toggle_child_lock_left",
+            "toggle_child_lock_right",
+            "toggle_door_light",
+            "reading_light_on",
+            "reading_light_off",
+            "toggle_smart_pilot",
+            "toggle_lane_keep",
+            "toggle_smart_high_beam",
+            "toggle_soc_charge",
+            "toggle_soc_smart",
+            "toggle_soc_mandatory",
+            "toggle_dvr",
+            "toggle_trunk",
+            "toggle_mirror_fold",
+            "toggle_auto_headlight",
+            "toggle_head_light",
+            "media_brightness_max",
+            "media_brightness_min",
+            "toggle_feedback_strength",
+            "toggle_seat_vent_left",
+            "toggle_seat_vent_right",
+            "toggle_seat_heat_left",
+            "toggle_seat_heat_right",
+            "toggle_sunshade",
+            "toggle_sky_light",
+            "toggle_wireless",
+            "toggle_day_time_light",
+            "toggle_air_rear_display",
+            "toggle_engine_voice",
+            "lock_door",
+            "unlock_door",
+            "open_all_windows",
+            "close_all_windows",
+            "half_open_windows",
+            "ventilate_windows",
+            "open_trunk",
+            "extinguishing_screen",
+            "launch_carplay",
+            "launch_hicar"
     };
-    private static final int[] MEDIA_KEYS = {85, 88, 87, 0, 0};
-    private static final int[] DEFAULT_CODES = {91, 88, 87, 25, 24};
+    private static final int[] MEDIA_KEYS = {
+            85, 88, 87, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0
+    };
+    private static final int[] DEFAULT_CODES = {
+            91, 88, 87, 25, 24,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0
+    };
     private static final long DUPLICATE_WINDOW_MS = 120L;
     private static final long VOLUME_DUPLICATE_WINDOW_MS = 35L;
     private static final long DOWN_FALLBACK_WINDOW_MS = 1000L;
@@ -262,6 +327,26 @@ public final class ArcfoxSteeringKeyMapper {
         dispatchKey(code, "legacy", -1, DUPLICATE_WINDOW_MS);
     }
 
+    private static void dispatchActionForKey(int code) {
+        Context context = appContext;
+        if (context == null) return;
+        SharedPreferences preferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        for (int index = 0; index < ACTIONS.length; index++) {
+            int defaultCode = index < DEFAULT_CODES.length ? DEFAULT_CODES[index] : 0;
+            if (preferences.getInt(ACTIONS[index], defaultCode) != code) continue;
+            String action = ACTIONS[index];
+            if (index < MEDIA_KEYS.length && MEDIA_KEYS[index] != 0) {
+                ArcfoxMusicBridge.dispatchMediaKey(MEDIA_KEYS[index]);
+            } else if (index < 5) {
+                ArcfoxMusicBridge.dispatchVolume("volume_up".equals(action) ? 1 : -1);
+            } else {
+                XiaobuControlActionDispatcher.dispatch(context, action);
+            }
+            Log.i(TAG, "dispatched " + action + " from key " + code);
+            return;
+        }
+    }
+
     private static void dispatchKey(
             final int code, String source, int target, long duplicateWindowMs) {
         if (code <= 0) return;
@@ -293,28 +378,16 @@ public final class ArcfoxSteeringKeyMapper {
             refreshButtons();
             return;
         }
-        Context context = appContext;
-        if (context == null) return;
-        SharedPreferences preferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        for (int index = 0; index < ACTIONS.length; index++) {
-            if (preferences.getInt(ACTIONS[index], DEFAULT_CODES[index]) != code) continue;
-            String action = ACTIONS[index];
-            if (MEDIA_KEYS[index] != 0) {
-                ArcfoxMusicBridge.dispatchMediaKey(MEDIA_KEYS[index]);
-            } else {
-                ArcfoxMusicBridge.dispatchVolume("volume_up".equals(action) ? 1 : -1);
-            }
-            Log.i(TAG, "dispatched " + action + " from key " + code);
-            return;
-        }
+        dispatchActionForKey(code);
     }
 
     private static boolean isVolumeCode(int code) {
         Context context = appContext;
         if (context == null) return code == DEFAULT_CODES[3] || code == DEFAULT_CODES[4];
         SharedPreferences preferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        return code == preferences.getInt(ACTIONS[3], DEFAULT_CODES[3])
-                || code == preferences.getInt(ACTIONS[4], DEFAULT_CODES[4]);
+        int up = preferences.getInt(ACTIONS[3], DEFAULT_CODES[3]);
+        int down = preferences.getInt(ACTIONS[4], DEFAULT_CODES[4]);
+        return code == up || code == down;
     }
 
     private static void resetMappings() {
@@ -379,3 +452,4 @@ public final class ArcfoxSteeringKeyMapper {
         return result.toString();
     }
 }
+

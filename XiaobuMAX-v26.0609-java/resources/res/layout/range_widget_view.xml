@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:tag="layout/range_widget_view_0" android:padding="12dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <eightbitlab.com.blurview.BlurView android:id="@+id/blurView" android:background="@drawable/time_weather_widget_bg" android:layout_width="match_parent" android:layout_height="match_parent" app:blurOverlayColor="@color/white_60_transparent"/>
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@+id/contentContainer" android:paddingTop="14dp" android:paddingBottom="14dp" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="18dp" android:paddingEnd="18dp">
+        <LinearLayout android:gravity="start|center_vertical" android:orientation="vertical" android:id="@+id/summaryContainer" android:layout_width="112dp" android:layout_height="0dp" android:paddingStart="4dp" android:paddingEnd="0dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+            <TextView android:textSize="13sp" android:textStyle="bold" android:gravity="start" android:id="@+id/summaryLabelTv" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/range_widget_remaining_electric_range" android:includeFontPadding="false"/>
+            <LinearLayout android:gravity="start|bottom" android:orientation="horizontal" android:id="@+id/summaryValueContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:baselineAligned="true">
+                <TextView android:textSize="52sp" android:textStyle="bold" android:ellipsize="none" android:gravity="bottom" android:layout_gravity="bottom" android:id="@+id/totalRangeValueTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/value_zero" android:maxLines="1" android:includeFontPadding="false"/>
+                <TextView android:textSize="14sp" android:textStyle="bold" android:gravity="bottom" android:layout_gravity="bottom" android:id="@+id/summaryUnitTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/kilometer" android:includeFontPadding="false" android:layout_marginStart="5dp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@+id/metricsContainer" android:layout_width="0dp" android:layout_height="0dp" android:layout_marginStart="16dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toEndOf="@+id/summaryContainer" app:layout_constraintTop_toTopOf="0">
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@+id/electricMetricContainer" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+                    <FrameLayout android:id="@+id/electricMetricIconContainer" android:background="@drawable/range_widget_metric_icon_bg" android:layout_width="44dp" android:layout_height="44dp">
+                        <ImageView android:layout_gravity="center" android:id="@+id/electricMetricIconIv" android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_range_widget_battery"/>
+                    </FrameLayout>
+                    <TextView android:textSize="19sp" android:textStyle="bold" android:id="@+id/electricMetricNameTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/range_widget_electric_power" android:includeFontPadding="false" android:layout_marginStart="9dp"/>
+                    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+                    <TextView android:textSize="26sp" android:textStyle="bold" android:id="@+id/electricMetricPercentTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/range_widget_percent_zero" android:includeFontPadding="false" android:layout_marginStart="14dp"/>
+                    <TextView android:textSize="26sp" android:textStyle="bold" android:id="@+id/electricMetricRangeTv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/range_widget_distance_zero" android:includeFontPadding="false" android:layout_marginStart="12dp"/>
+                </LinearLayout>
+                <ProgressBar android:id="@+id/electricMetricProgressPb" android:layout_width="match_parent" android:layout_height="12dp" android:layout_marginTop="10dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/range_widget_progress_electric" style="@style/Widget.AppCompat.ProgressBar.Horizontal"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@+id/fuelMetricContainer" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="18dp" android:layout_weight="1">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+                    <FrameLayout android:id="@+id/fuelMetricIconContainer" android:background="@drawable/range_widget_metric_icon_bg" android:layout_width="32dp" android:layout_height="32dp">
+                        <ImageView android:layout_gravity="center" android:id="@+id/fuelMetricIconIv" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_range_widget_fuel"/>
+                    </FrameLayout>
+                    <TextView android:textSize="15sp" android:textStyle="bold" android:id="@+id/fuelMetricNameTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/range_widget_fuel_power" android:includeFontPadding="false" android:layout_marginStart="9dp"/>
+                    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+                    <TextView android:textSize="18sp" android:textStyle="bold" android:id="@+id/fuelMetricPercentTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/range_widget_percent_zero" android:includeFontPadding="false" android:layout_marginStart="14dp"/>
+                    <TextView android:textSize="18sp" android:textStyle="bold" android:id="@+id/fuelMetricRangeTv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/range_widget_distance_zero" android:includeFontPadding="false" android:layout_marginStart="12dp"/>
+                </LinearLayout>
+                <ProgressBar android:id="@+id/fuelMetricProgressPb" android:layout_width="match_parent" android:layout_height="12dp" android:layout_marginTop="10dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/range_widget_progress_fuel" style="@style/Widget.AppCompat.ProgressBar.Horizontal"/>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

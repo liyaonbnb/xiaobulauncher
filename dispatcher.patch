@@ -1,0 +1,121 @@
+--- a/tools/arcfox_vehicle_bridge/src/com/deepalhome/launcher/XiaobuControlActionDispatcher.java
++++ b/tools/arcfox_vehicle_bridge/src/com/deepalhome/launcher/XiaobuControlActionDispatcher.java
+@@ -10,6 +10,7 @@
+ import android.provider.Settings;
+ import android.util.Log;
+ 
++import java.lang.reflect.Field;
+ import java.lang.reflect.Method;
+ 
+ public final class XiaobuControlActionDispatcher {
+@@ -197,6 +198,63 @@
+ 
+     private static void dispatchVehicleAction(Context context, String action) {
+         try {
++            Object appA = appAInstance(context);
++            if (appA == null) {
++                Log.w(TAG, "App$a not available, falling back to AAOP");
++                dispatchVehicleActionAaop(context, action);
++                return;
++            }
++            Method k = appA.getClass().getMethod("k", int.class, int.class, String.class);
++            if ("toggle_esp".equals(action)) {
++                boolean current = callCarDataBool("isEspSwitch");
++                k.invoke(appA, 0x30dec, current ? 0 : 1, null);
++            } else if ("toggle_epb".equals(action)) {
++                boolean current = callCarDataBool("isEpbSwitchSetSetSwitch");
++                if (current) {
++                    Log.i(TAG, "EPB already set, ignoring");
++                    return;
++                }
++                k.invoke(appA, 0x30dea, 1, null);
++            } else if ("toggle_auto_hold".equals(action)) {
++                boolean current = callCarDataBool("isAvhSwitch");
++                k.invoke(appA, 0x30de6, current ? 0 : 1, null);
++            } else if ("toggle_child_lock_left".equals(action)) {
++                boolean current = callCarDataBool("isChildLockLeftSwitch");
++                k.invoke(appA, 0x30de4, current ? 1 : 2, null);
++            } else if ("toggle_child_lock_right".equals(action)) {
++                boolean current = callCarDataBool("isChildLockRightSwitch");
++                k.invoke(appA, 0x30de5, current ? 1 : 2, null);
++            } else if ("toggle_door_light".equals(action)) {
++                boolean current = callCarDataBool("isInsideLightDoorSwitch");
++                k.invoke(appA, 0x30deb, current ? 1 : 2, null);
++            } else if ("reading_light_on".equals(action)) {
++                k.invoke(appA, 0x4e84, 1, null);
++            } else if ("reading_light_off".equals(action)) {
++                k.invoke(appA, 0x4e84, 0, null);
++            } else if ("toggle_smart_pilot".equals(action)) {
++                boolean current = callCarDataBool("isIntelligentPilotage");
++                k.invoke(appA, 0x30df0, current ? 0 : 1, null);
++            } else if ("toggle_lane_keep".equals(action)) {
++                boolean current = callCarDataBool("isLksModeSwitch");
++                k.invoke(appA, 0x30ded, current ? 0 : 1, null);
++            } else if ("toggle_smart_high_beam".equals(action)) {
++                boolean current = callCarDataBool("isHmaSwitch");
++                k.invoke(appA, 0x30de9, current ? 0 : 1, null);
++            } else if ("toggle_soc_charge".equals(action)) {
++                // Smart mode; steering key defaults to smart. UI click passes "mandatory" otherwise.
++                k.invoke(appA, 0x4e92, 1, null);
++            } else {
++                Log.w(TAG, "vehicle action not mapped: " + action);
++            }
++            Log.i(TAG, "vehicle action=" + action + " sent");
++        } catch (Throwable error) {
++            Log.w(TAG, "vehicle action failed " + action + ": "
++                    + error.getClass().getSimpleName() + ":" + error.getMessage());
++        }
++    }
++
++    private static void dispatchVehicleActionAaop(Context context, String action) {
++        try {
+             Bundle bundle = new Bundle();
+             bundle.putString("xiaobu_control_action", action);
+             Class<?> managerClass = Class.forName(
+@@ -212,7 +270,7 @@
+             Log.i(TAG, "vehicle action=" + action + " domain=" + domain
+                     + " command=" + command + " result=" + result);
+         } catch (Throwable error) {
+-            Log.w(TAG, "vehicle action unavailable " + action + ": "
++            Log.w(TAG, "vehicle action AAOP fallback unavailable " + action + ": "
+                     + error.getClass().getSimpleName());
+         }
+     }
+@@ -232,6 +290,32 @@
+         return "notify" + action.substring(0, 1).toUpperCase() + action.substring(1);
+     }
+ 
++    private static Object appAInstance(Context context) {
++        try {
++            Class<?> appClass = Class.forName("com.xiaobu.desktop.App");
++            Field appAField = appClass.getField("c");
++            return appAField.get(null);
++        } catch (Throwable error) {
++            Log.d(TAG, "App$a lookup failed: " + error.getClass().getSimpleName());
++            return null;
++        }
++    }
++
++    private static boolean callCarDataBool(String methodName) {
++        try {
++            Class<?> utilsClass = Class.forName("com.xiaobu.desktop.utils.K");
++            Field dataField = utilsClass.getField("p");
++            Object data = dataField.get(null);
++            if (data == null) return false;
++            Method method = data.getClass().getMethod(methodName);
++            Object result = method.invoke(data);
++            return Boolean.TRUE.equals(result);
++        } catch (Throwable error) {
++            Log.d(TAG, "car data " + methodName + " failed: " + error.getClass().getSimpleName());
++            return false;
++        }
++    }
++
+     public static String labelForAction(String action) {
+         for (int i = 0; i < ACTIONS.length; i++) {
+             if (ACTIONS[i].equals(action)) return LABELS[i];
+@@ -246,3 +330,4 @@
+         return -1;
+     }
+ }
++

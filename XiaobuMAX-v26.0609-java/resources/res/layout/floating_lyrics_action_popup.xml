@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/popupContainer" android:paddingTop="10dp" android:paddingBottom="10dp" android:layout_width="@dimen/dp_560" android:layout_height="wrap_content" android:weightSum="9" android:paddingStart="12dp" android:paddingEnd="12dp">
+    <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_gravity="center" android:id="@+id/opacityBtn" android:background="@drawable/floating_lyrics_close_btn_bg" android:padding="8dp" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_opacity" android:alpha="0.7"/>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_gravity="center" android:id="@+id/blackWhiteModeBtn" android:background="@drawable/floating_lyrics_close_btn_bg" android:padding="8dp" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_lyric_black_white_mode" android:alpha="0.7"/>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_gravity="center" android:id="@+id/colorBtn" android:background="@drawable/floating_lyrics_close_btn_bg" android:padding="8dp" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_palette" android:alpha="0.7"/>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_gravity="center" android:id="@+id/fontDecreaseBtn" android:background="@drawable/floating_lyrics_close_btn_bg" android:padding="8dp" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_font_size_decrease" android:alpha="0.7"/>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_gravity="center" android:id="@+id/fontIncreaseBtn" android:background="@drawable/floating_lyrics_close_btn_bg" android:padding="8dp" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_font_size_increase" android:alpha="0.7"/>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_gravity="center" android:id="@+id/lyricAlignBtn" android:background="@drawable/floating_lyrics_close_btn_bg" android:padding="8dp" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_text_align_right" android:alpha="0.7"/>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_gravity="center" android:id="@+id/pinBtn" android:background="@drawable/floating_lyrics_close_btn_bg" android:padding="8dp" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_keep_off" android:alpha="0.7"/>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_gravity="center" android:id="@+id/lockBtn" android:background="@drawable/floating_lyrics_close_btn_bg" android:padding="8dp" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_floating_unlock" android:alpha="0.7"/>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+        <ImageView android:layout_gravity="center" android:id="@+id/closeBtn" android:background="@drawable/floating_lyrics_close_btn_bg" android:padding="8dp" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_close" android:alpha="0.7"/>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:tag="layout/recent_apps_widget_view_0" android:padding="12dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <eightbitlab.com.blurview.BlurView android:id="@+id/blurView" android:background="@drawable/time_weather_widget_bg" android:layout_width="match_parent" android:layout_height="match_parent" app:blurOverlayColor="@color/white_60_transparent"/>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/actionContainer" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/appItem1" android:background="@drawable/energy_mode_item_unselected" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp" android:paddingHorizontal="6dp" android:paddingVertical="18dp">
+            <FrameLayout android:layout_width="40dp" android:layout_height="40dp">
+                <com.makeramen.roundedimageview.RoundedImageView android:layout_gravity="center" android:id="@+id/iconApp1" android:layout_width="40dp" android:layout_height="40dp" android:scaleType="fitCenter" app:riv_corner_radius="8dp"/>
+            </FrameLayout>
+            <TextView android:textSize="16sp" android:textStyle="bold" android:ellipsize="end" android:gravity="center" android:id="@+id/labelApp1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:maxLines="1" android:includeFontPadding="false"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/appItem2" android:background="@drawable/energy_mode_item_unselected" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp" android:paddingHorizontal="6dp" android:paddingVertical="18dp">
+            <FrameLayout android:layout_width="40dp" android:layout_height="40dp">
+                <com.makeramen.roundedimageview.RoundedImageView android:layout_gravity="center" android:id="@+id/iconApp2" android:layout_width="40dp" android:layout_height="40dp" android:scaleType="fitCenter" app:riv_corner_radius="8dp"/>
+            </FrameLayout>
+            <TextView android:textSize="16sp" android:textStyle="bold" android:ellipsize="end" android:gravity="center" android:id="@+id/labelApp2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:maxLines="1" android:includeFontPadding="false"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/appItem3" android:background="@drawable/energy_mode_item_unselected" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp" android:paddingHorizontal="6dp" android:paddingVertical="18dp">
+            <FrameLayout android:layout_width="40dp" android:layout_height="40dp">
+                <com.makeramen.roundedimageview.RoundedImageView android:layout_gravity="center" android:id="@+id/iconApp3" android:layout_width="40dp" android:layout_height="40dp" android:scaleType="fitCenter" app:riv_corner_radius="8dp"/>
+            </FrameLayout>
+            <TextView android:textSize="16sp" android:textStyle="bold" android:ellipsize="end" android:gravity="center" android:id="@+id/labelApp3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:maxLines="1" android:includeFontPadding="false"/>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/allAppsItem" android:background="@drawable/energy_mode_item_unselected" android:focusable="true" android:clickable="true" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingHorizontal="6dp" android:paddingVertical="18dp">
+            <FrameLayout android:layout_width="40dp" android:layout_height="40dp">
+                <com.makeramen.roundedimageview.RoundedImageView android:layout_gravity="center" android:id="@+id/iconAllApps" android:layout_width="40dp" android:layout_height="40dp" android:scaleType="fitCenter" app:riv_corner_radius="8dp"/>
+            </FrameLayout>
+            <TextView android:textSize="16sp" android:textStyle="bold" android:ellipsize="end" android:gravity="center" android:id="@+id/labelAllApps" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:maxLines="1" android:includeFontPadding="false"/>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -85,11 +85,56 @@ public final class ArcfoxVehicleBridge {
     private static final int PROP_SEND_SEAT_HEAT_RIGHT = 0x2140052D;
     private static final int PROP_SEND_SEAT_VENT_LEFT = 0x214019AB;
     private static final int PROP_SEND_SEAT_VENT_RIGHT = 0x21400549;
-    private static final int PROP_SEND_MIRROR_FOLD = 0x21400B0E;
-    private static final int PROP_SEND_TRUNK_ACTION = 0x21400ADB;
-    private static final int PROP_SEND_HEADLIGHT_MODE = 0x21400B01;
+   private static final int PROP_SEND_MIRROR_FOLD = 0x21400B0E;
+   private static final int PROP_SEND_TRUNK_ACTION = 0x21400ADB;
+   private static final int PROP_SEND_HEADLIGHT_MODE = 0x21400B01;
 
-    private static final int COMMAND_ON = 1;
+    // ARCFOX desktop-control command properties, extracted from VoiceAdaptation.
+    private static final int PROP_SEND_ESP = 0x21400B08;            // EHU_ESP_SWT_SIG
+    private static final int PROP_SEND_HDC = 0x21400B0B;            // EHU_HDC_SWT_SIG
+    private static final int PROP_SEND_AVH = 0x21400B0C;            // ICC_AVH_SWT_SIG
+    private static final int PROP_SEND_LANE_KEEP = 0x21400B3D;      // EHU_LANE_SPRT_SWT
+    private static final int PROP_SEND_SMART_PILOT = 0x21400B2F;    // EHU_INTEGT_CRS_SWT
+    private static final int PROP_SEND_HMA = 0x21400B47;            // EHU_HMA_SET
+    private static final int PROP_SEND_HI_BEAM = 0x21401B6E;       // EHU_HI_BEAM_CTRL
+    private static final int PROP_SEND_READING_LIGHT = 0x15400F04;  // READING_LIGHTS_SWITCH
+    private static final int PROP_READ_READING_LIGHT = 0x15400F03;   // READING_LIGHTS_STATE
+    private static final int PROP_SEND_CENTRAL_LOCK = 0x21400B68;   // EHU_CENTR_LOCK_CTRL
+    private static final int PROP_SEND_DOOR_UNLOCK = 0x21400AFB;   // EHU_DOOR_UNLOCK_SET
+    private static final int PROP_SEND_TRUNK_LOCK = 0x21401B70;     // EHU_TRUNK_LOCK_CTRL
+    private static final int PROP_SEND_CHILD_LOCK_LEFT = 0x2140194F; // ICC_LE_CHILD_LOCK_STS
+    private static final int PROP_SEND_CHILD_LOCK_RIGHT = 0x21401951;// ICC_RI_CHILD_LOCK_STS
+    private static final int PROP_READ_CHILD_LOCK_LEFT = 0x21401950; // EUM_LE_CHILD_LOCK_STS
+    private static final int PROP_READ_CHILD_LOCK_RIGHT = 0x21401952;// EUM_RI_CHILD_LOCK_STS
+    private static final int PROP_SEND_SOC_CHARGE = 0x21400AC5;    // EHU_SET_CHRG_END_SOC
+
+    // Desktop-control toggle command codes used by com.xiaobu.desktop.App$a.C(int,int,String).
+    // Extracted from adapter/I1.smali method O.
+    private static final int CMD_HEAD_LIGHT = 0x4e84;
+    private static final int CMD_MEDIA_BRIGHTNESS = 0x30ddb;
+    private static final int CMD_FEEDBACK_STRENGTH = 0x4e81;
+    private static final int CMD_SEAT_VENT_RIGHT = 0x4e7d;
+    private static final int CMD_CHILD_LOCK_RIGHT = 0x30de5;
+    private static final int CMD_LOCK_DOOR = 0x187df;
+    private static final int CMD_ALL_WINDOW_OPEN = 0x27a3;
+    private static final int CMD_SUNSHADE = 0x4e8f;
+    private static final int CMD_SOC = 0x4e92;
+    private static final int CMD_SEAT_HEAT_RIGHT = 0x4e7f;
+    private static final int CMD_SKY_LIGHT = 0x4e8e;
+    private static final int CMD_WIRELESS = 0x4e91;
+    private static final int CMD_AVH = 0x30de6;
+    private static final int CMD_SEAT_HEAT_LEFT = 0x4e7e;
+    private static final int CMD_CHILD_LOCK_LEFT = 0x30de4;
+    private static final int CMD_ALL_WINDOW_CLOSE = 0x27a4;
+    private static final int CMD_UNLOCK_DOOR = 0x187df;
+    private static final int CMD_ALL_WINDOW_HALF = 0x27a5;
+    private static final int CMD_DAY_TIME_LIGHT = 0x4e9a;
+    private static final int CMD_AIR_REAR_DISPLAY = 0x4e88;
+    private static final int CMD_ENGINE_VOICE = 0x4eb6;
+    private static final int CMD_ALL_WINDOW_VENTILATE = 0x27a2;
+    private static final int CMD_SEAT_VENT_LEFT = 0x4e7c;
+
+   private static final int COMMAND_ON = 1;
     private static final int COMMAND_OFF = 2;
     private static final int MAX_HVAC_FAN_LEVEL = 7;
     private static final int SEAT_OFF = 4;
@@ -340,6 +385,252 @@ public final class ArcfoxVehicleBridge {
         } catch (Throwable error) {
             Log.w(TAG, "body command failed " + action, unwrap(error));
             return false;
+        }
+    }
+
+
+    /**
+     * Executes a desktop-control toggle action via ARCFOX CarProperty commands.
+     * This is the entry point for the settings pages 桌面控制 / 桌面组件.
+     */
+    public static boolean executeControlAction(String action) {
+        Object manager = propertyManager;
+        if (manager == null) {
+            Context context = appContext;
+            if (context != null) bind(context);
+            manager = propertyManager;
+        }
+        if (manager == null || action == null) {
+            Log.w(TAG, "control action rejected: " + action);
+            return false;
+        }
+        try {
+            Log.i(TAG, "desktop control action=" + action);
+            if ("toggle_esp".equals(action)) {
+                return sendPulse(manager, PROP_SEND_ESP, AREA_GLOBAL);
+            }
+            if ("toggle_epb".equals(action)) {
+                Log.w(TAG, "EPB toggle is not exposed via CarProperty on this platform");
+                return false;
+            }
+            if ("toggle_auto_hold".equals(action)) {
+                return sendPulse(manager, PROP_SEND_AVH, AREA_GLOBAL);
+            }
+            if ("toggle_child_lock_left".equals(action)) {
+                return toggleChildLock(manager, true);
+            }
+            if ("toggle_child_lock_right".equals(action)) {
+                return toggleChildLock(manager, false);
+            }
+            if ("toggle_door_light".equals(action)) {
+                return sendPulse(manager, PROP_SEND_DOOR_UNLOCK, AREA_GLOBAL);
+            }
+            if ("reading_light_on".equals(action)) {
+                return writeInt(manager, PROP_SEND_READING_LIGHT, AREA_GLOBAL, COMMAND_ON);
+            }
+            if ("reading_light_off".equals(action)) {
+                return writeInt(manager, PROP_SEND_READING_LIGHT, AREA_GLOBAL, COMMAND_OFF);
+            }
+            if ("toggle_smart_pilot".equals(action)) {
+                return sendPulse(manager, PROP_SEND_SMART_PILOT, AREA_GLOBAL);
+            }
+            if ("toggle_lane_keep".equals(action)) {
+                return sendPulse(manager, PROP_SEND_LANE_KEEP, AREA_GLOBAL);
+            }
+            if ("toggle_smart_high_beam".equals(action)) {
+                return sendPulse(manager, PROP_SEND_HMA, AREA_GLOBAL);
+            }
+            if ("toggle_soc_charge".equals(action)) {
+                return sendPulse(manager, PROP_SEND_SOC_CHARGE, AREA_GLOBAL);
+            }
+            if ("toggle_dvr".equals(action)) {
+                Log.w(TAG, "DVR toggle is not implemented via CarProperty");
+                return false;
+            }
+            if ("toggle_trunk".equals(action)) {
+                return executeBodyCommand("trunk", true);
+            }
+            if ("toggle_mirror_fold".equals(action)) {
+                return toggleMirrorFold();
+            }
+            if ("toggle_auto_headlight".equals(action)) {
+                return executeBodyCommand("auto_headlight", !isAutoHeadlightEnabled());
+            }
+            if ("toggle_head_light".equals(action)) {
+                return sendAppCommand(CMD_HEAD_LIGHT, readDesktopCarBoolean("isHeadLightSwitch") ? 0 : 1);
+            }
+            if ("media_brightness_max".equals(action)) {
+                setScreenBrightness(255);
+                return sendAppCommand(CMD_MEDIA_BRIGHTNESS, 0xa);
+            }
+            if ("media_brightness_min".equals(action)) {
+                setScreenBrightness(0);
+                return sendAppCommand(CMD_MEDIA_BRIGHTNESS, 0);
+            }
+            if ("toggle_feedback_strength".equals(action)) {
+                int current = readDesktopCarInt("getEnergyFeedbackStrengthSwitch");
+                return sendAppCommand(CMD_FEEDBACK_STRENGTH, current == 1 ? 2 : 1);
+            }
+            if ("toggle_seat_vent_right".equals(action)) {
+                int current = readDesktopCarInt("getRightSeatVentilatingState");
+                return sendAppCommand(CMD_SEAT_VENT_RIGHT, nextSeatLevel(current));
+            }
+            if ("toggle_seat_vent_left".equals(action)) {
+                int current = readDesktopCarInt("getLeftSeatVentilatingState");
+                return sendAppCommand(CMD_SEAT_VENT_LEFT, nextSeatLevel(current));
+            }
+            if ("toggle_seat_heat_right".equals(action)) {
+                int current = readDesktopCarInt("getRightSeatWarmState");
+                return sendAppCommand(CMD_SEAT_HEAT_RIGHT, nextSeatLevel(current));
+            }
+            if ("toggle_seat_heat_left".equals(action)) {
+                int current = readDesktopCarInt("getLeftSeatWarmState");
+                return sendAppCommand(CMD_SEAT_HEAT_LEFT, nextSeatLevel(current));
+            }
+            if ("toggle_sunshade".equals(action)) {
+                int current = readDesktopCarInt("getSunshadeProgressValue");
+                return sendAppCommand(CMD_SUNSHADE, current == 0 ? 0x32 : 0);
+            }
+            if ("toggle_sky_light".equals(action)) {
+                int current = readDesktopCarInt("getSkylightProgressValue");
+                return sendAppCommand(CMD_SKY_LIGHT, current > 0 ? 0 : 0x1e);
+            }
+            if ("toggle_wireless".equals(action)) {
+                int current = readDesktopCarInt("getWirelessSwitchSwitch");
+                return sendAppCommand(CMD_WIRELESS, current == 1 ? 0 : 1);
+            }
+            if ("toggle_day_time_light".equals(action)) {
+                int current = readDesktopCarInt("getDayTimeLightSwitch");
+                return sendAppCommand(CMD_DAY_TIME_LIGHT, current == 1 ? 0 : 1);
+            }
+            if ("toggle_air_rear_display".equals(action)) {
+                int current = readDesktopCarInt("getAirRearDisplaySwitch");
+                return sendAppCommand(CMD_AIR_REAR_DISPLAY, current == 2 ? 0 : 1);
+            }
+            if ("toggle_engine_voice".equals(action)) {
+                int current = readDesktopCarInt("getEngineVoiceSimulatorSwitch");
+                return sendAppCommand(CMD_ENGINE_VOICE, current == 1 ? 0 : 1);
+            }
+            if ("lock_door".equals(action)) {
+                return sendAppCommand(CMD_LOCK_DOOR, 2);
+            }
+            if ("unlock_door".equals(action)) {
+                return sendAppCommand(CMD_UNLOCK_DOOR, 1);
+            }
+            if ("open_all_windows".equals(action)) {
+                return sendAppCommand(CMD_ALL_WINDOW_OPEN, 1);
+            }
+            if ("close_all_windows".equals(action)) {
+                return sendAppCommand(CMD_ALL_WINDOW_CLOSE, 1);
+            }
+            if ("half_open_windows".equals(action)) {
+                return sendAppCommand(CMD_ALL_WINDOW_HALF, 1);
+            }
+            if ("ventilate_windows".equals(action)) {
+                return sendAppCommand(CMD_ALL_WINDOW_VENTILATE, 1);
+            }
+            if ("open_trunk".equals(action)) {
+                return executeBodyCommand("trunk", true);
+            }
+            if ("extinguishing_screen".equals(action)) {
+                extinguishScreen();
+                return true;
+            }
+            if ("launch_carplay".equals(action)) {
+                launchCarLink("com.carplay");
+                return true;
+            }
+            if ("launch_hicar".equals(action)) {
+                launchCarLink("com.hicar");
+                return true;
+            }
+            Log.w(TAG, "unknown desktop control action " + action);
+            return false;
+        } catch (Throwable error) {
+            Log.w(TAG, "control action failed " + action, unwrap(error));
+            return false;
+        }
+    }
+
+    /** Sends a command through the launcher's own App$a.C static bridge. */
+    private static boolean sendAppCommand(int code, int value) {
+        Context context = appContext;
+        if (context == null) {
+            Log.w(TAG, "App command rejected: no context");
+            return false;
+        }
+        try {
+            Class<?> appA = Class.forName("com.xiaobu.desktop.App$a");
+            Method method = appA.getMethod("C", int.class, int.class, String.class);
+            method.invoke(null, code, value, null);
+            Log.i(TAG, "App command sent code=0x" + Integer.toHexString(code) + " value=" + value);
+            return true;
+        } catch (Throwable error) {
+            Log.w(TAG, "App command failed code=0x" + Integer.toHexString(code), unwrap(error));
+            return false;
+        }
+    }
+
+    private static boolean readDesktopCarBoolean(String methodName) {
+        try {
+            Class<?> k = Class.forName("com.xiaobu.desktop.utils.K");
+            Object data = k.getField("p").get(null);
+            if (data == null) return false;
+            Object result = data.getClass().getMethod(methodName).invoke(data);
+            if (result instanceof Boolean) return ((Boolean) result).booleanValue();
+            if (result instanceof Number) return ((Number) result).intValue() == 1;
+            return false;
+        } catch (Throwable error) {
+            Log.d(TAG, "car state read unavailable " + methodName, unwrap(error));
+            return false;
+        }
+    }
+
+    private static int readDesktopCarInt(String methodName) {
+        try {
+            Class<?> k = Class.forName("com.xiaobu.desktop.utils.K");
+            Object data = k.getField("p").get(null);
+            if (data == null) return -1;
+            Object result = data.getClass().getMethod(methodName).invoke(data);
+            if (result instanceof Number) return ((Number) result).intValue();
+            return -1;
+        } catch (Throwable error) {
+            Log.d(TAG, "car int state read unavailable " + methodName, unwrap(error));
+            return -1;
+        }
+    }
+
+    private static int nextSeatLevel(int current) {
+        if (current == 3) return 1;
+        if (current >= 1 && current <= 2) return current + 1;
+        return 1;
+    }
+
+    private static boolean sendPulse(Object manager, int property, int area) throws Exception {
+        return writeInt(manager, property, area, COMMAND_ON);
+    }
+
+    private static boolean toggleChildLock(Object manager, boolean left) throws Exception {
+        int readProperty = left ? PROP_READ_CHILD_LOCK_LEFT : PROP_READ_CHILD_LOCK_RIGHT;
+        int sendProperty = left ? PROP_SEND_CHILD_LOCK_LEFT : PROP_SEND_CHILD_LOCK_RIGHT;
+        int current = readChildLockState(manager, readProperty);
+        int desired = (current == COMMAND_ON) ? COMMAND_OFF : COMMAND_ON;
+        return writeInt(manager, sendProperty, AREA_GLOBAL, desired);
+    }
+
+    private static int readChildLockState(Object manager, int property) {
+        if (manager == null) return -1;
+        try {
+            Object value = manager.getClass().getMethod("getProperty",
+                    Integer.TYPE, Integer.TYPE)
+                    .invoke(manager, property, AREA_GLOBAL);
+            if (value == null) return -1;
+            Object raw = value.getClass().getMethod("getValue").invoke(value);
+            int state = Math.round(number(raw));
+            return state == COMMAND_ON || state == COMMAND_OFF ? state : -1;
+        } catch (Throwable error) {
+            Log.d(TAG, "child lock state read unavailable", unwrap(error));
+            return -1;
         }
     }
 
@@ -1123,6 +1414,48 @@ public final class ArcfoxVehicleBridge {
             return Float.parseFloat(String.valueOf(value));
         } catch (RuntimeException ignored) {
             return 0.0f;
+        }
+    }
+
+    private static void setScreenBrightness(int value) {
+        Context context = appContext;
+        if (context == null) return;
+        try {
+            android.provider.Settings.System.putInt(
+                    context.getContentResolver(),
+                    android.provider.Settings.System.SCREEN_BRIGHTNESS,
+                    Math.max(0, Math.min(255, value)));
+        } catch (Throwable error) {
+            Log.w(TAG, "screen brightness set unavailable", unwrap(error));
+        }
+    }
+
+    private static void extinguishScreen() {
+        Context context = appContext;
+        if (context == null) return;
+        try {
+            context.sendBroadcast(new android.content.Intent("android.intent.action.SCREEN_OFF"));
+        } catch (Throwable error) {
+            Log.w(TAG, "extinguish screen unavailable", unwrap(error));
+        }
+    }
+
+    private static void launchCarLink(String packageHint) {
+        Context context = appContext;
+        if (context == null) return;
+        try {
+            android.content.pm.PackageManager pm = context.getPackageManager();
+            android.content.Intent intent = pm.getLaunchIntentForPackage(packageHint);
+            if (intent != null) {
+                intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(intent);
+                return;
+            }
+            // Fallback: broadcast used by the launcher for CarPlay/HiCar cards.
+            context.sendBroadcast(new android.content.Intent("EVENT_BUS_UPDATE_UI_D_C_STYLE")
+                    .putExtra("pkg", packageHint));
+        } catch (Throwable error) {
+            Log.w(TAG, "car link launch unavailable " + packageHint, unwrap(error));
         }
     }
 

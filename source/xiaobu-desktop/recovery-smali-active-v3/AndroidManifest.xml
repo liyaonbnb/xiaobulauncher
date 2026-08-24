@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.xiaobu.desktop" platformBuildVersionCode="35" platformBuildVersionName="15">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.xiaobu.desktop" android:sharedUserId="android.uid.system" platformBuildVersionCode="35" platformBuildVersionName="15">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
@@ -52,6 +52,11 @@
     <uses-permission android:name="android.permission.BYDAUTO_VIDEO_SET"/>
     <uses-permission android:name="android.permission.BYDAUTO_VIDEO_GET"/>
     <uses-permission android:name="android.permission.BYDAUTO_GEARBOX_GET"/>
+    <uses-permission android:name="android.car.permission.CAR_VENDOR_EXTENSION"/>
+    <uses-permission android:name="android.car.permission.CONTROL_CAR_CLIMATE"/>
+    <uses-permission android:name="android.car.permission.CAR_SPEED"/>
+    <uses-permission android:name="android.car.permission.CAR_ENERGY"/>
+    <uses-permission android:name="android.car.permission.CAR_INFO"/>
     <uses-permission android:name="com.byd.ditrainer.permission.CORE"/>
     <uses-permission android:name="com.byd.autovoice.permission.thirdapp"/>
     <uses-permission android:name="com.byd.autovoice.permission.tts"/>
@@ -67,7 +72,7 @@
     <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
     <permission android:name="com.xiaobu.desktop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
     <uses-permission android:name="com.xiaobu.desktop.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
-    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/b" android:extractNativeLibs="false" android:fullBackupContent="@xml/a" android:hardwareAccelerated="true" android:icon="@mipmap/a" android:label="@string/be" android:largeHeap="true" android:name="com.xiaobu.desktop.App" android:networkSecurityConfig="@xml/d" android:requestLegacyExternalStorage="true" android:roundIcon="@mipmap/c" android:supportsRtl="false" android:theme="@style/od">
+    <application android:allowBackup="true" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/b" android:extractNativeLibs="true" android:fullBackupContent="@xml/a" android:hardwareAccelerated="true" android:icon="@mipmap/a" android:label="@string/be" android:largeHeap="true" android:name="com.xiaobu.desktop.App" android:networkSecurityConfig="@xml/d" android:requestLegacyExternalStorage="true" android:roundIcon="@mipmap/c" android:supportsRtl="false" android:theme="@style/od">
         <meta-data android:name="design_width_in_dp" android:value="1920"/>
         <meta-data android:name="design_height_in_dp" android:value="1080"/>
         <receiver android:exported="true" android:name="com.xiaobu.desktop.broadcast_receiver.LegacyActionReceiver">
@@ -178,7 +183,7 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
             </intent-filter>
         </receiver>
-        <activity android:configChanges="keyboardHidden|orientation|uiMode|screenSize" android:enabled="false" android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTask" android:name="com.xiaobu.desktop.ui.activity.MainActivity" android:screenOrientation="unspecified" android:taskAffinity="" android:theme="@style/rv" android:windowSoftInputMode="stateHidden|adjustPan">
+        <activity android:configChanges="keyboardHidden|orientation|uiMode|screenSize" android:enabled="true" android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTask" android:name="com.xiaobu.desktop.ui.activity.MainActivity" android:screenOrientation="unspecified" android:taskAffinity="" android:theme="@style/rv" android:windowSoftInputMode="stateHidden|adjustPan">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.HOME"/>
@@ -220,3 +225,5 @@
         </receiver>
     </application>
 </manifest>
+
+

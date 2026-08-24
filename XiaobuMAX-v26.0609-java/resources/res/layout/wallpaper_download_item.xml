@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:tag="layout/wallpaper_download_item_0" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="20dp" app:cardElevation="6dp" app:strokeWidth="0dp">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@+id/coverIv" android:background="#f0f0f0" android:layout_width="match_parent" android:layout_height="200dp" android:scaleType="centerCrop"/>
+            <ImageView android:layout_gravity="end|top" android:id="@+id/checkboxIv" android:background="@drawable/checkbox_background" android:padding="6dp" android:visibility="gone" android:layout_width="36dp" android:layout_height="36dp" android:layout_margin="12dp" android:src="@drawable/ic_check_box_outline" app:tint="@android:color/white"/>
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:padding="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="20sp" android:textStyle="bold" android:textColor="?android:attr/textColorPrimary" android:ellipsize="end" android:id="@+id/nameTv" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1"/>
+            <TextView android:textSize="14sp" android:textColor="?android:attr/textColorSecondary" android:ellipsize="end" android:id="@+id/infoTv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:maxLines="1"/>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp">
+                <com.google.android.material.button.MaterialButton android:textSize="15sp" android:textColor="@android:color/white" android:id="@+id/setBtn" android:layout_width="0dp" android:layout_height="48dp" android:text="@string/set_as_wallpaper" android:layout_weight="1" app:backgroundTint="@color/main_day" app:cornerRadius="24dp" style="@style/Widget.Material3.Button"/>
+                <com.google.android.material.button.MaterialButton android:textSize="15sp" android:textColor="@color/delete_red" android:id="@+id/deleteBtn" android:layout_width="0dp" android:layout_height="48dp" android:text="@string/delete" android:layout_weight="1" android:layout_marginStart="12dp" app:cornerRadius="24dp" app:strokeColor="@color/delete_red" style="@style/Widget.Material3.Button.OutlinedButton"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

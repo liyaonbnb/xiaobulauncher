@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:tag="layout/fan_speed_popup_window_0" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:layout_gravity="start|bottom" android:id="@+id/popupContainer" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/popupContentContainer" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="10dp" android:paddingVertical="12dp">
+            <ImageView android:id="@+id/leftFanIcon" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_climate_fan_speed"/>
+            <SeekBar android:id="@+id/fanSpeedSeekBar" android:layout_width="170dp" android:layout_height="28dp" android:max="10" android:paddingStart="12dp" android:paddingEnd="12dp" android:splitTrack="false" android:layout_marginHorizontal="5dp"/>
+            <ImageView android:id="@+id/rightFanIcon" android:layout_width="50dp" android:layout_height="50dp" android:src="@drawable/ic_climate_fan_speed"/>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

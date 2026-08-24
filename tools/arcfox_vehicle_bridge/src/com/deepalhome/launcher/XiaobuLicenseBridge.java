@@ -1,9 +1,13 @@
 package com.deepalhome.launcher;
 
 import android.app.AlertDialog;
+import android.app.Activity;
 import android.app.Application;
+import android.app.AppOpsManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.os.Build;
@@ -24,9 +28,13 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import android.net.Uri;
+
 import org.json.JSONObject;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -39,7 +47,6 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
-import java.util.UUID;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -53,10 +60,10 @@ import javax.crypto.spec.GCMParameterSpec;
 /**
  * Device-bound Xiaobu authorization client.
  *
- * <p>The bridge never uploads VIN, MAC, ADB serial, IMEI, or a raw Android ID. It sends only a
- * SHA-256 device fingerprint and an opaque server-issued credential. Network and keystore errors
- * are fail-closed after a finite offline grace period and are never allowed to escape into launcher
- * lifecycle methods.</p>
+ * <p>The bridge reuses the vehicle assistant's server-issued UUID when it is available. It never
+ * uploads VIN, MAC, ADB serial, IMEI, or a raw Android ID. The UUID is paired with an opaque
+ * server-issued credential; network and keystore errors are fail-closed after a finite offline
+ * grace period and are never allowed to escape into launcher lifecycle methods.</p>
  */
 public final class XiaobuLicenseBridge {
     public interface Callback {
@@ -73,10 +80,13 @@ public final class XiaobuLicenseBridge {
     private static final String CLIENT_TYPE = "xiaobu_launcher";
     private static final String ACTION_CHANGED =
             "com.xiaobu.desktop.action.LICENSE_CHANGED";
+    private static final String HELPER_CONFIG_PATH =
+            "/data/user/0/cn.leexiaobu.tool/files/config.json";
     private static final String KEY_ALIAS = "xiaobu_license_credential_v1";
     private static final String KEY_BASE_URL = "server_base_url";
+    private static final String KEY_DEVICE_UUID = "device_uuid";
+    // Kept for migration from the first bridge build, which stored a SHA-256 fingerprint here.
     private static final String KEY_FINGERPRINT = "device_fingerprint_sha256";
-    private static final String KEY_INSTALL_ID = "install_id";
     private static final String KEY_TOKEN_CIPHER = "credential_cipher";
     private static final String KEY_TOKEN_IV = "credential_iv";
     private static final String KEY_AUTHORIZED = "server_authorized";
@@ -105,6 +115,8 @@ public final class XiaobuLicenseBridge {
     private static volatile boolean initialized;
     private static volatile boolean scheduled;
     private static volatile String memoryCredential = "";
+    private static volatile boolean permissionDialogShowing;
+    private static volatile boolean startupActivationShown;
 
     private XiaobuLicenseBridge() {}
 
@@ -139,6 +151,197 @@ public final class XiaobuLicenseBridge {
         }
     }
 
+    /** Checks the permissions needed by the launcher before it starts its overlay services. */
+    public static void checkRequiredPermissions(final Activity activity) {
+        if (activity == null || activity.isFinishing()) return;
+        MAIN.post(new Runnable() {
+            @Override public void run() {
+                try {
+                    initialize(activity);
+                    // The launcher runs as the platform system UID on this head unit.
+                    // Restore the two persisted capabilities before showing a dialog;
+                    // package updates and vendor boot scripts can temporarily clear
+                    // the service/AppOps state even though the user already approved it.
+                    boolean accessibilityGranted = hasAccessibilityPermission(activity);
+                    if (!accessibilityGranted) {
+                        accessibilityGranted = grantAccessibilityPermission(activity);
+                    }
+                    if (!accessibilityGranted) {
+                        showPermissionDialog(activity, false);
+                        return;
+                    }
+                    boolean overlayGranted = hasOverlayPermission(activity);
+                    if (!overlayGranted) {
+                        overlayGranted = grantOverlayPermission(activity);
+                    }
+                    if (!overlayGranted) {
+                        showPermissionDialog(activity, true);
+                        return;
+                    }
+                    if (!hasCredential() && !startupActivationShown) {
+                        startupActivationShown = true;
+                        showActivationDialog(activity);
+                    }
+                } catch (Throwable error) {
+                    Log.w(TAG, "required permission check unavailable", error);
+                }
+            }
+        });
+    }
+
+    private static boolean hasAccessibilityPermission(Context context) {
+        try {
+            String enabled = Settings.Secure.getString(
+                    context.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+            if (TextUtils.isEmpty(enabled)) return false;
+            String expected = new ComponentName(context,
+                    "com.xiaobu.desktop.service.CarAccessibilityService").flattenToString();
+            String packageName = context.getPackageName();
+            for (String value : enabled.split(":")) {
+                String normalized = value == null ? "" : value.trim();
+                if (expected.equalsIgnoreCase(normalized)
+                        || normalized.startsWith(packageName + "/")) {
+                    return true;
+                }
+            }
+        } catch (Throwable error) {
+            Log.w(TAG, "accessibility permission check failed", error);
+        }
+        return false;
+    }
+
+    private static boolean hasOverlayPermission(Context context) {
+        if (Build.VERSION.SDK_INT < 23) return true;
+        try {
+            return Settings.canDrawOverlays(context);
+        } catch (Throwable error) {
+            Log.w(TAG, "overlay permission check failed", error);
+            return false;
+        }
+    }
+
+    private static void showPermissionDialog(final Activity activity, final boolean overlay) {
+        if (activity.isFinishing() || permissionDialogShowing) return;
+        permissionDialogShowing = true;
+        String title = overlay ? "需要悬浮窗权限" : "需要无障碍权限";
+        String message = overlay
+                ? "小布桌面需要悬浮窗权限来显示桌面和全屏控件。点击确定后将完成授权并打开系统设置。"
+                : "小布桌面需要无障碍权限来读取车辆档位并执行桌面控制。点击确定后将完成授权并打开系统设置。";
+        try {
+            final AlertDialog dialog = new AlertDialog.Builder(activity)
+                    .setTitle(title)
+                    .setMessage(message)
+                    .setNegativeButton("取消", null)
+                    .setPositiveButton("确定", new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface ignored, int which) {
+                            boolean granted = overlay
+                                    ? grantOverlayPermission(activity)
+                                    : grantAccessibilityPermission(activity);
+                            if (granted) {
+                                Toast.makeText(activity, overlay
+                                        ? "悬浮窗权限已启用"
+                                        : "无障碍权限已启用", Toast.LENGTH_SHORT).show();
+                            }
+                            openPermissionSettings(activity, overlay);
+                        }
+                    }).create();
+            dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                @Override public void onDismiss(DialogInterface ignored) {
+                    permissionDialogShowing = false;
+                }
+            });
+            dialog.show();
+        } catch (Throwable error) {
+            permissionDialogShowing = false;
+            Log.w(TAG, "permission dialog unavailable", error);
+        }
+    }
+
+    /**
+     * The car image resolves accessibility settings through a framework forwarding stub.
+     * The launcher is platform-signed and runs as uid 1000, so it may safely register only its
+     * own declared service before opening the resolved settings surface.
+     */
+    private static boolean grantAccessibilityPermission(Context context) {
+        try {
+            String enabled = Settings.Secure.getString(
+                    context.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+            String expected = new ComponentName(context,
+                    "com.xiaobu.desktop.service.CarAccessibilityService").flattenToString();
+            if (TextUtils.isEmpty(enabled)) {
+                enabled = expected;
+            } else if (!enabled.contains(expected)) {
+                enabled = enabled + ":" + expected;
+            }
+            boolean wroteServices = Settings.Secure.putString(context.getContentResolver(),
+                    Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, enabled);
+            boolean wroteEnabled = Settings.Secure.putInt(context.getContentResolver(),
+                    Settings.Secure.ACCESSIBILITY_ENABLED, 1);
+            return (wroteServices || wroteEnabled) && hasAccessibilityPermission(context);
+        } catch (Throwable error) {
+            Log.w(TAG, "accessibility self-grant unavailable", error);
+            return false;
+        }
+    }
+
+    private static boolean grantOverlayPermission(Context context) {
+        if (Build.VERSION.SDK_INT < 23 || hasOverlayPermission(context)) return true;
+        try {
+            AppOpsManager appOps = (AppOpsManager) context.getSystemService(Context.APP_OPS_SERVICE);
+            if (appOps == null) return false;
+            AppOpsManager.class.getMethod("setMode", String.class, int.class,
+                    String.class, int.class).invoke(appOps,
+                    AppOpsManager.OPSTR_SYSTEM_ALERT_WINDOW,
+                    context.getApplicationInfo().uid, context.getPackageName(),
+                    AppOpsManager.MODE_ALLOWED);
+            return hasOverlayPermission(context);
+        } catch (Throwable error) {
+            Log.w(TAG, "overlay self-grant unavailable", error);
+            return false;
+        }
+    }
+
+    private static void openPermissionSettings(Activity activity, boolean overlay) {
+        try {
+            Intent intent = overlay
+                    ? new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:" + activity.getPackageName()))
+                    : new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ComponentName target = intent.resolveActivity(activity.getPackageManager());
+            // This head unit resolves accessibility settings through the framework stub,
+            // which forwards the action into CarSettings. Do not reject that resolver.
+            if (target != null) {
+                activity.startActivity(intent);
+                return;
+            }
+        } catch (Throwable error) {
+            Log.w(TAG, "specific permission settings launch failed", error);
+        }
+        try {
+            Intent fallback = new Intent(Settings.ACTION_SETTINGS)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (fallback.resolveActivity(activity.getPackageManager()) != null) {
+                activity.startActivity(fallback);
+                return;
+            }
+        } catch (Throwable error) {
+            Log.w(TAG, "settings fallback launch failed", error);
+        }
+        try {
+            Intent adayoSettings = new Intent()
+                    .setComponent(new ComponentName(
+                            "com.adayo.app.setting",
+                            "com.adayo.app.setting.ui.activity.MainActivity"))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            if (adayoSettings.resolveActivity(activity.getPackageManager()) != null) {
+                activity.startActivity(adayoSettings);
+            }
+        } catch (Throwable error) {
+            Log.w(TAG, "Adayo settings fallback launch failed", error);
+        }
+    }
+
     public static void configure(Context context, String baseUrl) {
         try {
             Context app = safeApplicationContext(context);
@@ -162,29 +365,91 @@ public final class XiaobuLicenseBridge {
             Context app = safeApplicationContext(context);
             if (app == null) return "";
             SharedPreferences prefs = preferences(app);
-            String cached = prefs.getString(KEY_FINGERPRINT, "");
-            if (!TextUtils.isEmpty(cached)) return cached;
-            String installId = prefs.getString(KEY_INSTALL_ID, "");
-            if (TextUtils.isEmpty(installId)) {
-                installId = UUID.randomUUID().toString();
-                prefs.edit().putString(KEY_INSTALL_ID, installId).commit();
+            String helperUuid = readHelperDeviceUuid();
+            if (isUsableDeviceUuid(helperUuid)) {
+                prefs.edit().putString(KEY_DEVICE_UUID, helperUuid)
+                        .putString(KEY_FINGERPRINT, helperUuid).apply();
+                return helperUuid;
             }
-            String androidId = Settings.Secure.getString(
-                    app.getContentResolver(), Settings.Secure.ANDROID_ID);
-            String identitySeed = TextUtils.isEmpty(androidId) ? installId : androidId;
-            String material = app.getPackageName() + '\n'
-                    + identitySeed + '\n'
-                    + nullToEmpty(Build.BOARD) + '\n'
-                    + nullToEmpty(Build.DEVICE) + '\n'
-                    + nullToEmpty(Build.HARDWARE) + '\n'
-                    + nullToEmpty(Build.MODEL);
-            String fingerprint = sha256(material.getBytes(UTF8));
-            prefs.edit().putString(KEY_FINGERPRINT, fingerprint).apply();
-            return fingerprint;
+            String cached = prefs.getString(KEY_DEVICE_UUID, "");
+            if (!isUsableDeviceUuid(cached)) {
+                cached = prefs.getString(KEY_FINGERPRINT, "");
+            }
+            if (isUsableDeviceUuid(cached)) return cached;
+
+            String vehicleUuid = "";
+            try {
+                vehicleUuid = Settings.System.getString(
+                        app.getContentResolver(), "adayo_uuid_key");
+            } catch (Throwable ignored) {}
+            if (isUsableDeviceUuid(vehicleUuid)) {
+                prefs.edit().putString(KEY_DEVICE_UUID, vehicleUuid)
+                        .putString(KEY_FINGERPRINT, vehicleUuid).apply();
+                return vehicleUuid;
+            }
+
+            // An unbound device must submit an empty UUID so the server can allocate and return
+            // the canonical value. Never turn a local random ID or an old SHA-256 fingerprint
+            // into a new binding that cannot match an existing card.
+            return "";
         } catch (Throwable error) {
-            Log.w(TAG, "device fingerprint unavailable", error);
+            Log.w(TAG, "device UUID unavailable", error);
             return "";
         }
+    }
+
+    private static String readHelperDeviceUuid() {
+        File configFile = new File(HELPER_CONFIG_PATH);
+        if (!configFile.isFile() || !configFile.canRead()) return "";
+        FileInputStream input = null;
+        try {
+            input = new FileInputStream(configFile);
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            byte[] buffer = new byte[2048];
+            int count;
+            int total = 0;
+            while ((count = input.read(buffer)) != -1 && total < 64 * 1024) {
+                int accepted = Math.min(count, 64 * 1024 - total);
+                output.write(buffer, 0, accepted);
+                total += accepted;
+                if (accepted != count) break;
+            }
+            JSONObject config = new JSONObject(new String(output.toByteArray(), UTF8));
+            String cookie = config.optString("appsCookie", "");
+            int marker = cookie.indexOf("user_uuid=");
+            if (marker < 0) return "";
+            String value = cookie.substring(marker + "user_uuid=".length());
+            int separator = value.indexOf('&');
+            if (separator >= 0) value = value.substring(0, separator);
+            return normalizeDeviceUuid(value);
+        } catch (Throwable error) {
+            Log.w(TAG, "vehicle assistant UUID unavailable");
+            return "";
+        } finally {
+            if (input != null) try { input.close(); } catch (Throwable ignored) {}
+        }
+    }
+
+    private static String normalizeDeviceUuid(String value) {
+        if (value == null) return "";
+        return value.trim();
+    }
+
+    private static boolean isUsableDeviceUuid(String value) {
+        String normalized = normalizeDeviceUuid(value);
+        if (normalized.length() != 36) return false;
+        for (int index = 0; index < normalized.length(); index++) {
+            if (index == 8 || index == 13 || index == 18 || index == 23) {
+                if (normalized.charAt(index) != '-') return false;
+                continue;
+            }
+            char ch = normalized.charAt(index);
+            boolean hex = (ch >= '0' && ch <= '9')
+                    || (ch >= 'a' && ch <= 'f')
+                    || (ch >= 'A' && ch <= 'F');
+            if (!hex) return false;
+        }
+        return true;
     }
 
     public static void activateAsync(final Context context, final String licenseCode,
@@ -317,6 +582,7 @@ public final class XiaobuLicenseBridge {
         try {
             final Context context = root.getContext();
             initialize(context);
+            PGearFullscreen.bindSettings(root);
             int statusId = context.getResources().getIdentifier(
                     "xiaobuLicenseStatus", "id", context.getPackageName());
             int buttonId = context.getResources().getIdentifier(
@@ -491,11 +757,15 @@ public final class XiaobuLicenseBridge {
             JSONObject result = root.optJSONObject("result");
             if (result == null) throw new ProtocolException("激活响应缺少result对象");
             String credential = result.optString("deviceToken", "").trim();
+            String issuedUuid = normalizeDeviceUuid(result.optString("uuid", ""));
             Boolean authorizedValue = booleanValue(result, "allowed");
             boolean authorized = authorizedValue != null && authorizedValue.booleanValue();
             if (!authorized || TextUtils.isEmpty(credential)) {
                 String message = activationFailureMessage(root, result);
                 return new ActivationResult(false, message, 0L, false);
+            }
+            if (!isUsableDeviceUuid(issuedUuid)) {
+                return new ActivationResult(false, "激活响应缺少有效设备UUID", 0L, false);
             }
             long now = System.currentTimeMillis();
             long expiresAt = parseExpiresAt(result, root);
@@ -504,6 +774,8 @@ public final class XiaobuLicenseBridge {
             persistCredential(app, credential);
             memoryCredential = credential;
             preferences(app).edit()
+                    .putString(KEY_DEVICE_UUID, issuedUuid)
+                    .putString(KEY_FINGERPRINT, issuedUuid)
                     .putBoolean(KEY_AUTHORIZED, true)
                     .putBoolean(FEATURE_PREFIX + DEFAULT_FEATURE, true)
                     .putLong(FEATURE_CHECK_PREFIX + DEFAULT_FEATURE, now)
@@ -557,12 +829,16 @@ public final class XiaobuLicenseBridge {
                 throw new ProtocolException("功能校验响应缺少data.allowed");
             }
             boolean authorized = authorizedValue.booleanValue();
+            String checkedFeature = feature;
             if (!authorized && DEFAULT_FEATURE.equals(feature)
                     && shouldTryLegacyFeature(root, data)) {
                 FeatureResult fallback = checkFeature(app, credential, LEGACY_FEATURE);
                 authorized = fallback.allowed;
                 root = fallback.root;
                 data = fallback.data;
+                if (authorized) {
+                    checkedFeature = LEGACY_FEATURE;
+                }
             }
             long now = System.currentTimeMillis();
             long expiresAt = parseExpiresAt(data, root);
@@ -577,13 +853,16 @@ public final class XiaobuLicenseBridge {
                     preferences(app).getString(KEY_MEMBER_LEVEL, "")).trim();
             SharedPreferences.Editor editor = preferences(app).edit()
                     .putBoolean(KEY_AUTHORIZED, true)
-                    .putBoolean(FEATURE_PREFIX + feature, authorized)
-                    .putLong(FEATURE_CHECK_PREFIX + feature, now)
+                    .putBoolean(FEATURE_PREFIX + checkedFeature, authorized)
+                    .putLong(FEATURE_CHECK_PREFIX + checkedFeature, now)
                     .putLong(KEY_EXPIRES, expiresAt)
                     .putLong(KEY_LAST_VERIFIED, now)
                     .putLong(KEY_OFFLINE_GRACE, graceMs)
                     .putString(KEY_MEMBER_LEVEL, memberLevel)
                     .putString(KEY_MESSAGE, authorized ? "授权有效" : "授权不包含此功能");
+            if (authorized && !DEFAULT_FEATURE.equals(checkedFeature)) {
+                editor.putBoolean(FEATURE_PREFIX + DEFAULT_FEATURE, true);
+            }
             editor.apply();
             notifyChanged(app);
             return new ActivationResult(authorized,
@@ -654,6 +933,16 @@ public final class XiaobuLicenseBridge {
     private static boolean shouldTryLegacyFeature(JSONObject root, JSONObject data) {
         Boolean configured = firstBoolean(data, root, "configured", "featureExists");
         if (configured != null && !configured.booleanValue()) return true;
+        String reason = firstString(data, root, "reason", "errorCode", "error");
+        String normalizedReason = reason.toLowerCase(Locale.US);
+        if (normalizedReason.contains("feature_not_found")
+                || normalizedReason.contains("unknown_feature")
+                || normalizedReason.contains("feature_not_configured")
+                || normalizedReason.contains("功能码不存在")
+                || normalizedReason.contains("功能未配置")
+                || normalizedReason.contains("未找到功能")) {
+            return true;
+        }
         String message = responseMessage(root, "").toLowerCase(Locale.US);
         return message.contains("unknown feature") || message.contains("feature not found")
                 || message.contains("功能码不存在") || message.contains("功能未配置")
@@ -840,7 +1129,10 @@ public final class XiaobuLicenseBridge {
         String reason = result == null ? "" : result.optString("reason", "").trim();
         if ("CARD_INVALID".equalsIgnoreCase(reason)) return "授权码无效";
         if ("CARD_EXPIRED".equalsIgnoreCase(reason)) return "授权码已到期";
-        if ("DEVICE_MISMATCH".equalsIgnoreCase(reason)) return "授权码已绑定其他车机";
+        if ("DEVICE_MISMATCH".equalsIgnoreCase(reason)
+                || "UUID_MISMATCH".equalsIgnoreCase(reason)) {
+            return "授权码已绑定其他车机";
+        }
         if ("CARD_DISABLED".equalsIgnoreCase(reason)) return "授权码已停用";
         return responseMessage(root, "授权码无效或不可用");
     }

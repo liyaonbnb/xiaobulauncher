@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="file_browser_icon_size">56dp</dimen>
+    <dimen name="file_browser_item_height">88dp</dimen>
+    <dimen name="material_button_height">64dp</dimen>
+    <dimen name="material_button_min_width">120dp</dimen>
+    <dimen name="tab_layout_text_size">28sp</dimen>
+    <dimen name="wallpaper_grid_spacing">24dp</dimen>
+    <dimen name="wallpaper_item_subtitle_text_size">20sp</dimen>
+    <dimen name="wallpaper_item_title_text_size">28sp</dimen>
+    <dimen name="wallpaper_management_action_text_size">28sp</dimen>
+    <dimen name="wallpaper_management_nav_text_size">32sp</dimen>
+    <dimen name="wallpaper_management_title_text_size">42sp</dimen>
+    <dimen name="wallpaper_preview_button_height">56dp</dimen>
+    <dimen name="wallpaper_preview_button_text_size">22sp</dimen>
+</resources>

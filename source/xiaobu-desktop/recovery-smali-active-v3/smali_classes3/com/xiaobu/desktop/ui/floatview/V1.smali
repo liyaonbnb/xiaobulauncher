@@ -4816,6 +4816,8 @@
     .line 179
     invoke-interface {v1, v2, v0}, Landroid/view/ViewManager;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
+    invoke-static {p0}, Lcom/deepalhome/launcher/PGearFullscreen;->bindSettingsPopupOwner(Ljava/lang/Object;)V
+
     .line 180
     .line 181
     .line 182

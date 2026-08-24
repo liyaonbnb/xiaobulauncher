@@ -21302,6 +21302,8 @@
     .line 36
     invoke-super {p0, p1}, Lcom/xiaobu/desktop/ui/activity/v;->onCreate(Landroid/os/Bundle;)V
 
+    invoke-static {p0}, Lcom/deepalhome/launcher/PGearFullscreen;->attach(Landroid/app/Activity;)V
+
     .line 37
     .line 38
     .line 39
@@ -23998,6 +24000,8 @@
     .line 45
     .line 46
     invoke-super {p0}, Lcom/xiaobu/desktop/ui/activity/v;->onDestroy()V
+
+    invoke-static {p0}, Lcom/deepalhome/launcher/PGearFullscreen;->onDestroy(Landroid/app/Activity;)V
 
     .line 47
     .line 48
@@ -28313,6 +28317,8 @@
     .line 1
     invoke-super {p0}, Lcom/xiaobu/desktop/ui/activity/v;->onPause()V
 
+    invoke-static {p0}, Lcom/deepalhome/launcher/PGearFullscreen;->onPause(Landroid/app/Activity;)V
+
     .line 2
     .line 3
     .line 4
@@ -28385,6 +28391,12 @@
 
     .line 1
     invoke-super {p0}, Lcom/xiaobu/desktop/ui/activity/v;->onResume()V
+
+    invoke-static {p0}, Lcom/deepalhome/launcher/PGearFullscreen;->onResume(Landroid/app/Activity;)V
+
+    invoke-static {p0}, Lcom/deepalhome/launcher/PGearFullscreen;->bindSettings(Landroid/app/Activity;)V
+
+    invoke-static {p0}, Lcom/deepalhome/launcher/XiaobuLicenseBridge;->checkRequiredPermissions(Landroid/app/Activity;)V
 
     .line 2
     .line 3
@@ -28497,6 +28509,16 @@
     .line 59
     .line 60
     :cond_1
+    return-void
+.end method
+
+.method public onWindowFocusChanged(Z)V
+    .locals 0
+
+    invoke-super {p0, p1}, Lcom/xiaobu/desktop/ui/activity/v;->onWindowFocusChanged(Z)V
+
+    invoke-static {p0, p1}, Lcom/deepalhome/launcher/PGearFullscreen;->onWindowFocusChanged(Landroid/app/Activity;Z)V
+
     return-void
 .end method
 

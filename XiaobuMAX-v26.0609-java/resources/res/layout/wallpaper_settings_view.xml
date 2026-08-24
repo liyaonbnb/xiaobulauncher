@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:tag="layout/wallpaper_settings_view_0" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:id="@+id/wallpaperCard" android:background="@drawable/settings_section_bg_night" android:padding="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="16sp" android:textColor="@color/text_light_night" android:id="@+id/wallpaperSettingsTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wallpaper_settings"/>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/wallpaperCenterBtn" android:paddingTop="2dp" android:paddingBottom="2dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:foreground="?attr/selectableItemBackground">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="20sp" android:textColor="@color/text_light_night" android:id="@+id/wallpaperCenterTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/go_download"/>
+                    <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:id="@+id/wallpaperCenterHintTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/wallpaper_center"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="20sp" android:textColor="@color/text_light_night" android:id="@+id/twoFingerWallpaperTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/layout_two_finger_wallpaper_title"/>
+                    <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:id="@+id/twoFingerWallpaperHintTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/layout_two_finger_wallpaper_hint"/>
+                </LinearLayout>
+                <com.kyleduo.switchbutton.SwitchButton android:id="@+id/twoFingerWallpaperSwitch" android:layout_width="80dp" android:layout_height="44dp" app:kswBackColor="@drawable/switch_btn_bg" app:kswThumbColor="@color/white" app:kswThumbMargin="8dp" app:kswThumbRangeRatio="2.3"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="20sp" android:textColor="@color/text_light_night" android:id="@+id/wallpaperCarouselTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wallpaper_carousel_title"/>
+                    <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:id="@+id/wallpaperCarouselHintTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/wallpaper_carousel_hint"/>
+                </LinearLayout>
+                <com.kyleduo.switchbutton.SwitchButton android:id="@+id/wallpaperCarouselSwitch" android:layout_width="80dp" android:layout_height="44dp" app:kswBackColor="@drawable/switch_btn_bg" app:kswThumbColor="@color/white" app:kswThumbMargin="8dp" app:kswThumbRangeRatio="2.3"/>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@+id/wallpaperCarouselIntervalContainer" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <TextView android:textSize="16sp" android:textColor="@color/text_light_night" android:id="@+id/wallpaperCarouselIntervalTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wallpaper_carousel_interval_title"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                    <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:gravity="center_horizontal" android:id="@+id/wallpaperCarouselIntervalValueTv" android:layout_width="100dp" android:layout_height="wrap_content" android:text="1分钟" android:maxLines="1"/>
+                    <SeekBar android:id="@+id/wallpaperCarouselIntervalSeekbar" android:layout_width="0dp" android:layout_height="wrap_content" android:max="1439" android:progress="0" android:layout_weight="1" android:layout_marginStart="8dp" android:layout_marginEnd="8dp"/>
+                    <TextView android:textSize="12sp" android:textColor="@color/text_hint_night" android:id="@+id/wallpaperCarouselIntervalMaxTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="24h"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="20sp" android:textColor="@color/text_light_night" android:id="@+id/wallpaperSubscribeBingTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wallpaper_subscribe_bing_title"/>
+                    <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:id="@+id/wallpaperSubscribeBingHintTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/wallpaper_subscribe_bing_hint"/>
+                </LinearLayout>
+                <com.kyleduo.switchbutton.SwitchButton android:id="@+id/wallpaperSubscribeBingSwitch" android:layout_width="80dp" android:layout_height="44dp" app:kswBackColor="@drawable/switch_btn_bg" app:kswThumbColor="@color/white" app:kswThumbMargin="8dp" app:kswThumbRangeRatio="2.3"/>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:textSize="20sp" android:textColor="@color/text_light_night" android:id="@+id/wallpaperSubscribeUnsplashTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/wallpaper_subscribe_unsplash_title"/>
+                    <TextView android:textSize="14sp" android:textColor="@color/text_light_night" android:id="@+id/wallpaperSubscribeUnsplashHintTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/wallpaper_subscribe_unsplash_hint"/>
+                </LinearLayout>
+                <com.kyleduo.switchbutton.SwitchButton android:id="@+id/wallpaperSubscribeUnsplashSwitch" android:layout_width="80dp" android:layout_height="44dp" app:kswBackColor="@drawable/switch_btn_bg" app:kswThumbColor="@color/white" app:kswThumbMargin="8dp" app:kswThumbRangeRatio="2.3"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

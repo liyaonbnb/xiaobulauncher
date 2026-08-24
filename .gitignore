@@ -103,3 +103,8 @@ __pycache__/
 /now.xml
 /*.md.bak
 
+
+# Extracted firmware package (large ISO)
+/firmware/
+**/*.bak2
+

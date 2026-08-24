@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:orientation="vertical" android:tag="layout/mi_temp_device_card_0" android:background="@drawable/settings_section_bg_day" android:padding="16dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:textSize="18sp" android:textColor="@color/text_light_day" android:id="@+id/deviceNameTv" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            <TextView android:textSize="14sp" android:textColor="@color/text_hint_day" android:id="@+id/batteryTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp"/>
+        </LinearLayout>
+        <View android:id="@+id/statusIndicator" android:background="@android:color/holo_green_light" android:layout_width="12dp" android:layout_height="12dp"/>
+    </LinearLayout>
+    <TextView android:textSize="13sp" android:textColor="@color/text_hint_day" android:id="@+id/readingTv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+    <TextView android:textSize="13sp" android:textColor="@color/text_hint_day" android:id="@+id/updatedAtTv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp"/>
+    <LinearLayout android:gravity="end" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+        <Button android:textSize="14sp" android:id="@+id/renameBtn" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="44dp" android:text="@string/mi_temp_rename_action" android:paddingStart="16dp" android:paddingEnd="16dp" android:layout_marginEnd="8dp" app:cornerRadius="32dp" style="@style/Widget.App.Button.White"/>
+        <Button android:textSize="14sp" android:id="@+id/reconnectBtn" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="44dp" android:text="@string/mi_temp_reconnect_action" android:paddingStart="16dp" android:paddingEnd="16dp" android:layout_marginEnd="8dp" app:cornerRadius="32dp" style="@style/Widget.App.Button.White"/>
+        <Button android:textSize="14sp" android:id="@+id/deleteBtn" android:layout_width="wrap_content" android:layout_height="44dp" android:text="@string/delete" android:paddingStart="16dp" android:paddingEnd="16dp" app:backgroundTint="@color/delete_red" app:cornerRadius="32dp" style="@style/Widget.App.Button.White"/>
+    </LinearLayout>
+</LinearLayout>

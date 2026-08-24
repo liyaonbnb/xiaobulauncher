@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:tag="layout/lunar_compass_clock_widget_view_0" android:padding="@dimen/dp_12" android:layout_width="match_parent" android:layout_height="match_parent">
+    <eightbitlab.com.blurview.BlurView android:id="@+id/blurView" android:background="@drawable/lunar_compass_clock_widget_bg" android:layout_width="match_parent" android:layout_height="match_parent" app:blurOverlayColor="@color/white_60_transparent"/>
+    <com.deepalhome.launcher.time.LunarCompassClockView android:id="@+id/lunarCompassClockView" android:padding="8dp" android:layout_width="720dp" android:layout_height="720dp" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

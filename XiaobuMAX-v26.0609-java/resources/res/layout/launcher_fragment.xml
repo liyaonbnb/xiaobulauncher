@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:tag="layout/launcher_fragment_0" android:layout_width="match_parent" android:layout_height="match_parent">
+    <FrameLayout android:id="@+id/launcherView" android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.deepalhome.launcher.wallpaper.WallpaperView android:id="@+id/wallpaperView" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <eightbitlab.com.blurview.BlurView android:id="@+id/editModeBackground" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <com.deepalhome.launcher.widget.WidgetsView android:id="@+id/widgetsView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="96dp" android:layout_marginBottom="12dp" android:layout_marginHorizontal="24dp" app:layout_constraintBottom_toTopOf="@+id/navigationBar" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+        <FrameLayout android:id="@+id/editModeContainer" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="96dp" android:layout_marginBottom="112dp" android:layout_marginHorizontal="88dp">
+            <LinearLayout android:layout_gravity="bottom|center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+                <LinearLayout android:gravity="center" android:id="@+id/addWidgetBtn" android:background="@drawable/edit_mode_btn_bg" android:layout_width="360dp" android:layout_height="60dp" android:layout_marginHorizontal="32dp">
+                    <ImageView android:layout_gravity="end" android:padding="16dp" android:layout_width="60dp" android:layout_height="60dp" android:src="@drawable/edit_mode_add_widget"/>
+                    <TextView android:textSize="24sp" android:textColor="#fff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/add_widget"/>
+                </LinearLayout>
+                <ImageView android:layout_gravity="end" android:id="@+id/finishEditBtn" android:background="@drawable/edit_mode_btn_bg" android:padding="16dp" android:layout_width="60dp" android:layout_height="60dp" android:src="@drawable/edi_mode_finish"/>
+            </LinearLayout>
+        </FrameLayout>
+        <com.deepalhome.launcher.window.WindowsView android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <FrameLayout android:id="@+id/contentView" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <ImageView android:id="@+id/fakeStatusBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@mipmap/fake_status_bar"/>
+        <View android:layout_gravity="start|center_vertical" android:id="@+id/navigationGestureBar" android:background="@drawable/navigation_bar_divider_night" android:focusable="true" android:clickable="true" android:layout_width="6dp" android:layout_height="96dp" android:alpha="0.6" android:layout_marginStart="8dp"/>
+        <com.deepalhome.launcher.navigation.NavigationBar android:layout_gravity="start" android:id="@+id/navigationBar" android:visibility="gone" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="match_parent" android:translationX="-200dp"/>
+        <com.deepalhome.launcher.navigation.BottomNavigationBar android:layout_gravity="bottom" android:id="@+id/bottomNavigationBar" android:visibility="gone" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+    </FrameLayout>
+</FrameLayout>

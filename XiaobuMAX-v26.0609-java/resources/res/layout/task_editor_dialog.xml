@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/dialogRootCard" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" app:cardCornerRadius="28dp" app:cardElevation="0dp">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.core.widget.NestedScrollView android:paddingTop="28dp" android:scrollbars="none" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:paddingStart="28dp" android:paddingEnd="28dp">
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="24sp" android:textStyle="bold" android:id="@+id/dialogTitleTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/add_task"/>
+                <EditText android:textSize="19sp" android:id="@+id/taskNameEt" android:background="@drawable/edit_text_bg" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginTop="20dp" android:hint="@string/task_name_hint" android:maxLines="1" android:inputType="text" android:imeOptions="actionDone" android:paddingStart="14dp" android:paddingEnd="14dp"/>
+                <TextView android:textSize="17sp" android:id="@+id/triggerLabelTv" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/trigger_label"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/triggerSelector" android:background="@drawable/spinner_bg" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginTop="10dp" android:paddingStart="14dp" android:paddingEnd="14dp">
+                    <ImageView android:id="@+id/triggerIconIv" android:layout_width="28dp" android:layout_height="28dp"/>
+                    <TextView android:textSize="18sp" android:id="@+id/triggerNameTv" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="10dp"/>
+                    <ImageView android:id="@+id/dropdownIconIv" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_dropdown"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+                    <TextView android:textSize="17sp" android:id="@+id/conditionsLabelTv" android:layout_width="0dp" android:layout_height="wrap_content" android:text="附加条件（可选）" android:layout_weight="1"/>
+                    <Button android:textSize="15sp" android:id="@+id/addConditionBtn" android:layout_width="wrap_content" android:layout_height="44dp" android:text="添加条件" android:paddingStart="16dp" android:paddingEnd="16dp" app:backgroundTint="@color/accent" app:cornerRadius="32dp" style="@style/Widget.App.Button.White"/>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/conditionLogicContainer" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                    <TextView android:textSize="15sp" android:id="@+id/conditionLogicHintTv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="条件逻辑："/>
+                    <Button android:textSize="13sp" android:id="@+id/conditionLogicAndBtn" android:layout_width="wrap_content" android:layout_height="36dp" android:text="全部满足" android:paddingStart="12dp" android:paddingEnd="12dp" android:layout_marginStart="8dp" app:cornerRadius="18dp" style="@style/Widget.App.Button.White"/>
+                    <Button android:textSize="13sp" android:id="@+id/conditionLogicOrBtn" android:layout_width="wrap_content" android:layout_height="36dp" android:text="任一满足" android:paddingStart="12dp" android:paddingEnd="12dp" android:layout_marginStart="8dp" app:cornerRadius="18dp" style="@style/Widget.App.Button.White"/>
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/conditionsRecyclerView" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:nestedScrollingEnabled="false"/>
+                <TextView android:textSize="14sp" android:textColor="@color/delete_red" android:id="@+id/conflictHintTv" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp">
+                    <TextView android:textSize="17sp" android:id="@+id/actionsLabelTv" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/actions_label" android:layout_weight="1"/>
+                    <Button android:textSize="15sp" android:id="@+id/addActionBtn" android:layout_width="wrap_content" android:layout_height="44dp" android:text="@string/add_action" android:paddingStart="16dp" android:paddingEnd="16dp" app:backgroundTint="@color/accent" app:cornerRadius="32dp" style="@style/Widget.App.Button.White"/>
+                </LinearLayout>
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/actionsRecyclerView" android:paddingBottom="20dp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:nestedScrollingEnabled="false"/>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:paddingTop="20dp" android:paddingBottom="28dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="28dp" android:paddingEnd="28dp">
+            <Button android:textSize="19sp" android:id="@+id/cancelBtn" android:layout_width="wrap_content" android:layout_height="52dp" android:text="@string/dialog_cancel" android:paddingStart="28dp" android:paddingEnd="28dp" app:backgroundTint="@color/gray" app:cornerRadius="32dp" style="@style/Widget.App.Button.White"/>
+            <Button android:textSize="19sp" android:id="@+id/confirmBtn" android:layout_width="wrap_content" android:layout_height="52dp" android:text="@string/dialog_confirm" android:paddingStart="28dp" android:paddingEnd="28dp" android:layout_marginStart="24dp" app:backgroundTint="@color/accent" app:cornerRadius="32dp" style="@style/Widget.App.Button.White"/>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

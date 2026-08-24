@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:tag="layout-sw600dp/wallpaper_center_activity_0" android:background="?android:attr/colorBackground" android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="100dp" android:paddingHorizontal="48dp">
+            <com.google.android.material.button.MaterialButton android:textSize="36sp" android:textColor="@color/text_dark_night" android:id="@+id/backBtn" android:layout_width="wrap_content" android:layout_height="64dp" android:text="@string/back" app:icon="@drawable/ic_arrow_back" app:iconTint="@color/text_dark_night" style="@style/Widget.Material3.Button.TextButton"/>
+            <com.google.android.material.tabs.TabLayout android:id="@+id/topTabLayout" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="64dp" android:layout_marginStart="32dp" app:tabIndicatorColor="@color/main_day" app:tabIndicatorFullWidth="false" app:tabIndicatorHeight="4dp" app:tabMode="fixed" app:tabPaddingEnd="28dp" app:tabPaddingStart="28dp" app:tabRippleColor="@android:color/transparent" app:tabSelectedTextColor="@color/main_day" app:tabTextAppearance="@style/WallpaperTabTextAppearanceLarge" app:tabTextColor="@color/text_light_day"/>
+            <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+            <com.google.android.material.button.MaterialButton android:textSize="24sp" android:textColor="@android:color/white" android:id="@+id/downloadManagementBtn" android:layout_width="wrap_content" android:layout_height="56dp" android:text="@string/wallpaper_download_management" app:backgroundTint="@color/main_day" app:cornerRadius="28dp" style="@style/Widget.Material3.Button"/>
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="16dp">
+            <LinearLayout android:orientation="horizontal" android:id="@+id/wallpaperContent" android:layout_width="match_parent" android:layout_height="match_parent">
+                <androidx.recyclerview.widget.RecyclerView android:id="@+id/navRecyclerView" android:clipToPadding="false" android:layout_width="280dp" android:layout_height="match_parent" android:layout_marginBottom="80dp" android:overScrollMode="never" android:paddingStart="48dp" android:paddingEnd="24dp"/>
+                <androidx.viewpager.widget.ViewPager android:id="@+id/viewPager" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+            </LinearLayout>
+            <FrameLayout android:id="@+id/contentFrame" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"/>
+        </FrameLayout>
+    </LinearLayout>
+    <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:id="@+id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:indeterminate="true"/>
+</FrameLayout>
