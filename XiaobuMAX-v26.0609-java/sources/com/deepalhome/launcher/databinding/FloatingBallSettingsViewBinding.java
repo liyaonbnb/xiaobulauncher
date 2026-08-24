@@ -1,0 +1,80 @@
+package com.deepalhome.launcher.databinding;
+
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.SeekBar;
+import android.widget.TextView;
+import androidx.databinding.ViewDataBinding;
+import com.kyleduo.switchbutton.SwitchButton;
+/* loaded from: classes.dex */
+public abstract class FloatingBallSettingsViewBinding extends ViewDataBinding {
+    public final LinearLayout floatingBallAppearanceCard;
+    public final TextView floatingBallAppearanceTitleTv;
+    public final TextView floatingBallBackgroundHintTv;
+    public final SwitchButton floatingBallBackgroundSwitch;
+    public final TextView floatingBallBackgroundTitleTv;
+    public final LinearLayout floatingBallCard;
+    public final LinearLayout floatingBallDetailsContainer;
+    public final TextView floatingBallEdgeHintTv;
+    public final SwitchButton floatingBallEdgeSwitch;
+    public final TextView floatingBallEdgeTitleTv;
+    public final TextView floatingBallEnableHintTv;
+    public final TextView floatingBallEnableTitleTv;
+    public final LinearLayout floatingBallGestureCard;
+    public final LinearLayout floatingBallGestureContainer;
+    public final TextView floatingBallGestureTitleTv;
+    public final TextView floatingBallIconBtn;
+    public final TextView floatingBallIconHintTv;
+    public final ImageView floatingBallIconPreview;
+    public final TextView floatingBallIconTitleTv;
+    public final TextView floatingBallOpacityMaxTv;
+    public final SeekBar floatingBallOpacitySeekbar;
+    public final TextView floatingBallOpacityTitleTv;
+    public final TextView floatingBallOpacityValueTv;
+    public final TextView floatingBallSizeMaxTv;
+    public final SeekBar floatingBallSizeSeekbar;
+    public final TextView floatingBallSizeTitleTv;
+    public final TextView floatingBallSizeValueTv;
+    public final SwitchButton floatingBallSwitch;
+    public final TextView floatingBallTitleTv;
+    public final TextView floatingBallTouchSoundHintTv;
+    public final SwitchButton floatingBallTouchSoundSwitch;
+    public final TextView floatingBallTouchSoundTitleTv;
+
+    public FloatingBallSettingsViewBinding(Object obj, View view, LinearLayout linearLayout, TextView textView, TextView textView2, SwitchButton switchButton, TextView textView3, LinearLayout linearLayout2, LinearLayout linearLayout3, TextView textView4, SwitchButton switchButton2, TextView textView5, TextView textView6, TextView textView7, LinearLayout linearLayout4, LinearLayout linearLayout5, TextView textView8, TextView textView9, TextView textView10, ImageView imageView, TextView textView11, TextView textView12, SeekBar seekBar, TextView textView13, TextView textView14, TextView textView15, SeekBar seekBar2, TextView textView16, TextView textView17, SwitchButton switchButton3, TextView textView18, TextView textView19, SwitchButton switchButton4, TextView textView20) {
+        super(obj, 0, view);
+        this.floatingBallAppearanceCard = linearLayout;
+        this.floatingBallAppearanceTitleTv = textView;
+        this.floatingBallBackgroundHintTv = textView2;
+        this.floatingBallBackgroundSwitch = switchButton;
+        this.floatingBallBackgroundTitleTv = textView3;
+        this.floatingBallCard = linearLayout2;
+        this.floatingBallDetailsContainer = linearLayout3;
+        this.floatingBallEdgeHintTv = textView4;
+        this.floatingBallEdgeSwitch = switchButton2;
+        this.floatingBallEdgeTitleTv = textView5;
+        this.floatingBallEnableHintTv = textView6;
+        this.floatingBallEnableTitleTv = textView7;
+        this.floatingBallGestureCard = linearLayout4;
+        this.floatingBallGestureContainer = linearLayout5;
+        this.floatingBallGestureTitleTv = textView8;
+        this.floatingBallIconBtn = textView9;
+        this.floatingBallIconHintTv = textView10;
+        this.floatingBallIconPreview = imageView;
+        this.floatingBallIconTitleTv = textView11;
+        this.floatingBallOpacityMaxTv = textView12;
+        this.floatingBallOpacitySeekbar = seekBar;
+        this.floatingBallOpacityTitleTv = textView13;
+        this.floatingBallOpacityValueTv = textView14;
+        this.floatingBallSizeMaxTv = textView15;
+        this.floatingBallSizeSeekbar = seekBar2;
+        this.floatingBallSizeTitleTv = textView16;
+        this.floatingBallSizeValueTv = textView17;
+        this.floatingBallSwitch = switchButton3;
+        this.floatingBallTitleTv = textView18;
+        this.floatingBallTouchSoundHintTv = textView19;
+        this.floatingBallTouchSoundSwitch = switchButton4;
+        this.floatingBallTouchSoundTitleTv = textView20;
+    }
+}

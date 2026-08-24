@@ -1,0 +1,119 @@
+package com.bumptech.glide.load.engine;
+
+import com.bumptech.glide.load.DataSource;
+/* loaded from: classes.dex */
+public abstract class DiskCacheStrategy {
+    public static final AnonymousClass1 ALL = new DiskCacheStrategy() { // from class: com.bumptech.glide.load.engine.DiskCacheStrategy.1
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean decodeCachedData() {
+            return true;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean decodeCachedResource() {
+            return true;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean isDataCacheable(DataSource dataSource) {
+            return dataSource == DataSource.REMOTE;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean isResourceCacheable(boolean z, DataSource dataSource, int i) {
+            return (dataSource == DataSource.RESOURCE_DISK_CACHE || dataSource == DataSource.MEMORY_CACHE) ? false : true;
+        }
+    };
+    public static final AnonymousClass2 NONE = new DiskCacheStrategy() { // from class: com.bumptech.glide.load.engine.DiskCacheStrategy.2
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean decodeCachedData() {
+            return false;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean decodeCachedResource() {
+            return false;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean isDataCacheable(DataSource dataSource) {
+            return false;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean isResourceCacheable(boolean z, DataSource dataSource, int i) {
+            return false;
+        }
+    };
+    public static final AnonymousClass3 DATA = new DiskCacheStrategy() { // from class: com.bumptech.glide.load.engine.DiskCacheStrategy.3
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean decodeCachedData() {
+            return true;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean decodeCachedResource() {
+            return false;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean isDataCacheable(DataSource dataSource) {
+            return (dataSource == DataSource.DATA_DISK_CACHE || dataSource == DataSource.MEMORY_CACHE) ? false : true;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean isResourceCacheable(boolean z, DataSource dataSource, int i) {
+            return false;
+        }
+    };
+    public static final AnonymousClass4 RESOURCE = new DiskCacheStrategy() { // from class: com.bumptech.glide.load.engine.DiskCacheStrategy.4
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean decodeCachedData() {
+            return false;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean decodeCachedResource() {
+            return true;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean isDataCacheable(DataSource dataSource) {
+            return false;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean isResourceCacheable(boolean z, DataSource dataSource, int i) {
+            return (dataSource == DataSource.RESOURCE_DISK_CACHE || dataSource == DataSource.MEMORY_CACHE) ? false : true;
+        }
+    };
+    public static final AnonymousClass5 AUTOMATIC = new DiskCacheStrategy() { // from class: com.bumptech.glide.load.engine.DiskCacheStrategy.5
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean decodeCachedData() {
+            return true;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean decodeCachedResource() {
+            return true;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean isDataCacheable(DataSource dataSource) {
+            return dataSource == DataSource.REMOTE;
+        }
+
+        @Override // com.bumptech.glide.load.engine.DiskCacheStrategy
+        public final boolean isResourceCacheable(boolean z, DataSource dataSource, int i) {
+            return ((z && dataSource == DataSource.DATA_DISK_CACHE) || dataSource == DataSource.LOCAL) && i == 2;
+        }
+    };
+
+    public abstract boolean decodeCachedData();
+
+    public abstract boolean decodeCachedResource();
+
+    public abstract boolean isDataCacheable(DataSource dataSource);
+
+    public abstract boolean isResourceCacheable(boolean z, DataSource dataSource, int i);
+}

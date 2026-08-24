@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="file_size_units">
+        <item>@string/file_size_unit_kb</item>
+        <item>@string/file_size_unit_mb</item>
+        <item>@string/file_size_unit_gb</item>
+        <item>@string/file_size_unit_tb</item>
+        <item>@string/file_size_unit_pb</item>
+        <item>@string/file_size_unit_eb</item>
+    </string-array>
+    <string-array name="music_progress_style_entries">
+        <item>呼吸光晕</item>
+        <item>脉冲波纹</item>
+        <item>轨道环绕</item>
+        <item>心跳脉动</item>
+        <item>霓虹闪烁</item>
+        <item>等离子漩涡</item>
+        <item>自定义</item>
+    </string-array>
+    <string-array name="system_app_name_whitelist">
+        <item>设置</item>
+        <item>360环视</item>
+        <item>360°全景环视</item>
+        <item>智能泊车辅助</item>
+        <item>HUAWEI ADS</item>
+        <item>音乐</item>
+        <item>电话</item>
+        <item>行车记录仪</item>
+        <item>情景模式</item>
+        <item>应用商城</item>
+        <item>快应用</item>
+        <item>文件管理</item>
+        <item>相机</item>
+        <item>能量流</item>
+        <item>保养服务</item>
+        <item>电子手册</item>
+        <item>场景积木</item>
+    </string-array>
+    <string-array name="xposed_scope">
+        <item>com.deepalhome.launcher</item>
+        <item>com.mega.adas</item>
+    </string-array>
+</resources>

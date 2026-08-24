@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小布桌面 Next · 米系风格</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="theme-light mode-parked">
+    <!-- 顶部状态栏 -->
+    <header class="status-bar">
+      <div class="status-left">
+        <span class="brand">小布桌面</span>
+        <span id="clock" class="clock">12:00</span>
+      </div>
+      <div class="status-right">
+        <div class="status-pill" id="networkPill">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>5G</span>
+        </div>
+        <div class="status-pill" id="btPill">
+          <svg viewBox="0 0 24 24" class="icon"><path d="M6.5 6.5l11 11L12 23V1l5.5 5.5-11 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>已连</span>
+        </div>
+        <div class="status-pill weather-pill" id="weatherBtn">
+          <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="weatherText">26°C</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <!-- 左侧驾驶信息 -->
+      <aside class="side-panel side-left">
+        <div class="speed-card">
+          <div class="speed-label">当前车速</div>
+          <div class="speed-value">
+            <span id="speedValue">0</span>
+            <small>km/h</small>
+          </div>
+          <div class="speed-gear" id="driveBadge">P</div>
+        </div>
+
+        <div class="info-list">
+          <div class="info-item">
+            <span class="info-label">剩余续航</span>
+            <span class="info-value" id="rangeValue">380 km</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">电池电量</span>
+            <div class="battery-bar">
+              <div class="battery-fill" id="batteryFill" style="width:72%"></div>
+              <span id="socValue">72%</span>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-label">总里程</span>
+            <span class="info-value" id="odoValue">12,480 km</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">车外温度</span>
+            <span class="info-value" id="outTempValue">26°C</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 中间导航 -->
+      <section class="main-stage">
+        <div class="map-card">
+          <div class="map-header">
+            <div class="map-search">
+              <svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>要去哪里？</span>
+            </div>
+            <button class="map-btn" id="expandMapBtn">
+              <svg viewBox="0 0 24 24" class="icon"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="map-body" id="mapBody">
+            <div class="map-placeholder">
+              <svg viewBox="0 0 24 24" class="map-logo"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+              <p>准备导航</p>
+            </div>
+            <div class="route-overlay" id="routeOverlay" hidden>
+              <div class="route-dest">
+                <strong id="routeDest">公司</strong>
+                <span id="routeEta">预计 35 分钟到达</span>
+              </div>
+              <div class="route-distance" id="routeDistance">12.5 km</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧控制 -->
+      <aside class="side-panel side-right">
+        <div class="climate-card">
+          <div class="climate-header">
+            <span>空调</span>
+            <button class="climate-power" id="acPower" data-active="false">
+              <svg viewBox="0 0 24 24" class="icon"><path d="M18.36 6.64a9 9 0 1 1-12.72 0M12 2v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="climate-temps">
+            <div class="temp-knob">
+              <span class="temp-num" id="tempLeft">22.0</span>
+              <span class="temp-unit">°C</span>
+              <small>主驾</small>
+            </div>
+            <div class="temp-sync" id="tempSync" title="同步双区温度">
+              <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="temp-knob">
+              <span class="temp-num" id="tempRight">22.0</span>
+              <span class="temp-unit">°C</span>
+              <small>副驾</small>
+            </div>
+          </div>
+          <div class="climate-controls">
+            <button class="c-btn" id="tempLeftDown">−</button>
+            <button class="c-btn mode" id="acAuto" data-active="false">AUTO</button>
+            <button class="c-btn mode" id="acRecirc" data-active="false">内循环</button>
+            <button class="c-btn" id="tempLeftUp">+</button>
+          </div>
+        </div>
+
+        <div class="quick-card">
+          <button class="q-btn" id="lockBtn" data-state="locked">
+            <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>门锁</span>
+          </button>
+          <button class="q-btn" id="trunkBtn" data-state="closed">
+            <svg viewBox="0 0 24 24"><path d="M4 17h16M4 17V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M8 9l2-4h4l2 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>后备箱</span>
+          </button>
+          <button class="q-btn" id="chargeBtn" data-state="idle">
+            <svg viewBox="0 0 24 24"><path d="M13 2L4.09 12.11a2 2 0 0 0 .55 3.05l4.73 2.36M13 2l8.91 10.11a2 2 0 0 1-.55 3.05l-4.73 2.36M13 2v18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>充电</span>
+          </button>
+          <button class="q-btn" id="seatHeatBtn" data-state="off">
+            <svg viewBox="0 0 24 24"><path d="M6 8a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 12h8M8 16h8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>座椅加热</span>
+          </button>
+        </div>
+
+        <div class="apps-card">
+          <div class="apps-header">
+            <span>应用</span>
+            <button class="apps-edit" id="editAppsBtn">编辑</button>
+          </div>
+          <div class="apps-grid" id="appsGrid"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 底部媒体 + Dock -->
+    <footer class="bottom-bar">
+      <div class="media-bar">
+        <div class="media-cover" id="mediaCover">
+          <svg viewBox="0 0 24 24" class="cover-icon"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        </div>
+        <div class="media-text">
+          <div class="media-title" id="mediaTitle">未设置</div>
+          <div class="media-artist" id="mediaMeta">未播放</div>
+        </div>
+        <div class="media-actions">
+          <button class="m-btn" data-action="prev">
+            <svg viewBox="0 0 24 24"><path d="M11 18l-9-6 9-6v12zm11-12v12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="m-btn play" id="playBtn" data-action="play">
+            <svg viewBox="0 0 24 24" id="playIcon"><path d="M5 3l14 9-14 9V3z" fill="currentColor"/></svg>
+          </button>
+          <button class="m-btn" data-action="next">
+            <svg viewBox="0 0 24 24"><path d="M13 18l9-6-9-6v12zM2 6v12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="dock">
+        <button class="dock-btn active" data-action="home">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 22V12h6v10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>主页</span>
+        </button>
+        <button class="dock-btn" data-action="nav">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          <span>导航</span>
+        </button>
+        <button class="dock-btn" data-action="media">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          <span>媒体</span>
+        </button>
+        <button class="dock-btn" data-action="climate">
+          <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>空调</span>
+        </button>
+        <button class="dock-btn" data-action="car">
+          <svg viewBox="0 0 24 24"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2m10 0h-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="16" r="1.5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17" cy="16" r="1.5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          <span>车辆</span>
+        </button>
+        <button class="dock-btn" data-action="voice" id="voiceBtn">
+          <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 10v2a7 7 0 0 1-14 0v-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="23" x2="16" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>语音</span>
+        </button>
+      </nav>
+    </footer>
+
+    <!-- 演示控制 -->
+    <aside class="sim-panel" id="simPanel">
+      <button class="sim-toggle" id="simToggle">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z" fill="currentColor"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="sim-body" id="simBody">
+        <h3>演示控制</h3>
+        <div class="sim-row">
+          <label>挡位</label>
+          <div class="gear-selector" id="gearSelector">
+            <button data-gear="P">P</button>
+            <button data-gear="R">R</button>
+            <button data-gear="N">N</button>
+            <button data-gear="D">D</button>
+          </div>
+        </div>
+        <div class="sim-row">
+          <label>电量</label>
+          <input type="range" id="socSlider" min="0" max="100" value="72" />
+          <span id="socSliderVal">72%</span>
+        </div>
+        <div class="sim-row">
+          <label>车速</label>
+          <input type="range" id="speedSlider" min="0" max="160" value="0" />
+          <span id="speedSliderVal">0</span>
+        </div>
+        <div class="sim-row">
+          <label>主题</label>
+          <button class="sim-btn" id="themeToggle">切换明暗</button>
+        </div>
+        <div class="sim-row">
+          <label>音乐</label>
+          <button class="sim-btn" id="demoTrackBtn">播放演示曲目</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

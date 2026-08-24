@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="48.0dip">
+            <com.google.android.material.textview.MaterialTextView android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="@string/preview_speaker" />
+            <RadioGroup android:orientation="horizontal" android:id="@id/previewRadioGroup" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginStart="16.0dip">
+                <RadioButton android:textColor="@color/text_light_night" android:id="@id/previewInRadioBtn" android:layout_width="120.0dip" android:layout_height="fill_parent" android:checked="true" android:text="@string/in_speaker" app:buttonTint="@color/radio_btn_bg_tint" />
+                <RadioButton android:textColor="@color/text_light_night" android:id="@id/previewOutRadioBtn" android:layout_width="120.0dip" android:layout_height="fill_parent" android:text="@string/out_speaker" android:layout_marginStart="8.0dip" app:buttonTint="@color/radio_btn_bg_tint" />
+            </RadioGroup>
+        </LinearLayout>
+        <GridLayout android:id="@id/audioLayout" android:layout_width="fill_parent" android:layout_height="wrap_content" android:rowCount="3" android:columnCount="4" />
+    </LinearLayout>
+</ScrollView>

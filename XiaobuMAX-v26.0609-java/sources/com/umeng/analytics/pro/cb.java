@@ -1,0 +1,10 @@
+package com.umeng.analytics.pro;
+/* loaded from: classes.dex */
+public class cb extends cd {
+    public final Class<? extends bu> a;
+
+    public cb(byte b, Class<? extends bu> cls) {
+        super(b);
+        this.a = cls;
+    }
+}

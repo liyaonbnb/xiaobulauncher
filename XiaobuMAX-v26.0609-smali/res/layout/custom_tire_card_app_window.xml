@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.deepalhome.launcher.widget.custom.CustomTireCardHostView android:id="@id/customTireCardHost" android:tag="layout/custom_tire_card_app_window_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

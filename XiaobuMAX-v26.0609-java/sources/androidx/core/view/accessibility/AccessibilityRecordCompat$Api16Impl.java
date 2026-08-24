@@ -1,0 +1,13 @@
+package androidx.core.view.accessibility;
+
+import android.view.View;
+import android.view.accessibility.AccessibilityRecord;
+/* loaded from: classes.dex */
+public final class AccessibilityRecordCompat$Api16Impl {
+    private AccessibilityRecordCompat$Api16Impl() {
+    }
+
+    public static void setSource(AccessibilityRecord accessibilityRecord, View view, int i) {
+        accessibilityRecord.setSource(view, i);
+    }
+}
